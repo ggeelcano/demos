@@ -15,7 +15,7 @@
 <meta property="og:description" content="Fabricamos cubos de plástico de 15 y 4 litros, envases a medida con decoración IML y bandejas para champiñón en Villanueva de la Jara (Cuenca).">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://ggeelcano.github.io/demos/garpeber/">
-<meta property="og:image" content="https://ggeelcano.github.io/demos/garpeber/img/og.jpg?v=1">
+<meta property="og:image" content="https://ggeelcano.github.io/demos/garpeber/img/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=2">
+<link rel="stylesheet" href="css/estilo.css?v=7">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="js/cubo3d.js?v=7">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Plásticos Garpeber, S.L.","url":"https://garpeber.com/","logo":"https://garpeber.com/img/logo-garpeber.png","email":"garpeber@garpeber.com","telephone":"+34 967 498 408","foundingDate":"2007","address":{"@type":"PostalAddress","streetAddress":"Camino de Alarcón s/n","postalCode":"16230","addressLocality":"Villanueva de la Jara","addressRegion":"Cuenca","addressCountry":"ES"}}</script>
 </head>
 <body>
@@ -36,24 +39,39 @@
 <header class="cab"><div class="wrap">
 <a class="logo" href="index.html"><img src="img/logo-garpeber.png" alt="Garpeber Plásticos" width="885" height="404"></a>
 <button class="hamb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span class="barras" aria-hidden="true"></span>Menú</button>
-<nav class="menu" id="menu" aria-label="Menú"><ul><li><a href="empresa.html">Empresa</a></li><li><a href="productos.html">Productos</a></li><li><a href="decoracion-iml.html">Decoración IML</a></li><li><a href="calidad-medio-ambiente.html">Calidad y medio ambiente</a></li><li><a href="contacto.html">Contacto</a></li><li class="m-cta"><a class="btn btn-p" href="contacto.html">Pedir presupuesto</a></li></ul></nav>
+<nav class="menu" id="menu" aria-label="Menú"><ul><li><a href="empresa.html">Empresa</a></li><li><a href="productos.html">Productos</a></li><li><a href="decoracion-iml.html">Decoración IML</a></li><li><a href="disene-su-cubo.html">Diseñe su cubo</a></li><li><a href="calidad-medio-ambiente.html">Calidad</a></li><li><a href="contacto.html">Contacto</a></li><li class="m-cta"><a class="btn btn-p" href="contacto.html">Pedir presupuesto</a></li></ul></nav>
 <a class="btn btn-p cta" href="contacto.html">Pedir presupuesto</a>
 </div></header>
 <main id="contenido">
 <section class="hero"><div class="wrap">
-<div><h1>Envases de plástico por inyección</h1><p class="lead">Fabricamos cubos de 15 y 4 litros, envases a medida y bandejas para champiñón en nuestra fábrica de Villanueva de la Jara (Cuenca). Trabajamos para la industria de la pintura, la alimentación y la química.</p><div class="acc"><a class="btn btn-p" href="contacto.html">Pedir presupuesto</a><a class="btn btn-s" href="productos.html">Ver productos</a></div></div>
-<figure><img src="img/fabrica-fachada.jpg" alt="Nave de Plásticos Garpeber con el logotipo en la fachada y un camión de reparto" width="824" height="492"><figcaption>Nuestra fábrica en Villanueva de la Jara</figcaption></figure>
+<div class="hero-txt"><h1>Envases de plástico por inyección</h1><p class="lead">Fabricamos cubos de 15 y 4 litros, envases a medida y bandejas para champiñón en nuestra fábrica de Villanueva de la Jara (Cuenca). Trabajamos para la industria de la pintura, la alimentación y la química.</p><div class="acc"><a class="btn btn-p" href="contacto.html">Pedir presupuesto</a><a class="btn btn-s" href="productos.html">Ver productos</a></div></div>
+<div class="hero-3d">
+<div class="escena" id="escena-hero" role="img" aria-label="Cubo de 15 litros de Garpeber en 3D"><img class="poster" src="img/cubo-15l-blanco.jpg" alt="" width="545" height="560"><p class="pista" aria-hidden="true">Arrástrelo para girarlo</p></div>
+<div class="hero-col"><span>Colores</span><span class="dots"><button type="button" data-color="blanco" aria-pressed="true" aria-label="Blanco" style="--c:#eef0ee"></button><button type="button" data-color="amarillo" aria-pressed="false" aria-label="Amarillo" style="--c:#f4cc12"></button><button type="button" data-color="azul" aria-pressed="false" aria-label="Azul" style="--c:#1d4fd8"></button><button type="button" data-color="rojo" aria-pressed="false" aria-label="Rojo" style="--c:#dc2a1c"></button></span><a href="disene-su-cubo.html">Diseñe su cubo con su logo</a></div>
+</div>
 </div></section>
+<script type="module">
+import { crearCubo } from './js/cubo3d.js?v=7';
+const esc = document.getElementById('escena-hero');
+try {
+  const cubo = await crearCubo(esc, { imagen: 'img/logo-garpeber.png', girar: true, elev: 12, controles: 'giro' });
+  const bs = [...document.querySelectorAll('.hero-col button')], orden = ["blanco","amarillo","azul","rojo"];
+  let i = 0, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const marcar = k => bs.forEach(b => b.setAttribute('aria-pressed', b.dataset.color === k));
+  bs.forEach(b => b.addEventListener('click', () => { auto = false; cubo.setColor(b.dataset.color); marcar(b.dataset.color); }));
+  setInterval(() => { if (!auto || document.hidden) return; i = (i + 1) % orden.length; cubo.setColor(orden[i]); marcar(orden[i]); }, 3800);
+} catch (e) { esc.classList.add('sin3d'); }
+</script>
 <section class="sec alt" aria-labelledby="t-prod"><div class="wrap">
 <div class="sec-cab"><h2 class="tit"><span id="t-prod">Productos</span></h2><a href="productos.html">Ver todos los productos</a></div><div class="raya"></div>
 <p class="intro">Envases estándar en varios colores y envases fabricados a la medida de cada cliente.</p>
 <div class="prods">
-<article class="prod"><div class="foto"><img src="img/cubo-15l-blanco.jpg" alt="Cubo blanco de 15 litros con tapa, asa metálica y logotipo de Garpeber" width="545" height="560" loading="lazy"></div><div class="txt"><h3>Cubo de 15 litros</h3><p>Con tapa y asa metálica. Blanco, amarillo, azul o rojo.</p><a class="mas" href="productos.html#cubo-15">Ver producto</a></div></article>
-<article class="prod"><div class="foto"><img src="img/cubos-rojo.jpg" alt="Cubos rojos de 15 y 4 litros con tapa y asa metálica" width="490" height="480" loading="lazy"></div><div class="txt"><h3>Cubo de 4 litros</h3><p>El mismo diseño en formato pequeño.</p><a class="mas" href="productos.html#cubo-4">Ver producto</a></div></article>
-<article class="prod"><div class="foto"><img src="img/cubos-amarillo.jpg" alt="Cubos amarillos de 15 y 4 litros" width="490" height="480" loading="lazy"></div><div class="txt"><h3>Envases a medida</h3><p>Medidas y características según el producto que vayan a contener.</p><a class="mas" href="productos.html#a-medida">Ver producto</a></div></article>
-<article class="prod"><div class="foto"><svg viewBox="0 0 400 400" role="img" aria-label="Dibujo de la bandeja para champiñón" xmlns="http://www.w3.org/2000/svg">
-<rect width="400" height="400" fill="#eef3f6"/>
-<ellipse cx="205" cy="300" rx="150" ry="26" fill="#dfe7ec"/>
+<article class="prod aparece"><div class="foto"><img src="img/cubo-15l-blanco.jpg" alt="Cubo blanco de 15 litros con tapa, asa metálica y logotipo de Garpeber" width="545" height="560" loading="lazy"></div><div class="txt"><h3>Cubo de 15 litros</h3><p>Con tapa y asa metálica. Blanco, amarillo, azul o rojo.</p><a class="mas" href="productos.html#cubo-15">Ver producto</a></div></article>
+<article class="prod aparece"><div class="foto"><img src="img/cubos-rojo.jpg" alt="Cubos rojos de 15 y 4 litros con tapa y asa metálica" width="490" height="480" loading="lazy"></div><div class="txt"><h3>Cubo de 4 litros</h3><p>El mismo diseño en formato pequeño.</p><a class="mas" href="productos.html#cubo-4">Ver producto</a></div></article>
+<article class="prod aparece"><div class="foto"><img src="img/cubos-amarillo.jpg" alt="Cubos amarillos de 15 y 4 litros" width="490" height="480" loading="lazy"></div><div class="txt"><h3>Envases a medida</h3><p>Medidas y características según el producto que vayan a contener.</p><a class="mas" href="productos.html#a-medida">Ver producto</a></div></article>
+<article class="prod aparece"><div class="foto"><svg viewBox="0 0 400 400" role="img" aria-label="Dibujo de la bandeja para champiñón" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="400" fill="#fff"/>
+<ellipse cx="205" cy="300" rx="150" ry="26" fill="#eef2f5"/>
 <g stroke="#5f6b75" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
 <path d="M58 178 L176 232 L176 292 L74 244 Z" fill="#f6f8f9"/>
 <path d="M176 232 L346 172 L332 226 L176 292 Z" fill="#e6ecf0"/>
@@ -68,16 +86,24 @@
 </svg></div><div class="txt"><h3>Bandeja para champiñón</h3><p>Bandeja diseñada para contener el champiñón.</p><a class="mas" href="productos.html#bandeja">Ver producto</a></div></article>
 </div></div></section>
 <section class="sec" aria-labelledby="t-iml"><div class="wrap duo">
-<figure><img src="img/cubo-iml.jpg" alt="Cubo con decoración IML" width="480" height="520" loading="lazy"></figure>
-<div><div class="sec-cab"><h2 class="tit"><span id="t-iml">Decoración IML</span></h2></div><div class="raya"></div><p>En el etiquetado IML (In Mould Label) un robot coloca la etiqueta dentro del molde y el plástico se funde con ella al inyectar el envase. La imagen queda integrada en la pared del envase.</p><ul class="puntos"><li>La etiqueta no se puede despegar.</li><li>El envase sale decorado de la máquina, sin etiquetado posterior.</li><li>Impresión de calidad fotográfica y acabado de alto brillo.</li><li>Mínimos de producción muy bajos.</li></ul><a class="btn btn-s" href="decoracion-iml.html">Más sobre la decoración IML</a></div>
+<figure class="aparece"><img src="img/cubo-iml.jpg" alt="Cubo con decoración IML" width="480" height="520" loading="lazy"></figure>
+<div class="aparece"><div class="sec-cab"><h2 class="tit"><span id="t-iml">Decoración IML</span></h2></div><div class="raya"></div><p>En el etiquetado IML (In Mould Label) un robot coloca la etiqueta dentro del molde y el plástico se funde con ella al inyectar el envase. La imagen queda integrada en la pared del envase.</p><ul class="puntos"><li>La etiqueta no se puede despegar.</li><li>El envase sale decorado de la máquina, sin etiquetado posterior.</li><li>Impresión de calidad fotográfica y acabado de alto brillo.</li><li>Mínimos de producción muy bajos.</li></ul><div class="acc"><a class="btn btn-p" href="disene-su-cubo.html">Pruébelo con su logo</a><a class="btn btn-s" href="decoracion-iml.html">Más sobre la decoración IML</a></div></div>
+</div></section>
+<section class="proceso" aria-labelledby="t-como"><div class="wrap">
+<h2 class="tit" id="t-como">Cómo trabajamos</h2><div class="raya"></div>
+<ol class="pasos"><li class="aparece"><span class="num">01</span><h3>Consulta</h3><p>Nos cuenta qué necesita envasar, en qué cantidad y con qué decoración.</p></li><li class="aparece"><span class="num">02</span><h3>Diseño</h3><p>Definimos el envase y preparamos la etiqueta IML con su diseño.</p></li><li class="aparece"><span class="num">03</span><h3>Inyección</h3><p>Fabricamos en nuestra planta de Villanueva de la Jara, con máquinas de inyección renovadas para consumir menos energía.</p></li><li class="aparece"><span class="num">04</span><h3>Control</h3><p>Revisamos la producción en todas las líneas de fabricación.</p></li><li class="aparece"><span class="num">05</span><h3>Entrega</h3><p>Preparamos el pedido y coordinamos el envío.</p></li></ol>
+</div></section>
+<section class="sec" aria-labelledby="t-fab"><div class="wrap duo fab">
+<figure class="aparece"><img src="img/fabrica-fachada.jpg" alt="Nave de Plásticos Garpeber con el logotipo en la fachada y un camión de reparto" width="824" height="492" loading="lazy"><figcaption>Nuestra fábrica en Villanueva de la Jara</figcaption></figure>
+<div class="aparece"><div class="sec-cab"><h2 class="tit"><span id="t-fab">Fábrica propia</span></h2></div><div class="raya"></div><p>Fabricamos en Villanueva de la Jara (Cuenca) desde 2007. Hemos invertido cerca de 1,2 millones de euros en máquinas de inyección más eficientes, con cinco proyectos cofinanciados por la Unión Europea.</p><div class="acc"><a class="btn btn-s" href="empresa.html">Conozca la empresa</a></div></div>
 </div></section>
 <section class="sec alt" aria-labelledby="t-sec"><div class="wrap">
 <div class="sec-cab"><h2 class="tit"><span id="t-sec">Sectores</span></h2></div><div class="raya"></div>
-<ul class="lista sectores"><li><strong>Pintura</strong><span>Envases para fabricantes de pintura.</span></li><li><strong>Alimentación</strong><span>Envases para la industria alimentaria.</span></li><li><strong>Química</strong><span>Envases para productos químicos.</span></li><li><strong>Champiñón</strong><span>Bandeja diseñada para el champiñón.</span></li></ul>
+<ul class="lista sectores aparece"><li><strong>Pintura</strong><span>Envases para fabricantes de pintura.</span></li><li><strong>Alimentación</strong><span>Envases para la industria alimentaria.</span></li><li><strong>Química</strong><span>Envases para productos químicos.</span></li><li><strong>Champiñón</strong><span>Bandeja diseñada para el champiñón.</span></li></ul>
 </div></section>
 <section class="sec" aria-labelledby="t-cal"><div class="wrap">
 <div class="sec-cab"><h2 class="tit"><span id="t-cal">Calidad y medio ambiente</span></h2><a href="calidad-medio-ambiente.html">Más información</a></div><div class="raya"></div>
-<ul class="puntos"><li>Control de calidad en todas las líneas de fabricación.</li><li>Recogida y gestión de residuos no peligrosos para su reciclaje.</li><li>Cinco proyectos de eficiencia energética cofinanciados por la Unión Europea (FEDER) para renovar las máquinas de inyección.</li></ul>
+<ul class="puntos aparece"><li>Control de calidad en todas las líneas de fabricación.</li><li>Recogida y gestión de residuos no peligrosos para su reciclaje.</li><li>Cinco proyectos de eficiencia energética cofinanciados por la Unión Europea (FEDER) para renovar las máquinas de inyección.</li></ul>
 </div></section>
 <section class="pide" aria-labelledby="pide-t"><div class="wrap"><div><h2 id="pide-t">Pida presupuesto</h2><p>Indíquenos el envase, la cantidad aproximada y si lo necesita decorado. Le respondemos por teléfono o por correo.</p></div><div class="acc"><a class="btn btn-p" href="contacto.html">Pedir presupuesto</a><a class="btn btn-s" href="tel:+34967498408">Llamar al 967 498 408</a></div></div></section>
 </main>
@@ -85,11 +111,11 @@
 <div class="pie-cols">
 <div><img class="logo-pie" src="img/logo-garpeber-blanco.png" alt="Garpeber Plásticos" width="885" height="404" loading="lazy"><p>Fabricantes de envases de plástico por inyección en Villanueva de la Jara (Cuenca).</p></div>
 <div><h2>Contacto</h2><ul><li>Camino de Alarcón s/n<br>16230 Villanueva de la Jara<br>Cuenca</li><li><a href="tel:+34967498408">967 498 408</a></li><li><a href="tel:+34638987465">638 98 74 65</a></li><li><a href="mailto:garpeber@garpeber.com">garpeber@garpeber.com</a></li></ul></div>
-<div><h2>Páginas</h2><ul><li><a href="empresa.html">Empresa</a></li><li><a href="productos.html">Productos</a></li><li><a href="decoracion-iml.html">Decoración IML</a></li><li><a href="calidad-medio-ambiente.html">Calidad y medio ambiente</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
+<div><h2>Páginas</h2><ul><li><a href="empresa.html">Empresa</a></li><li><a href="productos.html">Productos</a></li><li><a href="decoracion-iml.html">Decoración IML</a></li><li><a href="disene-su-cubo.html">Diseñe su cubo</a></li><li><a href="calidad-medio-ambiente.html">Calidad y medio ambiente</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
 <div><h2>Proyectos cofinanciados</h2><p>Unión Europea. Fondo Europeo de Desarrollo Regional (FEDER).</p><a href="calidad-medio-ambiente.html#energia">Ver proyectos</a></div>
 </div>
 <div class="pie-base"><span>© 2026 Plásticos Garpeber, S.L.</span><ul><li><a href="https://garpeber.com/gdpr/Aviso_legal.pdf">Aviso legal</a></li><li><a href="https://garpeber.com/gdpr/Politica_Privacidad.pdf">Privacidad</a></li><li><a href="https://garpeber.com/gdpr/cookies.pdf">Cookies</a></li></ul></div>
 </div></footer>
-<script src="js/main.js?v=1"></script>
+<script src="js/main.js?v=7"></script>
 </body>
 </html>

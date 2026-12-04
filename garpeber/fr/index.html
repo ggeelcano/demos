@@ -15,7 +15,7 @@
 <meta property="og:description" content="Nous fabriquons des seaux en plastique de 15 et 4 litres, des emballages sur mesure avec décoration IML et des barquettes pour champignons à Villanueva de la Jara (Cuenca, Espagne).">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://ggeelcano.github.io/demos/garpeber/fr/">
-<meta property="og:image" content="https://ggeelcano.github.io/demos/garpeber/img/og.jpg?v=1">
+<meta property="og:image" content="https://ggeelcano.github.io/demos/garpeber/img/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/estilo.css?v=2">
+<link rel="stylesheet" href="../css/estilo.css?v=7">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="../js/cubo3d.js?v=7">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Plásticos Garpeber, S.L.","url":"https://garpeber.com/","logo":"https://garpeber.com/img/logo-garpeber.png","email":"garpeber@garpeber.com","telephone":"+34 967 498 408","foundingDate":"2007","address":{"@type":"PostalAddress","streetAddress":"Camino de Alarcón s/n","postalCode":"16230","addressLocality":"Villanueva de la Jara","addressRegion":"Cuenca","addressCountry":"ES"}}</script>
 </head>
 <body>
@@ -36,24 +39,39 @@
 <header class="cab"><div class="wrap">
 <a class="logo" href="index.html"><img src="../img/logo-garpeber.png" alt="Garpeber Plásticos" width="885" height="404"></a>
 <button class="hamb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span class="barras" aria-hidden="true"></span>Menu</button>
-<nav class="menu" id="menu" aria-label="Menu"><ul><li><a href="entreprise.html">Entreprise</a></li><li><a href="produits.html">Produits</a></li><li><a href="decoration-iml.html">Décoration IML</a></li><li><a href="qualite-environnement.html">Qualité et environnement</a></li><li><a href="contact.html">Contact</a></li><li class="m-cta"><a class="btn btn-p" href="contact.html">Demander un devis</a></li></ul></nav>
+<nav class="menu" id="menu" aria-label="Menu"><ul><li><a href="entreprise.html">Entreprise</a></li><li><a href="produits.html">Produits</a></li><li><a href="decoration-iml.html">Décoration IML</a></li><li><a href="configurateur.html">Configurateur</a></li><li><a href="qualite-environnement.html">Qualité</a></li><li><a href="contact.html">Contact</a></li><li class="m-cta"><a class="btn btn-p" href="contact.html">Demander un devis</a></li></ul></nav>
 <a class="btn btn-p cta" href="contact.html">Demander un devis</a>
 </div></header>
 <main id="contenido">
 <section class="hero"><div class="wrap">
-<div><h1>Emballages en plastique injecté</h1><p class="lead">Nous fabriquons des seaux de 15 et 4 litres, des emballages sur mesure et des barquettes pour champignons dans notre usine de Villanueva de la Jara (Cuenca, Espagne). Nous travaillons pour l’industrie de la peinture, l’agroalimentaire et la chimie.</p><div class="acc"><a class="btn btn-p" href="contact.html">Demander un devis</a><a class="btn btn-s" href="produits.html">Voir les produits</a></div></div>
-<figure><img src="../img/fabrica-fachada.jpg" alt="Bâtiment de Plásticos Garpeber avec le logo sur la façade et un camion de livraison" width="824" height="492"><figcaption>Notre usine à Villanueva de la Jara</figcaption></figure>
+<div class="hero-txt"><h1>Emballages en plastique injecté</h1><p class="lead">Nous fabriquons des seaux de 15 et 4 litres, des emballages sur mesure et des barquettes pour champignons dans notre usine de Villanueva de la Jara (Cuenca, Espagne). Nous travaillons pour l’industrie de la peinture, l’agroalimentaire et la chimie.</p><div class="acc"><a class="btn btn-p" href="contact.html">Demander un devis</a><a class="btn btn-s" href="produits.html">Voir les produits</a></div></div>
+<div class="hero-3d">
+<div class="escena" id="escena-hero" role="img" aria-label="Vue 3D du seau Garpeber de 15 litres"><img class="poster" src="../img/cubo-15l-blanco.jpg" alt="" width="545" height="560"><p class="pista" aria-hidden="true">Faites-le pivoter</p></div>
+<div class="hero-col"><span>Couleurs</span><span class="dots"><button type="button" data-color="blanco" aria-pressed="true" aria-label="Blanc" style="--c:#eef0ee"></button><button type="button" data-color="amarillo" aria-pressed="false" aria-label="Jaune" style="--c:#f4cc12"></button><button type="button" data-color="azul" aria-pressed="false" aria-label="Bleu" style="--c:#1d4fd8"></button><button type="button" data-color="rojo" aria-pressed="false" aria-label="Rouge" style="--c:#dc2a1c"></button></span><a href="configurateur.html">Personnalisez votre seau avec votre logo</a></div>
+</div>
 </div></section>
+<script type="module">
+import { crearCubo } from '../js/cubo3d.js?v=7';
+const esc = document.getElementById('escena-hero');
+try {
+  const cubo = await crearCubo(esc, { imagen: '../img/logo-garpeber.png', girar: true, elev: 12, controles: 'giro' });
+  const bs = [...document.querySelectorAll('.hero-col button')], orden = ["blanco","amarillo","azul","rojo"];
+  let i = 0, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const marcar = k => bs.forEach(b => b.setAttribute('aria-pressed', b.dataset.color === k));
+  bs.forEach(b => b.addEventListener('click', () => { auto = false; cubo.setColor(b.dataset.color); marcar(b.dataset.color); }));
+  setInterval(() => { if (!auto || document.hidden) return; i = (i + 1) % orden.length; cubo.setColor(orden[i]); marcar(orden[i]); }, 3800);
+} catch (e) { esc.classList.add('sin3d'); }
+</script>
 <section class="sec alt" aria-labelledby="t-prod"><div class="wrap">
 <div class="sec-cab"><h2 class="tit"><span id="t-prod">Produits</span></h2><a href="produits.html">Tous les produits</a></div><div class="raya"></div>
 <p class="intro">Des emballages standard en plusieurs couleurs et des emballages fabriqués selon les besoins de chaque client.</p>
 <div class="prods">
-<article class="prod"><div class="foto"><img src="../img/cubo-15l-blanco.jpg" alt="Seau blanc de 15 litres avec couvercle, anse métallique et logo Garpeber" width="545" height="560" loading="lazy"></div><div class="txt"><h3>Seau de 15 litres</h3><p>Avec couvercle et anse métallique. Blanc, jaune, bleu ou rouge.</p><a class="mas" href="produits.html#cubo-15">Voir le produit</a></div></article>
-<article class="prod"><div class="foto"><img src="../img/cubos-rojo.jpg" alt="Seaux rouges de 15 et 4 litres avec couvercle et anse métallique" width="490" height="480" loading="lazy"></div><div class="txt"><h3>Seau de 4 litres</h3><p>Le même modèle en petit format.</p><a class="mas" href="produits.html#cubo-4">Voir le produit</a></div></article>
-<article class="prod"><div class="foto"><img src="../img/cubos-amarillo.jpg" alt="Seaux jaunes de 15 et 4 litres" width="490" height="480" loading="lazy"></div><div class="txt"><h3>Emballages sur mesure</h3><p>Dimensions et caractéristiques adaptées au produit à contenir.</p><a class="mas" href="produits.html#a-medida">Voir le produit</a></div></article>
-<article class="prod"><div class="foto"><svg viewBox="0 0 400 400" role="img" aria-label="Dessin de la barquette pour champignons" xmlns="http://www.w3.org/2000/svg">
-<rect width="400" height="400" fill="#eef3f6"/>
-<ellipse cx="205" cy="300" rx="150" ry="26" fill="#dfe7ec"/>
+<article class="prod aparece"><div class="foto"><img src="../img/cubo-15l-blanco.jpg" alt="Seau blanc de 15 litres avec couvercle, anse métallique et logo Garpeber" width="545" height="560" loading="lazy"></div><div class="txt"><h3>Seau de 15 litres</h3><p>Avec couvercle et anse métallique. Blanc, jaune, bleu ou rouge.</p><a class="mas" href="produits.html#cubo-15">Voir le produit</a></div></article>
+<article class="prod aparece"><div class="foto"><img src="../img/cubos-rojo.jpg" alt="Seaux rouges de 15 et 4 litres avec couvercle et anse métallique" width="490" height="480" loading="lazy"></div><div class="txt"><h3>Seau de 4 litres</h3><p>Le même modèle en petit format.</p><a class="mas" href="produits.html#cubo-4">Voir le produit</a></div></article>
+<article class="prod aparece"><div class="foto"><img src="../img/cubos-amarillo.jpg" alt="Seaux jaunes de 15 et 4 litres" width="490" height="480" loading="lazy"></div><div class="txt"><h3>Emballages sur mesure</h3><p>Dimensions et caractéristiques adaptées au produit à contenir.</p><a class="mas" href="produits.html#a-medida">Voir le produit</a></div></article>
+<article class="prod aparece"><div class="foto"><svg viewBox="0 0 400 400" role="img" aria-label="Dessin de la barquette pour champignons" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="400" fill="#fff"/>
+<ellipse cx="205" cy="300" rx="150" ry="26" fill="#eef2f5"/>
 <g stroke="#5f6b75" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
 <path d="M58 178 L176 232 L176 292 L74 244 Z" fill="#f6f8f9"/>
 <path d="M176 232 L346 172 L332 226 L176 292 Z" fill="#e6ecf0"/>
@@ -68,16 +86,24 @@
 </svg></div><div class="txt"><h3>Barquette pour champignons</h3><p>Une barquette conçue pour les champignons.</p><a class="mas" href="produits.html#bandeja">Voir le produit</a></div></article>
 </div></div></section>
 <section class="sec" aria-labelledby="t-iml"><div class="wrap duo">
-<figure><img src="../img/cubo-iml.jpg" alt="Seau avec décoration IML" width="480" height="520" loading="lazy"></figure>
-<div><div class="sec-cab"><h2 class="tit"><span id="t-iml">Décoration IML</span></h2></div><div class="raya"></div><p>Avec l’IML (In Mould Label), un robot place l’étiquette dans le moule et le plastique fusionne avec elle lors de l’injection. Le visuel fait partie de la paroi de l’emballage.</p><ul class="puntos"><li>L’étiquette ne peut pas se décoller.</li><li>L’emballage sort de la machine déjà décoré, sans étiquetage ultérieur.</li><li>Impression de qualité photographique et finition haute brillance.</li><li>Minimums de production très bas.</li></ul><a class="btn btn-s" href="decoration-iml.html">En savoir plus sur l’IML</a></div>
+<figure class="aparece"><img src="../img/cubo-iml.jpg" alt="Seau avec décoration IML" width="480" height="520" loading="lazy"></figure>
+<div class="aparece"><div class="sec-cab"><h2 class="tit"><span id="t-iml">Décoration IML</span></h2></div><div class="raya"></div><p>Avec l’IML (In Mould Label), un robot place l’étiquette dans le moule et le plastique fusionne avec elle lors de l’injection. Le visuel fait partie de la paroi de l’emballage.</p><ul class="puntos"><li>L’étiquette ne peut pas se décoller.</li><li>L’emballage sort de la machine déjà décoré, sans étiquetage ultérieur.</li><li>Impression de qualité photographique et finition haute brillance.</li><li>Minimums de production très bas.</li></ul><div class="acc"><a class="btn btn-p" href="configurateur.html">Essayez avec votre logo</a><a class="btn btn-s" href="decoration-iml.html">En savoir plus sur l’IML</a></div></div>
+</div></section>
+<section class="proceso" aria-labelledby="t-como"><div class="wrap">
+<h2 class="tit" id="t-como">Notre méthode</h2><div class="raya"></div>
+<ol class="pasos"><li class="aparece"><span class="num">01</span><h3>Demande</h3><p>Vous nous indiquez ce que vous devez emballer, en quelle quantité et avec quelle décoration.</p></li><li class="aparece"><span class="num">02</span><h3>Conception</h3><p>Nous définissons l’emballage et préparons l’étiquette IML avec votre visuel.</p></li><li class="aparece"><span class="num">03</span><h3>Injection</h3><p>Nous fabriquons dans notre usine de Villanueva de la Jara, avec des presses à injecter renouvelées pour consommer moins d’énergie.</p></li><li class="aparece"><span class="num">04</span><h3>Contrôle</h3><p>Nous contrôlons la production sur toutes les lignes de fabrication.</p></li><li class="aparece"><span class="num">05</span><h3>Livraison</h3><p>Nous préparons la commande et organisons l’expédition.</p></li></ol>
+</div></section>
+<section class="sec" aria-labelledby="t-fab"><div class="wrap duo fab">
+<figure class="aparece"><img src="../img/fabrica-fachada.jpg" alt="Bâtiment de Plásticos Garpeber avec le logo sur la façade et un camion de livraison" width="824" height="492" loading="lazy"><figcaption>Notre usine à Villanueva de la Jara</figcaption></figure>
+<div class="aparece"><div class="sec-cab"><h2 class="tit"><span id="t-fab">Notre propre usine</span></h2></div><div class="raya"></div><p>Nous fabriquons à Villanueva de la Jara (Cuenca, Espagne) depuis 2007. Nous avons investi près de 1,2 million d’euros dans des presses à injecter plus efficaces, grâce à cinq projets cofinancés par l’Union européenne.</p><div class="acc"><a class="btn btn-s" href="entreprise.html">Découvrir l’entreprise</a></div></div>
 </div></section>
 <section class="sec alt" aria-labelledby="t-sec"><div class="wrap">
 <div class="sec-cab"><h2 class="tit"><span id="t-sec">Secteurs</span></h2></div><div class="raya"></div>
-<ul class="lista sectores"><li><strong>Peinture</strong><span>Emballages pour les fabricants de peinture.</span></li><li><strong>Agroalimentaire</strong><span>Emballages pour l’industrie agroalimentaire.</span></li><li><strong>Chimie</strong><span>Emballages pour produits chimiques.</span></li><li><strong>Champignons</strong><span>Barquette conçue pour les champignons.</span></li></ul>
+<ul class="lista sectores aparece"><li><strong>Peinture</strong><span>Emballages pour les fabricants de peinture.</span></li><li><strong>Agroalimentaire</strong><span>Emballages pour l’industrie agroalimentaire.</span></li><li><strong>Chimie</strong><span>Emballages pour produits chimiques.</span></li><li><strong>Champignons</strong><span>Barquette conçue pour les champignons.</span></li></ul>
 </div></section>
 <section class="sec" aria-labelledby="t-cal"><div class="wrap">
 <div class="sec-cab"><h2 class="tit"><span id="t-cal">Qualité et environnement</span></h2><a href="qualite-environnement.html">En savoir plus</a></div><div class="raya"></div>
-<ul class="puntos"><li>Contrôle qualité sur toutes les lignes de fabrication.</li><li>Collecte et gestion des déchets non dangereux en vue de leur recyclage.</li><li>Cinq projets d’efficacité énergétique cofinancés par l’Union européenne (FEDER) pour renouveler nos presses à injecter.</li></ul>
+<ul class="puntos aparece"><li>Contrôle qualité sur toutes les lignes de fabrication.</li><li>Collecte et gestion des déchets non dangereux en vue de leur recyclage.</li><li>Cinq projets d’efficacité énergétique cofinancés par l’Union européenne (FEDER) pour renouveler nos presses à injecter.</li></ul>
 </div></section>
 <section class="pide" aria-labelledby="pide-t"><div class="wrap"><div><h2 id="pide-t">Demandez un devis</h2><p>Indiquez-nous l’emballage, la quantité approximative et si vous souhaitez une décoration. Nous vous répondrons par téléphone ou par e-mail.</p></div><div class="acc"><a class="btn btn-p" href="contact.html">Demander un devis</a><a class="btn btn-s" href="tel:+34967498408">Appeler le +34 967 498 408</a></div></div></section>
 </main>
@@ -85,11 +111,11 @@
 <div class="pie-cols">
 <div><img class="logo-pie" src="../img/logo-garpeber-blanco.png" alt="Garpeber Plásticos" width="885" height="404" loading="lazy"><p>Fabricant d’emballages en plastique injecté à Villanueva de la Jara (Cuenca, Espagne).</p></div>
 <div><h2>Contact</h2><ul><li>Camino de Alarcón s/n<br>16230 Villanueva de la Jara<br>Cuenca, Espagne</li><li><a href="tel:+34967498408">+34 967 498 408</a></li><li><a href="tel:+34638987465">+34 638 98 74 65</a></li><li><a href="mailto:garpeber@garpeber.com">garpeber@garpeber.com</a></li></ul></div>
-<div><h2>Pages</h2><ul><li><a href="entreprise.html">Entreprise</a></li><li><a href="produits.html">Produits</a></li><li><a href="decoration-iml.html">Décoration IML</a></li><li><a href="qualite-environnement.html">Qualité et environnement</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h2>Pages</h2><ul><li><a href="entreprise.html">Entreprise</a></li><li><a href="produits.html">Produits</a></li><li><a href="decoration-iml.html">Décoration IML</a></li><li><a href="configurateur.html">Personnalisez votre seau</a></li><li><a href="qualite-environnement.html">Qualité et environnement</a></li><li><a href="contact.html">Contact</a></li></ul></div>
 <div><h2>Projets cofinancés</h2><p>Union européenne. Fonds européen de développement régional (FEDER).</p><a href="qualite-environnement.html#energia">Voir les projets</a></div>
 </div>
 <div class="pie-base"><span>© 2026 Plásticos Garpeber, S.L.</span><ul><li><a href="https://garpeber.com/gdpr/Aviso_legal.pdf">Mentions légales</a></li><li><a href="https://garpeber.com/gdpr/Politica_Privacidad.pdf">Confidentialité</a></li><li><a href="https://garpeber.com/gdpr/cookies.pdf">Cookies</a></li></ul></div>
 </div></footer>
-<script src="../js/main.js?v=1"></script>
+<script src="../js/main.js?v=7"></script>
 </body>
 </html>

@@ -1,4 +1,13 @@
 (function () {
+  // Aparición suave de bloques al hacer scroll
+  var ap = document.querySelectorAll('.aparece');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    ap.forEach(function (el) { io.observe(el); });
+  } else ap.forEach(function (el) { el.classList.add('visto'); });
+
   // Menú móvil
   var b = document.querySelector('.hamb'), m = document.getElementById('menu');
   if (b && m) {
@@ -24,8 +33,12 @@
   // Formulario de presupuesto
   var f = document.getElementById('form-presupuesto');
   if (f) {
-    var q = new URLSearchParams(location.search).get('producto');
-    if (q) { var s = f.querySelector('[name=producto]'); for (var i = 0; i < s.options.length; i++) if (s.options[i].value === q) s.selectedIndex = i; }
+    var qs = new URLSearchParams(location.search);
+    ['producto', 'iml'].forEach(function (n) {
+      var v = qs.get(n), s = f.querySelector('[name=' + n + ']');
+      if (v && s) for (var i = 0; i < s.options.length; i++) if (s.options[i].value === v) s.selectedIndex = i;
+    });
+    if (qs.get('msg')) f.querySelector('[name=mensaje]').value = qs.get('msg');
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!f.reportValidity()) return;

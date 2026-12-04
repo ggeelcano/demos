@@ -222,3 +222,140 @@ textarea{min-height:120px;resize:vertical}
   html{scroll-behavior:auto}
   *{transition:none!important;animation:none!important}
 }
+
+/* ===== v2: más presencia ===== */
+.hero{padding:64px 0 72px;background:linear-gradient(180deg,#fff 0%,#f6f8fa 100%);border-bottom:1px solid var(--ln)}
+.hero .wrap{grid-template-columns:1fr 1fr;gap:40px}
+.hero h1{font-size:54px;letter-spacing:-.02em;line-height:1.08;margin-bottom:22px}
+.hero .lead{font-size:19px}
+.tit{font-size:32px;letter-spacing:-.01em}
+.sec{padding:84px 0}
+.prod .foto,.ficha .foto{background:#fff}
+.prod .foto{border-bottom:1px solid var(--ln)}
+.ficha .foto{border:1px solid var(--ln)}
+.prod{transition:box-shadow .2s,transform .2s}
+.prod:hover{box-shadow:0 10px 28px rgba(31,35,40,.08);transform:translateY(-2px)}
+
+/* Escena 3D */
+.hero-3d{display:flex;flex-direction:column;align-items:center}
+.escena{position:relative;width:100%;max-width:540px;aspect-ratio:1/1;background:radial-gradient(closest-side,#fff 0%,#f1f4f7 70%,rgba(241,244,247,0) 100%)}
+.escena canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.escena .poster{position:absolute;left:16%;top:12%;width:68%;height:76%;object-fit:contain;transition:opacity .5s;pointer-events:none}
+.escena.listo .poster{opacity:0}
+.escena.sin3d .poster{opacity:1}
+.escena .cargando{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:13px;color:var(--gr);margin:0}
+.escena.listo .cargando{display:none}
+.escena canvas{cursor:grab}
+.escena canvas:active{cursor:grabbing}
+.hero-col{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;font-size:14.5px;color:var(--gr);margin-top:6px}
+.hero-col .dots{display:flex;gap:8px}
+.hero-col button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:var(--c);box-shadow:0 0 0 1px #b9c0c7;cursor:pointer;padding:0}
+.hero-col button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--tx)}
+.hero-col a{font-weight:600;text-decoration:none}
+
+/* Cómo trabajamos */
+.proceso{background:var(--osc);color:#c9d1d9;padding:84px 0}
+.proceso .tit{color:#fff}
+.proceso .raya{background:#3d444c}
+.pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
+.pasos li{border-top:1px solid #3d444c;padding-top:18px}
+.pasos .num{display:block;color:#ff8a4c;font-weight:600;font-size:15px;letter-spacing:.04em;margin-bottom:10px}
+.pasos h3{color:#fff;font-size:19px;margin:0 0 8px}
+.pasos p{margin:0;font-size:15px;line-height:1.55}
+
+/* Fábrica */
+.fab{grid-template-columns:7fr 5fr}
+.fab figure img{max-width:none;border-radius:4px}
+
+/* Configurador */
+.conf{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.conf-vista{position:sticky;top:100px}
+.escena.grande{max-width:none;background:radial-gradient(closest-side,#fff 0%,#eef2f5 75%,#f6f8fa 100%);border:1px solid var(--ln);border-radius:6px;cursor:grab}
+.escena.grande:active{cursor:grabbing}
+.conf-vista .nota{margin-top:10px}
+.conf-panel fieldset{border:0;padding:0;margin:0 0 22px}
+.conf-panel legend,.conf-panel .etq,.campo-escala label{font-weight:600;font-size:15px;margin:0 0 10px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label,.swatches label{position:relative;margin:0;font-weight:500;font-size:15px;cursor:pointer}
+.seg input,.swatches input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:block;padding:9px 16px;border:1px solid #c4cad0;border-radius:4px;background:#fff}
+.seg input:checked+span{border-color:var(--tx);box-shadow:inset 0 0 0 1px var(--tx);background:#f6f8fa}
+.seg input:focus-visible+span,.swatches input:focus-visible+.sw{outline:2px solid #1d4ed8;outline-offset:2px}
+.swatches{display:flex;flex-wrap:wrap;gap:16px}
+.swatches label{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13.5px;color:var(--gr)}
+.swatches .sw{width:40px;height:40px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 1px #b9c0c7}
+.swatches input:checked+.sw{box-shadow:0 0 0 2px var(--tx)}
+.swatches input:checked~span:last-child{color:var(--tx);font-weight:600}
+.campo-img{margin-bottom:22px}
+.campo-img .btn{cursor:pointer}
+.oculto{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.oculto:focus-visible+label{outline:2px solid #1d4ed8;outline-offset:2px}
+.nombre-img{font-size:14px;color:var(--gr);margin-left:8px;word-break:break-all}
+.ayuda{font-size:13px;color:var(--gr);margin:8px 0 0}
+.campo-escala{margin-bottom:22px}
+.campo-escala input{padding:0;border:0;accent-color:var(--ac)}
+.resumen{font-size:14.5px;background:var(--bg2);border:1px solid var(--ln);border-radius:4px;padding:10px 14px}
+
+/* Aparición suave al hacer scroll */
+.js .aparece{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .aparece.visto{opacity:1;transform:none}
+.pasos li.aparece:nth-child(2){transition-delay:.08s}.pasos li.aparece:nth-child(3){transition-delay:.16s}
+.pasos li.aparece:nth-child(4){transition-delay:.24s}.pasos li.aparece:nth-child(5){transition-delay:.32s}
+.prods .aparece:nth-child(2){transition-delay:.07s}.prods .aparece:nth-child(3){transition-delay:.14s}.prods .aparece:nth-child(4){transition-delay:.21s}
+
+@media (max-width:1100px){
+  .pasos{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:860px){
+  .hero{padding:28px 0 40px}
+  .hero .wrap{grid-template-columns:1fr;gap:20px}
+  .hero h1{font-size:34px}
+  .hero .lead{font-size:17px}
+  .escena{max-width:360px}
+  .tit{font-size:26px}
+  .sec,.proceso{padding:56px 0}
+  .pasos{grid-template-columns:1fr;gap:0}
+  .pasos li{display:grid;grid-template-columns:48px 1fr;column-gap:8px;padding:16px 0}
+  .pasos .num{grid-row:span 2;margin:2px 0 0}
+  .fab,.conf{grid-template-columns:1fr;gap:28px}
+  .conf-vista{position:static}
+  .escena.grande{max-width:460px;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .aparece{opacity:1;transform:none}
+  .prod:hover{transform:none}
+}
+
+/* ===== v2.1: mover el cubo ===== */
+.escena .pista{position:absolute;left:0;right:0;bottom:4%;margin:0;text-align:center;font-size:13px;color:var(--gr);pointer-events:none;opacity:0;transition:opacity .5s}
+.escena.listo .pista{opacity:1}
+.vistas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.vistas .btn{padding:8px 14px;font-size:14.5px;font-weight:500}
+.vistas .btn[aria-pressed="true"]{border-color:var(--tx);box-shadow:inset 0 0 0 1px var(--tx);background:#f6f8fa}
+.vistas .zoom{display:flex;gap:8px;margin-left:auto}
+.vistas .zoom .btn{width:42px;padding:8px 0;font-size:18px;line-height:1.1}
+@media (max-width:480px){
+  .vistas{gap:6px}
+  .vistas .btn{padding:8px 11px;font-size:14px}
+  .vistas .zoom{margin-left:0}
+}
+
+/* ===== v2.2: visor 3D dentro de cada ficha ===== */
+.visor{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ficha .visor .escena.ficha3d{max-width:none;width:100%;aspect-ratio:1/1;background:radial-gradient(closest-side,#fff 0%,#eef2f5 78%,#f6f8fa 100%)}
+.visor .foto-real{display:none}
+.visor.modo-foto .foto-real{display:block}
+.visor.modo-foto .escena{display:none}
+.visor.modo-foto .visor-dots,.visor.modo-foto .visor-dec,.visor.modo-foto .visor-vistas,.visor.sin3d .visor-ctrl{display:none}
+.visor-ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.visor-dots{display:flex;gap:8px}
+.visor-dots button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:var(--c);box-shadow:0 0 0 1px #b9c0c7;cursor:pointer;padding:0}
+.visor-dots button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--tx)}
+.visor-dec{display:flex}
+.visor-dec button{padding:6px 14px;border:1px solid #c4cad0;background:#fff;color:var(--tx);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.visor-dec button:first-child{border-radius:4px 0 0 4px}
+.visor-dec button:last-child{border-radius:0 4px 4px 0;border-left:0}
+.visor-dec button[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#fff}
+.visor-vistas{display:flex;flex-wrap:wrap;gap:6px}
+.visor-vistas .btn,.visor .ver-foto{padding:6px 11px;font-size:14px;font-weight:500}
+@media (max-width:860px){ .ficha .visor{max-width:420px;width:100%} }
