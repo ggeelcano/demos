@@ -27,6 +27,7 @@
       var c = bm.closest('.mapa');
       c.innerHTML = '<iframe title="' + bm.getAttribute('data-titulo') + '" src="https://www.google.com/maps?q=39.4452514,-1.9596045&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
       c.classList.add('cargado');
+      c.querySelector('iframe').focus(); // el botón desaparece: el foco pasa al mapa y no vuelve al principio de la página
     });
   }
 
