@@ -66,23 +66,15 @@
   if (!quieto && msgs.length > 1) setInterval(() => { msgs[im].classList.remove('on'); im = (im + 1) % msgs.length; msgs[im].classList.add('on'); }, 4000);
 
   // ---------- portada ----------
-  const hero = $('.hero');
-  const slides = $$('.slide', hero), htabs = $$('.hero-nav button', hero);
-  let is = 0, htimer;
-  const irSlide = n => {
-    slides[is].classList.remove('on'); htabs[is].classList.remove('on'); htabs[is].setAttribute('aria-selected', 'false');
-    is = (n + slides.length) % slides.length;
-    slides[is].classList.add('on'); htabs[is].classList.add('on'); htabs[is].setAttribute('aria-selected', 'true');
-    $('img', slides[(is + 1) % slides.length]).loading = 'eager';
+  const hero = $('.hero'); // (la portada es ahora el perchero; se mantiene por si vuelve el carrusel)
+  if (hero) {
+    const slides = $$('.slide', hero), htabs = $$('.hero-nav button', hero);
+    let is = 0, htimer;
+    const programar = () => { clearTimeout(htimer); if (!quieto && !hero.classList.contains('pausa')) htimer = setTimeout(() => irSlide(is + 1), 6500); };
+    const irSlide = k => { slides[is].classList.remove('on'); htabs[is].classList.remove('on'); is = (k + slides.length) % slides.length; slides[is].classList.add('on'); htabs[is].classList.add('on'); programar(); };
+    htabs.forEach((t, k) => t.addEventListener('click', () => irSlide(k)));
     programar();
-  };
-  const programar = () => { clearTimeout(htimer); if (!quieto && !hero.classList.contains('pausa')) htimer = setTimeout(() => irSlide(is + 1), 6500); };
-  htabs.forEach((t, i) => t.addEventListener('click', () => irSlide(i)));
-  hero.addEventListener('mouseenter', () => { hero.classList.add('pausa'); clearTimeout(htimer); });
-  hero.addEventListener('mouseleave', () => { hero.classList.remove('pausa'); programar(); });
-  hero.addEventListener('focusin', () => { hero.classList.add('pausa'); clearTimeout(htimer); });
-  hero.addEventListener('focusout', () => { hero.classList.remove('pausa'); programar(); });
-  programar();
+  }
 
   // ---------- menú móvil ----------
   const menu = $('#menu'), velo = $('#velo'), abrirM = $('#abrirMenu');

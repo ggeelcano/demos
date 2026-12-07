@@ -10,6 +10,8 @@ const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const euro = n => n.toFixed(2).replace('.', ',') + ' €';
 fs.mkdirSync(OUTDIR, { recursive: true });
+// cada archivo propio lleva la huella de su contenido: al republicar nadie se queda con el CSS o el JS viejo en caché
+const ver = f => f + '?v=' + require('crypto').createHash('md5').update(fs.readFileSync(path.join(OUTDIR, f))).digest('hex').slice(0, 8);
 
 // medidas de las imágenes (v1 + v2)
 const dimsDe = {};
@@ -59,6 +61,25 @@ const P = [
   { id: 'gorra-mono', tipo: 'consulta', tabs: 'gor', nombre: 'Gorra personalizada · monograma', tag: 'Ejemplo de diseño', img: ['e2770236'], fit: 'contain' },
   { id: 'gorra-calavera', tipo: 'consulta', tabs: 'gor', nombre: 'Gorra personalizada · calavera', tag: 'Ejemplo de diseño', img: ['5b3d3f27'], fit: 'contain' },
 ];
+// ---------- Perchero (portada, reel de la tienda HALE) y órbita (reel de @ngocbuildswebsites) ----------
+const INFO_LAB = [['Personalización', 'Logo delante de hasta 10 × 10 cm incluido. Si quieres también la espalda: +4,90 € hasta 15 × 15 cm o +7,90 € hasta 25 × 30 cm.'], ['Tallas', 'De la XS a la XXL.'], ['Envío', '5,50 € por pedido a la península. Gratis en Rubí.']];
+const INFO_DTF = [['Personalización', 'Un estampado incluido, delante o detrás. Segunda cara: +4,90 € hasta 15 × 15 cm o +7,90 € hasta 25 × 30 cm.'], ['Tallas', 'De la XS a la XXL, en 14 colores.'], ['Envío', '5,50 € por pedido a la península. Gratis en Rubí.']];
+const INFO_CON = [['Personalización', 'Impresión DTF con tu logo o tu diseño.'], ['Precio', 'Te lo pasamos por WhatsApp según la cantidad.'], ['Envío', 'A toda España desde Rubí (Barcelona).']];
+const cLab = (k, color) => ({ id: color, n: color === 'naranja' ? 'Naranja flúor' : 'Amarillo flúor', pz: `pz-${k}-${color}`, pzb: `pz-${k}-${color}-b` });
+const PERCHA = [
+  { n: 'Camiseta laboral', cat: 'Ropa laboral', tipo: 'laboral', id: 'cam-refl', precio: 14.9, desc: 'Reflectante y con tu logo delante. Desde una unidad.', colores: [cLab('cam', 'naranja'), cLab('cam', 'amarillo')], info: INFO_LAB },
+  { n: 'Polo laboral', cat: 'Ropa laboral', tipo: 'laboral', id: 'polo-refl', precio: 19.9, desc: 'Reflectante y con tu logo delante. Desde una unidad.', colores: [cLab('polo', 'amarillo'), cLab('polo', 'naranja')], info: INFO_LAB },
+  { n: 'Sudadera laboral', cat: 'Ropa laboral', tipo: 'laboral', id: 'sud-refl', precio: 29.9, desc: 'Reflectante y con tu logo delante. Desde una unidad.', colores: [cLab('sud', 'naranja'), cLab('sud', 'amarillo')], info: INFO_LAB },
+  { n: 'Chaqueta laboral', cat: 'Ropa laboral', tipo: 'laboral', id: 'cha-refl', precio: 44.9, desc: 'Reflectante y con tu logo delante. Desde una unidad.', colores: [cLab('cha', 'amarillo'), cLab('cha', 'naranja')], info: INFO_LAB },
+  { n: 'Camiseta personalizada', cat: 'Personalizada', tipo: 'dtf', precio: 14.9, desc: 'Sube tu diseño y colócalo delante, detrás o en los dos lados.', colores: [{ id: 'negro', n: 'Negro', pz: 'pz-cam-ms', pzb: 'pz-cam-ms-b' }, { id: 'blanco', n: 'Blanco', pz: 'pz-cam-blanca', pzb: 'pz-cam-blanca-b' }], info: INFO_DTF },
+  { n: 'Sudadera con capucha', cat: 'Personalizada', tipo: 'consulta', precio: null, desc: 'Con tu logo o tu diseño, para grupos, clubes y empresas.', colores: [{ id: 'negro', n: 'Negro', pz: 'pz-sudadera', pzb: 'pz-sudadera-b' }], info: INFO_CON },
+  { n: 'Polo personalizable', cat: 'Personalizada', tipo: 'consulta', precio: null, desc: 'Con el logo de tu empresa en el pecho.', colores: [{ id: 'negro', n: 'Negro', pz: 'pz-polo-negro', pzb: 'pz-polo-negro-b' }], info: INFO_CON },
+  { n: 'Chaqueta softshell', cat: 'Personalizada', tipo: 'consulta', precio: null, desc: 'Con el logo de tu empresa, para el frío.', colores: [{ id: 'negro', n: 'Negro', pz: 'pz-softshell', pzb: null }], info: INFO_CON },
+];
+// solo se ofrece «Detrás» si la foto de la espalda existe
+for (const p of PERCHA) for (const c of p.colores) if (c.pzb && !fs.existsSync(path.join(ROOT, 'img', c.pzb + '.webp'))) c.pzb = null;
+const ORBITA = { precio: 14.9, items: [['negro', 'Negro', 'Camiseta negra'], ['blanco', 'Blanco', 'Camiseta blanca'], ['rojo', 'Rojo', 'Camiseta roja'], ['azul', 'Azul marino', 'Camiseta azul marino'], ['verde', 'Verde', 'Camiseta verde'], ['amarillo', 'Amarillo', 'Camiseta amarilla'], ['gris', 'Gris', 'Camiseta gris']].map(([k, n, t]) => ({ n, t, img: 'or-' + k })) };
+
 // ---------- Secciones copiadas de los vídeos (fotos del modelo y de las personas generadas con IA a partir de sus prendas) ----------
 const SALA_CATS = ['Camisetas', 'Polos', 'Sudaderas', 'Chaquetas', 'Accesorios'];
 const lab = (k, cat, id, color, n, precio) => ({ k, cat, tipo: 'laboral', id, color, n, sub: (color === 'naranja' ? 'Naranja' : 'Amarillo') + ' flúor · reflectante', mo: 'mo-' + k, pz: 'pz-' + k, precio });
@@ -217,6 +238,8 @@ const DATA = {
   P: Object.fromEntries(P.filter(p => p.tipo === 'laboral' || p.tipo === 'casa').map(p => [p.id, p])),
   sala: { cats: SALA_CATS, items: SALA },
   runway: RUNWAY,
+  percha: PERCHA,
+  orbita: ORBITA,
   trab: TRAB,
 };
 
@@ -240,12 +263,13 @@ const html = `<!doctype html>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='30' text-anchor='middle'%3E%3Ctspan fill='%23e10600'%3EM%3C/tspan%3E%3Ctspan fill='%23fff'%3ES%3C/tspan%3E%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="../img/hero-45b074f8.webp">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Permanent+Marker&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../img/pz-cam-naranja.webp">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<link rel="stylesheet" href="estilo.css">
-<link rel="stylesheet" href="videos.css">
+<link rel="stylesheet" href="${ver('estilo.css')}">
+<link rel="stylesheet" href="${ver('videos.css')}">
+<link rel="stylesheet" href="${ver('videos2.css')}">
 <script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'MS Diseño Textil', url: 'https://msdisenotextil.es',
   description: 'Personalización textil mediante impresión DTF para empresas, equipos, clubes, eventos y particulares desde Rubí (Barcelona).',
@@ -288,6 +312,7 @@ const html = `<!doctype html>
       <li><a href="#tienda" data-go="per">Personalizada</a></li>
       <li><a href="#tienda" data-go="gor">Gorras</a></li>
       <li><a href="#probador">Probador</a></li>
+      <li><a href="#orbita">Colores</a></li>
       <li><a href="#pasarela">Pasarela</a></li>
       <li><a href="#trabajos">Trabajos</a></li>
       <li><a href="#presupuesto">Empresas y clubes</a></li>
@@ -298,40 +323,38 @@ const html = `<!doctype html>
 
 <main id="main">
 
-<section class="hero" aria-roledescription="carrusel" aria-label="Destacados">
-  <div class="slides">
-    <article class="slide on" aria-label="1 de 3">
-      <img src="../img/hero-45b074f8.webp" alt="Prensa térmica estampando un diseño DTF en una camiseta negra" width="1280" height="832" fetchpriority="high">
-      <div class="slide-txt wrap">
-        <p class="kicker">Particulares · Desde 1 unidad</p>
-        <h1>Diseña tu camiseta</h1>
-        <p>Sube tu diseño, colócalo delante, detrás o en los dos lados y mira cómo queda antes de pedirla. Desde 14,90 €.</p>
-        <div class="btns"><a class="btn red" href="#disena">Diseñar ahora</a><a class="btn ghost" href="#pasarela">Ver la pasarela</a></div>
+<section class="percha" id="perchero" aria-labelledby="t-perchero">
+  <h1 id="t-perchero" class="sr">MS Diseño Textil: ropa personalizada con impresión DTF en Rubí (Barcelona)</h1>
+  <div class="pc-escena" id="pcEscena" data-modo="rail">
+    <div class="pc-area">
+      <span class="pc-rod" aria-hidden="true"></span>
+      <ul class="pc-prendas">
+${PERCHA.map((p, k) => `        <li class="pc-prenda"><button type="button" aria-label="Ver ${esc(p.n)}"><img class="pc-f" src="${IMG(p.colores[0].pz)}" alt="${esc(p.n)} en ${esc(p.colores[0].n.toLowerCase())}, colgada en la percha"${k === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}><img class="pc-b" alt="" loading="lazy"></button></li>`).join('\n')}
+      </ul>
+      <p class="pc-indice" aria-hidden="true"><b>01</b><i></i></p>
+      <div class="pc-ctl">
+        <button type="button" class="pc-prev" aria-label="Prenda anterior">←</button>
+        <button type="button" class="pc-next" aria-label="Prenda siguiente">→</button>
+        <span class="pc-caras" role="group" aria-label="Cara de la prenda"><button type="button" class="on" data-cara="f" aria-pressed="true">Delante</button><button type="button" data-cara="b" aria-pressed="false">Detrás</button></span>
+        <span class="pc-pista" aria-hidden="true">o arrastra para girarla</span>
       </div>
-    </article>
-    <article class="slide" aria-label="2 de 3">
-      <img src="../img/hero-ee790a54.webp" alt="Dos trabajadores con chaquetas de empresa personalizadas" width="1216" height="896" loading="lazy">
-      <div class="slide-txt wrap">
-        <p class="kicker">Empresas · Equipos de trabajo</p>
-        <h2 class="h1">Ropa laboral con tu logo</h2>
-        <p>Camisetas, polos, sudaderas y chaquetas reflectantes con tu logo. Precio cerrado y compra en la web.</p>
-        <div class="btns"><a class="btn white" href="#tienda" data-go="lab">Comprar ropa laboral</a><a class="btn ghost" href="#presupuesto">Pedir presupuesto</a></div>
+      <button type="button" class="pc-volver" hidden>Volver al perchero ×</button>
+    </div>
+    <div class="pc-txt">
+      <p class="pc-n"><span id="pcN">01</span> / ${dosCifras(PERCHA.length - 1)}<span class="pc-cat"> — Ropa laboral</span></p>
+      <p class="pc-titulo" aria-live="polite"><span id="pcT1">Camiseta laboral</span> <em id="pcT2">en naranja flúor</em></p>
+      <p class="pc-desc">Reflectante y con tu logo delante. Desde una unidad.</p>
+      <p class="pc-precio">14,90 €</p>
+      <button type="button" class="pc-ver">Ver la prenda ↗</button>
+      <div class="pc-detalle" hidden>
+        <div class="pc-tallas-caja"><p class="pc-et">Talla</p><div class="pc-tallas" role="radiogroup" aria-label="Talla">${TALLAS.map(t => `<button type="button" role="radio" aria-checked="${t === 'M'}" class="${t === 'M' ? 'on' : ''}" data-talla="${t}">${t}</button>`).join('')}</div></div>
+        <div><p class="pc-et">Color</p><div class="pc-colores" role="radiogroup" aria-label="Color"></div></div>
+        <button type="button" class="pc-add">Añadir a la cesta</button>
+        <a class="pc-wa" href="#" target="_blank" rel="noopener" hidden>Pedir precio por WhatsApp</a>
+        <button type="button" class="pc-mas">Todas las opciones ↗</button>
+        <div class="pc-acordeon"></div>
       </div>
-    </article>
-    <article class="slide" aria-label="3 de 3">
-      <img src="../img/hero-677b66af.webp" alt="Equipo de fútbol con equipación roja personalizada" width="1216" height="896" loading="lazy">
-      <div class="slide-txt wrap">
-        <p class="kicker">Clubes · Gimnasios · Eventos</p>
-        <h2 class="h1">Equipa a tu club</h2>
-        <p>Escudo, nombres, números y patrocinadores. Te preparamos la oferta para toda la plantilla.</p>
-        <div class="btns"><a class="btn white" href="#tienda" data-go="dep">Ropa deportiva</a><a class="btn ghost" href="${esc(wa('Hola, quiero presupuesto para la ropa de un equipo o club.'))}" target="_blank" rel="noopener">Presupuesto para equipos</a></div>
-      </div>
-    </article>
-  </div>
-  <div class="hero-nav wrap" role="tablist" aria-label="Elegir destacado">
-    <button role="tab" aria-selected="true" class="on"><span>Diseña tu camiseta</span><i></i></button>
-    <button role="tab" aria-selected="false"><span>Ropa laboral</span><i></i></button>
-    <button role="tab" aria-selected="false"><span>Clubes</span><i></i></button>
+    </div>
   </div>
 </section>
 
@@ -482,6 +505,34 @@ ${RUNWAY.map((l, k) => `      <li class="rw-modelo" style="aspect-ratio:${l.w}/$
   <div class="wrap rw-piezas-m" id="rwPiezasM"></div>
 </section>
 
+<section class="orbita" id="orbita" aria-labelledby="t-orb">
+  <div class="ob-escena" id="obEscena" data-modo="orbita" style="--n:${ORBITA.items.length}">
+    <div class="ob-txt">
+      <p class="ob-n">01 / ${dosCifras(ORBITA.items.length - 1)}</p>
+      <h2 id="t-orb" class="ob-titulo" aria-live="polite">${esc(ORBITA.items[0].t)}</h2>
+      <p class="ob-precio">${euro(ORBITA.precio)} · con tu diseño</p>
+      <button type="button" class="ob-ver">Ver detalles →</button>
+    </div>
+    <ul class="ob-items">
+${ORBITA.items.map(it => `      <li class="ob-item"><button type="button" aria-label="${esc(it.t)}"><img src="${IMG(it.img)}" alt="${esc(it.t)} flotando" loading="lazy"></button></li>`).join('\n')}
+    </ul>
+    <div class="ob-foco" hidden>
+      <button type="button" class="ob-cerrar" aria-label="Volver a la órbita">×</button>
+      <h3 class="ob-f-titulo">${esc(ORBITA.items[0].t)}</h3>
+      <p class="ob-f-precio">${euro(ORBITA.precio)} · un estampado incluido</p>
+      <p class="ob-et">Elige talla</p>
+      <div class="ob-tallas" role="group" aria-label="Talla">${TALLAS.map(t => `<button type="button" aria-pressed="false" data-talla="${t}">${t}</button>`).join('')}</div>
+      <button type="button" class="ob-add" disabled>Elige una talla</button>
+      <button type="button" class="ob-disenar">Ponerle mi diseño →</button>
+    </div>
+    <div class="ob-pie" hidden>
+      <div class="ob-minis">${ORBITA.items.map(it => `<button type="button" aria-label="${esc(it.t)}"><img src="${IMG(it.img)}" alt="" loading="lazy"></button>`).join('')}</div>
+      <div class="ob-nav"><button type="button" class="ob-prev" aria-label="Anterior">←</button><span class="ob-cuenta">01 / ${dosCifras(ORBITA.items.length - 1)}</span><button type="button" class="ob-next" aria-label="Siguiente">→</button></div>
+    </div>
+    <div class="ob-scrub" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
 <section class="guia" aria-labelledby="t-guia">
   <div class="wrap guia-in">
     <div class="guia-txt">
@@ -601,9 +652,11 @@ ${FAQ.map(([q, a]) => `      <details><summary>${esc(q)}</summary><p>${esc(a)}</
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>window.MS=${JSON.stringify(DATA)};</script>
-<script src="app.js" defer></script>
-<script src="probador.js" defer></script>
-<script src="pasarela.js" defer></script>
+<script src="${ver('app.js')}" defer></script>
+<script src="${ver('probador.js')}" defer></script>
+<script src="${ver('pasarela.js')}" defer></script>
+<script src="${ver('perchero.js')}" defer></script>
+<script src="${ver('orbita.js')}" defer></script>
 </body>
 </html>
 `;
