@@ -298,10 +298,11 @@ const html = `<!doctype html>
     </form>
     <nav class="tools" aria-label="Accesos rápidos">
       <a href="#trabajos" class="only-d">${I.pin}<span>Trabajos</span></a>
-      <a href="${esc(wa('Hola, me gustaría pedir un presupuesto.'))}" target="_blank" rel="noopener" class="tool-wa">${I.wa}<span>WhatsApp</span></a>
+      <a href="${esc(wa('Hola, me gustaría pedir un presupuesto.'))}" target="_blank" rel="noopener" class="tool-wa" aria-label="WhatsApp">${I.wa}<span>WhatsApp</span></a>
       <button type="button" class="tool-cesta" id="abrirCesta" aria-label="Abrir la cesta" aria-controls="cesta" aria-expanded="false">${I.bag}<span>Cesta</span><b class="cuenta" id="cuenta" hidden>0</b></button>
     </nav>
   </div>
+  <div class="velo" id="velo" hidden></div>
   <nav class="menu" id="menu" aria-label="Categorías">
     <div class="menu-head only-m">${logoImg('sm')}<button class="icon-btn" id="cerrarMenu" aria-label="Cerrar menú">${I.close}</button></div>
     <ul class="wrap">
@@ -319,7 +320,6 @@ const html = `<!doctype html>
     </ul>
   </nav>
 </header>
-<div class="velo" id="velo" hidden></div>
 
 <main id="main">
 
@@ -448,7 +448,7 @@ ${PERCHA.map((p, k) => `        <li class="pc-prenda"><button type="button" aria
     <div class="tabs" role="tablist" aria-label="Categorías de la tienda">
       ${TABS.map(([k, t], i) => `<button role="tab" data-tab="${k}" aria-selected="${i === 0}"${i === 0 ? ' class="on"' : ''}>${t}</button>`).join('')}
     </div>
-    <p class="search-info" id="searchInfo" hidden></p>
+    <p class="search-info" id="searchInfo" role="status" hidden></p>
     <ul class="rail" id="rail">
 ${P.map(card).join('\n')}
     </ul>
@@ -537,7 +537,7 @@ ${ORBITA.items.map(it => `      <li class="ob-item"><button type="button" aria-l
   <div class="wrap guia-in">
     <div class="guia-txt">
       <h2 id="t-guia">¿No sabes qué elegir?</h2>
-      <p>Dinos para quién es y te recomendamos prenda, cantidad y dónde va el estampado. Te contestamos por WhatsApp de lunes a viernes, de 9:00 a 20:00.</p>
+      <p>Dinos para quién es y te recomendamos prenda, cantidad y dónde va el estampado. Te contestamos por WhatsApp.</p>
     </div>
     <ul class="guia-cards">
       <li><a href="${esc(wa('Hola, soy una empresa y necesito ropa de trabajo con nuestro logo.'))}" target="_blank" rel="noopener"><img src="${IMG('ae031205')}" alt="" loading="lazy" ${dims('ae031205')}><span>Soy una empresa</span></a></li>
@@ -585,7 +585,7 @@ ${TRAB.map((t, i) => `      <li class="trab-item" data-cat="${t.cat}"><button ty
       <li>${I.one}<strong>Desde 1 unidad</strong><span>Sin pedido mínimo</span></li>
       <li>${I.truck}<strong>Envío 5,50 €</strong><span>Península. Gratis en Rubí</span></li>
       <li>${I.print}<strong>Solo DTF</strong><span>Color y detalle en claro y oscuro</span></li>
-      <li>${I.chat}<strong>Trato directo</strong><span>L-V de 9:00 a 20:00</span></li>
+      <li>${I.chat}<strong>Trato directo</strong><span>Por WhatsApp o correo</span></li>
     </ul>
   </div>
 </section>

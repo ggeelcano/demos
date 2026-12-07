@@ -96,11 +96,20 @@
   filtrar('top');
   $$('[data-go]').forEach(a => a.addEventListener('click', () => filtrar(a.dataset.go)));
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  // se busca palabra a palabra, sin las vacías y sin plural ni género: «gorras», «camisetas de trabajo», «polos negros»…
+  const VACIAS = new Set('de del la el las los un una unos unas para con y o en mi mis tu tus a al que quiero busco necesito por'.split(' '));
+  const TABS_TXT = { lab: 'ropa laboral trabajo obra reflectante alta visibilidad uniforme empresa naranja amarillo fluor fluorescente', dis: 'diseno de la casa dibujo regalo', dep: 'ropa deportiva deporte equipacion equipo club futbol', per: 'ropa personalizada personalizado empresa logo', gor: 'gorra visera' };
+  const raiz = w => { let r = w; if (r.length > 3) r = r.replace(/(es|s)$/, ''); if (r.length > 3) r = r.replace(/[ao]$/, ''); return r; };
   const buscar = () => {
     const t = norm(q.value.trim());
     if (!t) return filtrar('top');
+    let pals = t.split(/[^a-z0-9]+/).filter(w => w && !VACIAS.has(w)).map(raiz);
+    if (!pals.length) pals = [t];
+    const donde = cards.map(c => norm(c.dataset.name) + ' ' + c.dataset.tabs.split(' ').map(x => TABS_TXT[x] || '').join(' '));
+    let vale = donde.map(d => pals.every(w => d.includes(w)));
+    if (!vale.some(Boolean)) vale = donde.map(d => pals.some(w => d.includes(w)));   // si no hay nada con todas las palabras, lo que coincida con alguna
     let n = 0;
-    cards.forEach(c => { const ok = norm(c.dataset.name).includes(t) || norm(c.dataset.tabs).includes(t); c.hidden = !ok; if (ok) n++; });
+    cards.forEach((c, k) => { c.hidden = !vale[k]; if (vale[k]) n++; });
     ttabs.forEach(b => { b.classList.remove('on'); b.setAttribute('aria-selected', 'false'); });
     info.hidden = false;
     info.textContent = n ? `${n} ${n === 1 ? 'prenda' : 'prendas'} para «${q.value.trim()}»` : `No tenemos «${q.value.trim()}» en la tienda, pero pregúntanos por WhatsApp: personalizamos casi cualquier textil.`;
@@ -146,7 +155,7 @@
   const cesta = (() => {
     const KEY = 'ms-cesta-v2';
     let items = []; try { items = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { items = []; }
-    let cp = localStorage.getItem('ms-cp') || '';
+    let cp = ''; try { cp = localStorage.getItem('ms-cp') || ''; } catch (e) { }   // con las cookies bloqueadas la tienda sigue funcionando
     const el = $('#cesta'), fondo = $('#capaFondo'), body = $('#cestaBody'), pie = $('#cestaPie'), boton = $('#abrirCesta'), cuenta = $('#cuenta');
     const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) { try { localStorage.setItem(KEY, JSON.stringify(items.map(i => ({ ...i, img: i.img && i.img.length > 200000 ? '' : i.img })))); } catch (e2) { } } };
     const unidades = () => items.reduce((s, i) => s + i.cant, 0);
@@ -163,6 +172,16 @@
       const l = items.map((i, k) => `${k + 1}) ${i.nombre}${i.det.length ? ' · ' + i.det.join(' · ') : ''} · ${i.cant} ${i.cant === 1 ? 'ud.' : 'uds.'} · ${euro(i.unit * i.cant)}`);
       const e = envio();
       return ['Hola, quiero hacer este pedido:', ...l, `Subtotal: ${euro(subtotal())}`, `Envío: ${e === null ? 'a confirmar según destino' : e ? euro(e) : 'gratis (Rubí)'}`, `Total: ${euro(subtotal() + (e || 0))}${e === null ? ' + envío' : ''}`, items.some(i => i.diseno) ? 'Os mando el diseño por aquí.' : ''].filter(Boolean).join('\n');
+    };
+    // importes, envío y enlaces se actualizan en su sitio, sin rehacer la lista: así no se pierde el foco ni el clic siguiente
+    const totales = () => {
+      if (!items.length || !$('#cSub')) return;
+      const e = envio(), tot = euro(subtotal() + (e || 0));
+      $$('.c-item', body).forEach(row => { const i = items[+row.dataset.k]; if (i) $('.c-precio', row).textContent = euro(i.unit * i.cant); });
+      $('#cSub').textContent = euro(subtotal()); $('#cEnv').textContent = txtEnvio(e); $('#cTot').textContent = tot;
+      $('#cpNota').textContent = e === null ? 'Baleares, Canarias, Ceuta y Melilla: te confirmamos el envío' : e ? 'En Rubí el envío es gratis' : 'Entrega gratis';
+      $('#pagar').textContent = 'Pagar · ' + tot;
+      $('#cWa').href = waUrl(textoPedido());
     };
     const render = () => {
       if (!items.length) {
@@ -182,23 +201,23 @@
           <button type="button" class="c-quitar">Quitar</button>
         </div>
       </div>`).join('');
-      const e = envio();
       pie.innerHTML = `<div class="c-tot">
-          <p><span>Subtotal</span><span>${euro(subtotal())}</span></p>
-          <p><span>Envío</span><span>${txtEnvio(e)}</span></p>
-          <p class="grande"><span>Total <small>(IVA incluido)</small></span><strong>${euro(subtotal() + (e || 0))}</strong></p>
+          <p><span>Subtotal</span><span id="cSub"></span></p>
+          <p><span>Envío</span><span id="cEnv"></span></p>
+          <p class="grande"><span>Total <small>(IVA incluido)</small></span><strong id="cTot"></strong></p>
         </div>
-        <label class="cp">Código postal <input id="cpIn" value="${escH(cp)}" inputmode="numeric" maxlength="5" placeholder="08191"> <span>${e === null ? 'Baleares, Canarias, Ceuta y Melilla: te confirmamos el envío' : e ? 'En Rubí el envío es gratis' : 'Entrega gratis'}</span></label>
-        <button type="button" class="btn red full" id="pagar">Pagar · ${euro(subtotal() + (e || 0))}</button>
-        <p class="c-aviso" id="avisoPago" hidden>En la web definitiva este botón abre el pago seguro (tarjeta, Bizum, Apple Pay, Google Pay o PayPal) con vuestra cuenta de Stripe. En esta muestra puedes mandar el pedido por WhatsApp.</p>
-        <a class="btn outline full" href="${escH(waUrl(textoPedido()))}" target="_blank" rel="noopener">${ICO.wa}Enviar el pedido por WhatsApp</a>`;
+        <label class="cp">Código postal <input id="cpIn" value="${escH(cp)}" inputmode="numeric" maxlength="5" placeholder="08191"> <span id="cpNota"></span></label>
+        <button type="button" class="btn red full" id="pagar"></button>
+        <p class="c-aviso" id="avisoPago" role="status" hidden>En la web definitiva este botón abre el pago seguro (tarjeta, Bizum, Apple Pay, Google Pay o PayPal) con vuestra cuenta de Stripe. En esta muestra puedes mandar el pedido por WhatsApp.</p>
+        <a class="btn outline full" id="cWa" href="#" target="_blank" rel="noopener">${ICO.wa}Enviar el pedido por WhatsApp</a>`;
       $$('.c-item', body).forEach(row => {
         const k = +row.dataset.k;
-        montarCant($('.cant', row), v => { items[k].cant = v; cambiar(); });
+        montarCant($('.cant', row), v => { items[k].cant = v; guardar(); pintarCuenta(); totales(); });
         $('.c-quitar', row).addEventListener('click', () => { items.splice(k, 1); cambiar(); (focables(el)[0] || el).focus(); });
       });
-      $('#cpIn').addEventListener('change', e2 => { cp = e2.target.value.trim(); localStorage.setItem('ms-cp', cp); render(); $('#cpIn').focus(); });
+      $('#cpIn').addEventListener('input', e2 => { cp = e2.target.value.trim(); try { localStorage.setItem('ms-cp', cp); } catch (x) { } totales(); });
       $('#pagar').addEventListener('click', () => { $('#avisoPago').hidden = false; });
+      totales();
     };
     const cambiar = () => { guardar(); pintarCuenta(); render(); };
     const abrir = () => { render(); boton.setAttribute('aria-expanded', 'true'); abrirVentana(el, { fondo, alCerrar: () => boton.setAttribute('aria-expanded', 'false') }); };
@@ -260,7 +279,7 @@
       $('#fPrecio', cont).firstChild.nodeValue = u == null ? 'Precio a consultar ' : euro(u) + ' ';
       $('#fTotal', cont).textContent = u == null ? 'Te pasamos precio' : euro(u * st.cant);
       const add = $('#fAdd', cont); add.disabled = u == null;
-      const msg = `Hola, me interesa: ${p.nombre} · ${detalles().join(' · ')} · ${st.cant} ${st.cant === 1 ? 'ud.' : 'uds.'}${u != null ? ' · ' + euro(u * st.cant) : ''}.${p.tipo === 'laboral' ? ' Os mando el logo por aquí.' : ''}`;
+      const msg = `Hola, me interesa: ${p.nombre} · ${detalles().join(' · ')} · ${st.cant} ${st.cant === 1 ? 'unidad' : 'unidades'}${u != null ? ' · ' + euro(u * st.cant) : ''}.${p.tipo === 'laboral' ? ' Os mando el logo por aquí.' : ''}`;
       $('#fWa', cont).href = waUrl(msg);
     };
     const pintarGaleria = () => {
@@ -323,6 +342,7 @@
       });
       pintarPrecio();
       abrirVentana(modal, { foco: $('.modal-x', cont) });
+      cont.scrollTop = 0; modal.scrollTop = 0;       // cada ficha se abre desde arriba, aunque la anterior se dejara bajada
     };
     modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-cerrar]')) cerrarVentana(modal); });
     $$('[data-ficha]').forEach(b => b.addEventListener('click', () => abrir(b.dataset.ficha)));
@@ -357,9 +377,10 @@
     const error = t => { err.textContent = t; err.hidden = !t; };
     const oscura = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) < 140; };
     const todas = () => [...st.capas.f, ...st.capas.b];
+    const utiles = l => st.capas[l].filter(c => c.tipo === 'img' || c.text.trim());   // un texto que se ha dejado vacío no es un estampado
     const pintar = c => {
       const s = c.el.style;
-      s.left = c.cx * 100 + '%'; s.top = c.cy * 100 + '%'; s.setProperty('--r', c.rot + 'deg');
+      s.setProperty('--r', c.rot + 'deg');
       if (c.tipo === 'img') {
         // el diseño no puede pasar de la zona de impresión (30 × 40 cm): ni de ancho ni de alto
         c.w = Math.min(c.w, 1, ZCM.h / (ZCM.w * (c.ratio || 1)));
@@ -370,6 +391,10 @@
         const zw = zonas[c.lado].offsetWidth, tw = c.el.offsetWidth;
         if (zw && tw > zw) { c.w = Math.max(0.05, c.w * zw / tw * 0.98); s.fontSize = (c.w * 34) + 'cqw'; }
       }
+      // el diseño entero se queda dentro de la zona de impresión: no se puede sacar de la camiseta
+      const z = zonas[c.lado], hw = z.offsetWidth ? c.el.offsetWidth / 2 / z.offsetWidth : 0, hh = z.offsetHeight ? c.el.offsetHeight / 2 / z.offsetHeight : 0;
+      c.cx = clamp(c.cx, Math.min(0.5, hw), Math.max(0.5, 1 - hw)); c.cy = clamp(c.cy, Math.min(0.5, hh), Math.max(0.5, 1 - hh));
+      s.left = c.cx * 100 + '%'; s.top = c.cy * 100 + '%';
       if (st.sel === c) rTam.value = Math.round(c.w * 100);
     };
     // medida en cm de un conjunto de capas (caja que las abarca, sin contar el giro)
@@ -382,19 +407,20 @@
     };
     const cm = m => `${m.w} × ${m.h} cm`;
     const precio = () => {
-      const f = st.capas.f.length, b = st.capas.b.length;
+      const f = utiles('f').length, b = utiles('b').length;
       const lineas = [['Camiseta DTF con un estampado', euro(14.9)]];
       let unit = 14.9, mayor = false;
       if (f && b) {
-        const m = medir(st.capas.b);
-        const s = MS.supl.find(x => x.p != null && m.w <= x.w && m.h <= x.h);
+        const m = medir(utiles('b'));
+        const cabe = x => (m.w <= x.w && m.h <= x.h) || (m.w <= x.h && m.h <= x.w);   // también vale tumbado: 28 × 10 cm entra en 25 × 30
+        const s = MS.supl.find(x => x.p != null && cabe(x));
         if (s) { unit += s.p; lineas.push([`Espalda ${s.n.toLowerCase()} (${cm(m)})`, '+' + euro(s.p)]); }
         else { mayor = true; lineas.push([`Espalda de ${cm(m)}: más de 25 × 30 cm`, 'Te pasamos precio']); }
       }
       return { unit, lineas, mayor, vacio: !f && !b };
     };
     const descLado = l => {
-      const c = st.capas[l]; if (!c.length) return null;
+      const c = utiles(l); if (!c.length) return null;
       const m = medir(c);
       const qu = c.map(x => x.tipo === 'img' ? 'imagen' : `texto «${x.text}»`).join(' + ');
       return `${qu} (${cm(m)})`;
@@ -410,16 +436,21 @@
       const add = $('#addCfg'); add.disabled = p.vacio || p.mayor;
       add.title = p.vacio ? 'Sube una imagen o añade un texto' : '';
       const lados = ladosTxt();
-      $('#ladosInfo').textContent = lados.length ? (st.capas.f.length && st.capas.b.length ? 'Delante y detrás' : st.capas.f.length ? 'Diseño delante' : 'Diseño detrás') : 'Sin diseño todavía';
+      $('#ladosInfo').textContent = lados.length ? (utiles('f').length && utiles('b').length ? 'Delante y detrás' : utiles('f').length ? 'Diseño delante' : 'Diseño detrás') : 'Sin diseño todavía';
       const msg = ['Hola, quiero una camiseta personalizada:', `· Color: ${st.color}`, `· Talla: ${st.talla}`, `· Cantidad: ${st.cant}`, ...lados.map(x => '· ' + x), p.vacio ? '· Diseño: os lo mando por aquí' : '', p.mayor ? '¿Me pasáis precio de la espalda?' : `Precio: ${euro(p.unit)} la unidad.`, lados.length ? 'Os mando el diseño por aquí.' : ''].filter(Boolean).join('\n');
       $('#waCfg').href = waUrl(msg);
       Object.values(zonas).forEach(z => z.classList.toggle('con', !!z.children.length));
       if (st.sel) $('#medida').textContent = `Tamaño: ${cm(medir([st.sel]))} aprox.`;
       refrescar3d();
     };
+    // en el móvil los ajustes del diseño van justo debajo de la camiseta, para ver el cambio mientras se toca
+    const estrecho = matchMedia('(max-width:999px)');
+    const colocarEd = () => { if (estrecho.matches) { if (ed.previousElementSibling !== stage) stage.after(ed); } else if (ed.previousElementSibling !== err) err.after(ed); };
+    estrecho.addEventListener('change', colocarEd);
     const seleccionar = c => {
       st.sel = c || null;
       todas().forEach(x => x.el.classList.toggle('sel', x === c));
+      if (c) colocarEd();
       ed.hidden = !c;
       if (!c) return;
       tEd.hidden = c.tipo !== 'txt';
@@ -433,9 +464,10 @@
     };
     const marcarSeg = v => $$('.seg button').forEach(b => { const on = b.dataset.ver === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     const verLado = l => {
-      salir3d();
+      salir3d(); error('');
       st.lado = l;
       prenda.classList.toggle('atras', l === 'b');
+      $('.cara-f', prenda).inert = l === 'b'; $('.cara-b', prenda).inert = l === 'f';   // la cara que no se ve no recibe el foco
       marcarSeg(l);
       $('#ladoNombre').textContent = l === 'f' ? 'delante' : 'detrás';
       if (st.sel && st.sel.lado !== l) seleccionar(null);
@@ -451,10 +483,11 @@
       c.el = el; zonas[c.lado].appendChild(el);
       st.capas[c.lado].push(c);
       pintar(c); seleccionar(c); actualizar();
-      if (c.tipo === 'img') { const i = $('img', el); if (!i.complete) i.onload = () => { actualizar(); seleccionar(st.sel); }; }
+      if (c.tipo === 'img') { const i = $('img', el); if (!i.complete) i.onload = () => { pintar(c); actualizar(); seleccionar(st.sel); }; }
       return c;
     };
     const quitar = c => {
+      error('');
       st.capas[c.lado] = st.capas[c.lado].filter(x => x !== c);
       c.el.remove(); seleccionar(null); actualizar();
     };
@@ -536,7 +569,18 @@
       z.addEventListener('focusin', e => { const el = e.target.closest('.capa'); if (el) seleccionar(capaDe(el)); });
     });
     // clic fuera de las capas: deseleccionar
-    stage.addEventListener('pointerdown', e => { if (ptr.has(e.pointerId) || e.target.closest('.capa') || e.target.closest('.stage-bar')) return; seleccionar(null); });
+    stage.addEventListener('pointerdown', e => {
+      if (ptr.has(e.pointerId) || e.target.closest('.stage-bar')) return;
+      if (ptr.size && st.sel) {                       // segundo dedo fuera de la zona punteada: también sirve para pellizcar
+        const z = zonas[st.sel.lado]; e.preventDefault();
+        try { z.setPointerCapture(e.pointerId); } catch (x) { }
+        ptr.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (ptr.size === 2) { const [a, b] = [...ptr.values()]; modo = 'pellizco'; base = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, w: st.sel.w }; }
+        return;
+      }
+      if (e.target.closest('.capa')) return;
+      seleccionar(null);
+    });
     // talla y cantidad
     montarRadios($('.config .tallas'), 'button', b => { st.talla = b.dataset.talla; actualizar(); });
     montarCant($('[data-cant="cfg"]'), v => { st.cant = v; actualizar(); });
@@ -565,13 +609,17 @@
       return cv;
     };
     const miniatura = async lado => { const cv = await pintarCara(lado, 360, true); try { return cv.toDataURL('image/jpeg', 0.85); } catch (x) { return ''; } };
+    let anadiendo = false;
     $('#addCfg').addEventListener('click', async () => {
       const p = precio();
       if (p.vacio) return error('Sube una imagen o añade un texto antes de añadirla a la cesta.');
-      if (p.mayor) return;
-      const lado = st.capas.f.length ? 'f' : 'b';
-      const thumb = await miniatura(lado);
-      cesta.add({ nombre: 'Camiseta personalizada DTF', det: [st.color, 'Talla ' + st.talla, ...ladosTxt()], unit: p.unit, cant: st.cant, img: thumb, diseno: true, clave: 'dtf-' + Date.now() }, modo3d ? visor : $('.cara-' + st.lado, prenda));
+      if (p.mayor || anadiendo) return;              // un doble clic no mete dos camisetas
+      anadiendo = true;
+      try {
+        const lado = utiles('f').length ? 'f' : 'b';
+        const thumb = await miniatura(lado);
+        cesta.add({ nombre: 'Camiseta personalizada DTF', det: [st.color, 'Talla ' + st.talla, ...ladosTxt()], unit: p.unit, cant: st.cant, img: thumb, diseno: true, clave: 'dtf-' + Date.now() }, modo3d ? visor : $('.cara-' + st.lado, prenda));
+      } finally { setTimeout(() => { anadiendo = false; }, 600); }
     });
 
     // ---- vista 3D: la camiseta gira sola y se arrastra para girarla (como el cubo de Garpeber) ----
@@ -584,11 +632,14 @@
     const asomar = () => { if (quieto) return; prenda.classList.add('vista'); setTimeout(() => prenda.classList.remove('vista'), 1500); };
     const ver3d = async () => {
       if (sin3d) return;
-      modo3d = true; seleccionar(null); stage.classList.add('modo3d'); visor.hidden = false; marcarSeg('3d');
+      modo3d = true; seleccionar(null); visor.hidden = false; marcarSeg('3d');
+      if (api3d) stage.classList.add('modo3d');
       try {
         if (!api3d) {
+          // mientras se descarga el 3D se sigue viendo la camiseta plana (con mala cobertura no se queda el hueco vacío)
           carga3d = carga3d || Promise.all([import('./camiseta3d.js'), cargar(img('tee-mask')), caras()]).then(([m, mascara, [f, b]]) => m.crearCamiseta3D(visor, { mascara, delante: f, detras: b }));
           api3d = await carga3d;
+          if (modo3d) stage.classList.add('modo3d');
           refrescar3d(); // por si el color o el diseño cambiaron mientras cargaba
           return;
         }
@@ -609,6 +660,7 @@
       io.observe(stage);
     }
     if (sin3d) { const b3 = $('.seg [data-ver="3d"]'); if (b3) b3.hidden = true; }
+    $('.cara-b', prenda).inert = true;
     prenda.toggleAttribute('data-oscura', oscura(st.hex));
     actualizar();
     return {
@@ -620,6 +672,9 @@
     };
   })();
   $$('a[href="#disena"]').forEach(a => a.addEventListener('click', () => { if (abiertas.length) abiertas.slice().reverse().forEach(v => cerrarVentana(v.el)); }));
+
+  // en los carruseles se arrastra el carrusel, no la foto (con ratón el navegador intentaba arrastrar la imagen)
+  document.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest('#pcEscena, #obEscena, #srEscena, #rwEscena')) e.preventDefault(); });
 
   // lo que necesitan los módulos de las secciones copiadas de los vídeos (probador.js, pasarela.js...)
   window.MSTienda = { MS, euro, img, wa: waUrl, esc: escH, quieto, add: cesta.add, cesta: cesta.abrir, ficha: ficha.abrir, disenar: gen.preparar, radios: montarRadios, cargar: cargarImg };
@@ -653,6 +708,7 @@
       }
       pintar();
       abrirVentana(visor, { foco: $('.modal-x', cont) });
+      cont.scrollTop = 0; visor.scrollTop = 0;
     }));
     visor.addEventListener('click', e => { if (e.target === visor || e.target.closest('[data-cerrar]')) cerrarVentana(visor); });
     visor.addEventListener('keydown', e => { if (!t || t.fotos.length < 2) return; if (e.key === 'ArrowRight') { k = (k + 1) % t.fotos.length; pintar(); } if (e.key === 'ArrowLeft') { k = (k - 1 + t.fotos.length) % t.fotos.length; pintar(); } });

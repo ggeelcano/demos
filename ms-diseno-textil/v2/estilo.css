@@ -534,3 +534,30 @@ details p{margin:0 0 18px;color:var(--ink2);max-width:70ch}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+
+/* ===== arreglos de la revisión (7-dic-2026) ===== */
+/* al saltar a una sección, la cabecera fija no tapa el título */
+html{scroll-padding-top:124px}
+@media(min-width:900px){html{scroll-padding-top:140px}}
+/* contraste */
+.search input::placeholder{color:#666}
+.tool-wa{color:#0f7a41}
+@media(max-width:899px){
+  /* en iPhone la página no se amplía sola al tocar un campo */
+  input:not([type=range]):not([type=radio]):not([type=checkbox]):not([type=file]),select,textarea{font-size:16px!important}
+  /* zonas táctiles */
+  .cant.sm{height:40px}.cant.sm button{width:40px}.cant.sm input{width:40px}
+  .c-quitar{padding:10px 0;margin-top:6px}
+  .tc{width:36px;height:36px}
+  .tools a,.tool-cesta{min-width:44px;min-height:44px;justify-content:center}
+}
+/* cesta en pantallas bajas: baja toda entera, no solo la ranura de productos */
+@media(max-height:760px){.cesta{overflow-y:auto}.cesta-body{flex:none;overflow:visible}}
+/* portátiles: la camiseta del generador cabe entera con sus botones */
+@media(min-width:1000px){.prenda{max-width:min(600px,calc(100vh - 290px))}}
+/* menú de ordenador entre 900 y 1360 px: cabe entero */
+@media(min-width:900px) and (max-width:1359px){.menu a{padding:8px 8px;font-size:14px}.menu ul{flex-wrap:wrap}}
+/* móvil: los ajustes del diseño, justo debajo de la camiseta */
+.stage-col>.capa-ed{background:#fff;border:1px solid #e3e3e3}
+/* mientras carga el 3D se ve la camiseta plana, sin el aviso de «arrastra» */
+.stage:not(.modo3d) .visor3d .pista{display:none}
