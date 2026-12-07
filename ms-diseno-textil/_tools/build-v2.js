@@ -59,6 +59,42 @@ const P = [
   { id: 'gorra-mono', tipo: 'consulta', tabs: 'gor', nombre: 'Gorra personalizada · monograma', tag: 'Ejemplo de diseño', img: ['e2770236'], fit: 'contain' },
   { id: 'gorra-calavera', tipo: 'consulta', tabs: 'gor', nombre: 'Gorra personalizada · calavera', tag: 'Ejemplo de diseño', img: ['5b3d3f27'], fit: 'contain' },
 ];
+// ---------- Secciones copiadas de los vídeos (fotos del modelo y de las personas generadas con IA a partir de sus prendas) ----------
+const SALA_CATS = ['Camisetas', 'Polos', 'Sudaderas', 'Chaquetas', 'Accesorios'];
+const lab = (k, cat, id, color, n, precio) => ({ k, cat, tipo: 'laboral', id, color, n, sub: (color === 'naranja' ? 'Naranja' : 'Amarillo') + ' flúor · reflectante', mo: 'mo-' + k, pz: 'pz-' + k, precio });
+const SALA = [
+  lab('cam-naranja', 'Camisetas', 'cam-refl', 'naranja', 'Camiseta laboral', 14.9),
+  lab('cam-amarillo', 'Camisetas', 'cam-refl', 'amarillo', 'Camiseta laboral', 14.9),
+  { k: 'cam-ms', cat: 'Camisetas', tipo: 'dtf', colorN: 'Negro', n: 'Camiseta personalizada', sub: 'Negra · con tu diseño', mo: 'mo-cam-ms', pz: 'pz-cam-ms', precio: 14.9 },
+  { k: 'cam-blanca', cat: 'Camisetas', tipo: 'dtf', colorN: 'Blanco', n: 'Camiseta personalizada', sub: 'Blanca · con tu diseño', mo: 'mo-cam-blanca', pz: 'pz-cam-blanca', precio: 14.9 },
+  lab('polo-naranja', 'Polos', 'polo-refl', 'naranja', 'Polo laboral', 19.9),
+  lab('polo-amarillo', 'Polos', 'polo-refl', 'amarillo', 'Polo laboral', 19.9),
+  { k: 'polo-negro', cat: 'Polos', tipo: 'consulta', n: 'Polo personalizable', sub: 'Negro · con tu logo', mo: 'mo-polo-negro', pz: 'pz-polo-negro', precio: null },
+  lab('sud-naranja', 'Sudaderas', 'sud-refl', 'naranja', 'Sudadera laboral', 29.9),
+  lab('sud-amarillo', 'Sudaderas', 'sud-refl', 'amarillo', 'Sudadera laboral', 29.9),
+  { k: 'sudadera', cat: 'Sudaderas', tipo: 'consulta', n: 'Sudadera con capucha', sub: 'Negra · con tu diseño', mo: 'mo-sudadera', pz: 'pz-sudadera', precio: null },
+  lab('cha-naranja', 'Chaquetas', 'cha-refl', 'naranja', 'Chaqueta laboral', 44.9),
+  lab('cha-amarillo', 'Chaquetas', 'cha-refl', 'amarillo', 'Chaqueta laboral', 44.9),
+  { k: 'softshell', cat: 'Chaquetas', tipo: 'consulta', n: 'Chaqueta softshell', sub: 'Negra · con tu logo', mo: 'mo-softshell', pz: 'pz-softshell', precio: null },
+  { k: 'gorra', cat: 'Accesorios', tipo: 'consulta', n: 'Gorra personalizada', sub: 'Negra · con tu diseño', mo: 'mo-gorra', pz: 'pz-gorra', precio: null, unica: true },
+];
+const pzLab = (id, color, pz, nombre, corto, precio, pin) => ({ tipo: 'laboral', id, color, pz, cat: 'Ropa laboral', nombre, corto, precio, pin });
+const RUNWAY = [
+  { t: 'Obra', img: 'pa-1-polo-amarillo', w: 374, h: 1191, alt: 'Mujer con polo laboral amarillo reflectante', piezas: [pzLab('polo-refl', 'amarillo', 'pz-polo-amarillo', 'Polo laboral reflectante', 'Polo laboral', 19.9, [50, 22])] },
+  { t: 'Frío', img: 'pa-2-chaqueta-naranja', w: 417, h: 1199, alt: 'Hombre con chaqueta laboral naranja reflectante', piezas: [pzLab('cha-refl', 'naranja', 'pz-cha-naranja', 'Chaqueta laboral reflectante', 'Chaqueta laboral', 44.9, [50, 24])] },
+  { t: 'Almacén', img: 'pa-3-sudadera-amarilla', w: 412, h: 1194, alt: 'Chico con sudadera laboral amarilla reflectante', piezas: [pzLab('sud-refl', 'amarillo', 'pz-sud-amarillo', 'Sudadera laboral reflectante', 'Sudadera laboral', 29.9, [50, 23])] },
+  { t: 'Tu estilo', img: 'pa-4-camiseta-blanca', w: 490, h: 1172, alt: 'Chica con camiseta blanca con el diseño No soy perfecta', piezas: [{ tipo: 'casa', id: 'd-perfecta', pz: '6ce08bd2', foto: 1, cat: 'Diseño de la casa', nombre: 'Camiseta No soy perfecta', corto: 'Camiseta No soy perfecta', precio: 14.9, pin: [44, 26] }] },
+  { t: 'Calle', img: 'pa-5-camiseta-alfa', w: 434, h: 1200, alt: 'Chico con camiseta negra con el león ALFA y gorra negra', piezas: [{ tipo: 'casa', id: 'd-alfa', pz: '6836f0ef', foto: 1, cat: 'Diseño de la casa', nombre: 'Camiseta ALFA · Born to Rule', corto: 'Camiseta ALFA', precio: 14.9, pin: [50, 27] }, { tipo: 'consulta', pz: 'pz-gorra', cat: 'Gorras', nombre: 'Gorra personalizada', corto: 'Gorra personalizada', precio: null, pin: [50, 3.5] }] },
+  { t: 'Club', img: 'pa-6-sudadera-negra', w: 433, h: 1182, alt: 'Hombre con sudadera negra con capucha', piezas: [{ tipo: 'consulta', pz: 'pz-sudadera', cat: 'Personalizada', nombre: 'Sudadera con capucha DTF', corto: 'Sudadera con capucha', precio: null, pin: [50, 25] }] },
+];
+const dosCifras = k => String(k + 1).padStart(2, '0');
+
+// ---------- (antiguo) Probador: el mismo modelo con cada prenda (fotos suyas recortadas por _tools/v2-probador.js) ----------
+const PROB = {
+  fotos: Object.fromEntries(['naranja', 'amarillo'].map(c => [c, Object.fromEntries(['camiseta', 'polo', 'sudadera', 'chaqueta'].map(k => [k, `pr-${c}-${k}`]))])),
+  prendas: [{ k: 'camiseta', id: 'cam-refl', n: 'Camiseta' }, { k: 'polo', id: 'polo-refl', n: 'Polo' }, { k: 'sudadera', id: 'sud-refl', n: 'Sudadera' }, { k: 'chaqueta', id: 'cha-refl', n: 'Chaqueta' }],
+};
+const probCard = (x, i) => { const p = P.find(q => q.id === x.id); return `        <li><button type="button" class="prob-card${x.k === 'camiseta' ? ' on' : ''}" data-prenda="${x.k}" aria-pressed="${x.k === 'camiseta'}"><span class="prob-mini"><img src="${IMG('pr-naranja-' + x.k)}" alt="" width="600" height="800" loading="lazy"></span><span class="prob-n">${x.n}</span><span class="prob-p">${euro(p.precio)}</span></button></li>`; };
 const TABS = [['top', 'Lo más pedido'], ['lab', 'Ropa laboral'], ['dis', 'Diseños de la casa'], ['dep', 'Ropa deportiva'], ['per', 'Personalizada'], ['gor', 'Gorras']];
 
 // ---------- Pasarela 3D (fotos suyas; pin = dónde va el estampado, en % de la foto) ----------
@@ -179,7 +215,8 @@ const caraTee = lado => `<div class="cara cara-${lado}" data-lado="${lado}">
 const DATA = {
   wa: WA, envio: ENVIO, cpRubi: CP_RUBI, supl: SUPL, tallas: TALLAS,
   P: Object.fromEntries(P.filter(p => p.tipo === 'laboral' || p.tipo === 'casa').map(p => [p.id, p])),
-  looks: LOOKS.map(l => ({ t: l.t, cat: l.cat, f: l.f, b: l.b || null, p: l.p })),
+  sala: { cats: SALA_CATS, items: SALA },
+  runway: RUNWAY,
   trab: TRAB,
 };
 
@@ -208,6 +245,7 @@ const html = `<!doctype html>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="videos.css">
 <script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'MS Diseño Textil', url: 'https://msdisenotextil.es',
   description: 'Personalización textil mediante impresión DTF para empresas, equipos, clubes, eventos y particulares desde Rubí (Barcelona).',
@@ -249,6 +287,7 @@ const html = `<!doctype html>
       <li><a href="#tienda" data-go="dep">Ropa deportiva</a></li>
       <li><a href="#tienda" data-go="per">Personalizada</a></li>
       <li><a href="#tienda" data-go="gor">Gorras</a></li>
+      <li><a href="#probador">Probador</a></li>
       <li><a href="#pasarela">Pasarela</a></li>
       <li><a href="#trabajos">Trabajos</a></li>
       <li><a href="#presupuesto">Empresas y clubes</a></li>
@@ -394,27 +433,53 @@ ${P.map(card).join('\n')}
   </div>
 </section>
 
-<section class="pasarela" id="pasarela" aria-labelledby="t-pas">
-  <div class="wrap pas-head">
-    <div>
-      <h2 id="t-pas">La pasarela</h2>
-      <p>Prendas que han salido del taller. Toca el <span class="mini-pin" aria-hidden="true">+</span> para verla y pedirla.</p>
-    </div>
-    <div class="pas-ctrl">
-      <button class="arrow dark" id="pasPrev" aria-label="Anterior">${I.prev}</button>
-      <button class="arrow dark" id="pasNext" aria-label="Siguiente">${I.next}</button>
-    </div>
-  </div>
-  <div class="ring-stage" id="ringStage">
-    <ul class="ring" id="ring" style="--n:${LOOKS.length}">
-${LOOKS.map(look).join('\n')}
+<section class="showroom" id="probador" aria-labelledby="t-prob">
+  <h2 id="t-prob" class="sr">El probador: elige una prenda y mírala puesta</h2>
+  <div class="sr-escena" id="srEscena">
+    <img class="sr-fondo" src="${IMG('sala')}" alt="" width="1600" height="900" loading="lazy">
+    <span class="sr-marca" aria-hidden="true">MS · EL PROBADOR</span>
+    <div class="sr-tabs" role="tablist" aria-label="Tipo de prenda">${SALA_CATS.map((c, k) => `<button type="button" role="tab" data-cat="${c}" aria-selected="${k === 0}"${k === 0 ? ' class="on"' : ''}>${c}</button>`).join('')}</div>
+    <button type="button" class="sr-fl prev" aria-label="Prenda anterior">‹</button>
+    <ul class="sr-cartas">
+${SALA.map(it => `      <li><button type="button" class="sr-carta" aria-pressed="false" aria-label="${esc(it.n)}, ${esc(it.sub.toLowerCase())}"><img src="${IMG(it.pz)}" alt="" loading="lazy"><strong>${esc(it.n)}</strong><span>${it.precio ? euro(it.precio) : 'A consultar'}</span></button></li>`).join('\n')}
     </ul>
-    <div class="pop" id="pop" hidden></div>
+    <div class="sr-modelo"><img class="on" src="${IMG('mo-cam-naranja')}" alt="El modelo con la camiseta laboral naranja" width="395" height="1167" loading="lazy"><img alt="" width="395" height="1167"><span class="sr-barrido"></span><span class="sr-sombra"></span></div>
+    <button type="button" class="sr-fl next" aria-label="Prenda siguiente">›</button>
+    <div class="sr-barra">
+      <img class="sr-b-img" src="${IMG('pz-cam-naranja')}" alt="" width="96" height="96" loading="lazy">
+      <p class="sr-b-txt" aria-live="polite"><strong class="sr-b-nombre">Camiseta laboral</strong><span class="sr-b-sub">Naranja flúor · reflectante</span><em class="sr-b-precio">14,90 €</em></p>
+      <div class="sr-tallas" role="radiogroup" aria-label="Talla">${TALLAS.map(t => `<button type="button" role="radio" aria-checked="${t === 'M'}" class="${t === 'M' ? 'on' : ''}" data-talla="${t}">${t}</button>`).join('')}</div>
+      <button type="button" class="sr-add">Añadir a la cesta</button>
+      <a class="sr-wa" href="#" target="_blank" rel="noopener" hidden>Pedir precio</a>
+    </div>
   </div>
-  <div class="wrap pas-pie" aria-live="polite">
-    <p class="pas-titulo"><strong id="pasTitulo"></strong><span id="pasCat"></span></p>
-    <button type="button" class="btn ghost sm" id="pasGirar" hidden>${I.rot}Ver la espalda</button>
+</section>
+
+<section class="runway" id="pasarela" aria-labelledby="t-run">
+  <div class="wrap rw-top">
+    <div>
+      <h2 id="t-run">Pruébate el look.</h2>
+      <p>Seis looks de pies a cabeza. Toca un punto para ver la prenda.</p>
+    </div>
+    <div class="rw-estilos" role="group" aria-label="Vista de la pasarela">
+      <button type="button" class="on" data-estilo="anillo" aria-pressed="true">Anillo 3D</button>
+      <button type="button" data-estilo="pasarela" aria-pressed="false">Pasarela</button>
+      <button type="button" data-estilo="fila" aria-pressed="false">Fila</button>
+    </div>
   </div>
+  <div class="rw-escena" id="rwEscena" data-estilo="anillo">
+    <ul class="rw-modelos">
+${RUNWAY.map((l, k) => `      <li class="rw-modelo" style="aspect-ratio:${l.w}/${l.h}"><button type="button" class="rw-foto" aria-label="Look ${k + 1}: ${esc(l.t)}"><img src="${IMG(l.img)}" alt="${esc(l.alt)}" width="${l.w}" height="${l.h}" loading="lazy"></button>${l.piezas.map((p, j) => `<button type="button" class="rw-pin" style="left:${p.pin[0]}%;top:${p.pin[1]}%" data-pieza="${j}" aria-label="Ver ${esc(p.nombre)}"><b>${j + 1}</b><span>${esc(p.corto)}</span></button>`).join('')}</li>`).join('\n')}
+    </ul>
+    <aside class="rw-panel" id="rwPanel" aria-label="Prendas de este look" hidden></aside>
+    <div class="rw-pie">
+      <p class="rw-idx" aria-live="polite"><span id="rwN">01</span><span id="rwNombre">${esc(RUNWAY[0].t)}</span></p>
+      <span class="rw-barra" aria-hidden="true"><i></i></span>
+      <span class="rw-nums">${RUNWAY.map((l, k) => `<button type="button" class="rw-num" aria-label="Ir al look ${k + 1}: ${esc(l.t)}">${dosCifras(k)}</button>`).join('')}</span>
+      <span class="rw-ctl"><button type="button" id="rwPlay" aria-pressed="false" aria-label="Poner en marcha la pasarela">▶</button><button type="button" id="rwPrev" aria-label="Look anterior">←</button><button type="button" id="rwNext" aria-label="Look siguiente">→</button></span>
+    </div>
+  </div>
+  <div class="wrap rw-piezas-m" id="rwPiezasM"></div>
 </section>
 
 <section class="guia" aria-labelledby="t-guia">
@@ -537,6 +602,8 @@ ${FAQ.map(([q, a]) => `      <details><summary>${esc(q)}</summary><p>${esc(a)}</
 
 <script>window.MS=${JSON.stringify(DATA)};</script>
 <script src="app.js" defer></script>
+<script src="probador.js" defer></script>
+<script src="pasarela.js" defer></script>
 </body>
 </html>
 `;

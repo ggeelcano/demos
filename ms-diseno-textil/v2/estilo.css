@@ -303,6 +303,54 @@ svg{width:22px;height:22px;flex:none}
 .pas-titulo strong{font:800 24px/1 var(--fd);text-transform:uppercase}
 .pas-titulo span{font-size:13px;color:#aaa;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 
+/* ---------- probador (showroom de ropa laboral) ---------- */
+.probador{background:linear-gradient(180deg,#f6f3ee 0%,#e9e4dc 100%);padding:52px 0;overflow:hidden}
+@media(min-width:900px){.probador{padding:64px 0}}
+.prob-head{flex-wrap:wrap}
+.prob-head .sec-sub{margin:10px 0 0}
+.prob-colores{display:flex;gap:8px;flex-wrap:wrap}
+.prob-colores button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid #d6d0c5;font-weight:700;font-size:14px}
+.prob-colores button i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.prob-colores button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.prob-escena{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"i d" "m m";gap:12px;margin-top:22px}
+.prob-modelo{grid-area:m;position:relative;margin:0;aspect-ratio:3/4;width:100%;max-width:480px;justify-self:center;border-radius:20px;overflow:hidden;background:#2a2622;box-shadow:0 34px 60px -30px rgba(0,0,0,.55)}
+.prob-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;transform:scale(1.04);transition:opacity .55s ease,transform .9s cubic-bezier(.2,.7,.3,1)}
+.prob-foto.on{opacity:1;transform:none}
+.prob-etq{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(17,17,17,.72);color:#fff;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;white-space:nowrap;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.prob-col{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prob-col.izq{grid-area:i}.prob-col.der{grid-area:d}
+.prob-card{display:grid;gap:4px;width:100%;padding:8px;border-radius:14px;text-align:left;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.95);box-shadow:0 12px 28px -14px rgba(0,0,0,.3);transition:transform .3s,box-shadow .3s}
+.prob-card:hover{transform:translateY(-3px)}
+.prob-card.on{box-shadow:0 0 0 2px var(--ink),0 16px 32px -14px rgba(0,0,0,.35)}
+.prob-mini{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#3a342e}
+.prob-mini img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.5);transform-origin:50% 48%}
+.prob-n{font-weight:700;font-size:14px;line-height:1.2}
+.prob-p{font-weight:700;font-size:13px;color:var(--red)}
+.prob-barra{margin:16px auto 0;max-width:1100px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid #e0dad0;border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:52px 1fr;gap:10px 12px;align-items:center;box-shadow:0 14px 34px -18px rgba(0,0,0,.3)}
+.prob-barra-img{width:52px;height:52px;border-radius:10px;object-fit:cover;object-position:50% 35%;background:#3a342e}
+.prob-barra-txt{margin:0;display:grid;gap:2px}
+.prob-barra-txt strong{font-size:15px;line-height:1.25}
+.prob-barra-txt span{font-size:13px;color:var(--ink2)}
+.prob-barra .tallas{grid-column:1/-1}
+.prob-barra .tallas button{min-width:44px;height:40px}
+.prob-acc{grid-column:1/-1;display:flex;align-items:center;gap:12px 14px;flex-wrap:wrap}
+.prob-precio{font:800 30px/1 var(--fd);margin-right:auto}
+@media(min-width:1000px){
+  .prob-escena{grid-template-columns:1fr minmax(340px,440px) 1fr;grid-template-areas:"i m d";align-items:center;gap:36px;perspective:1300px}
+  .prob-col{grid-template-columns:1fr;gap:22px}
+  .prob-col.izq{justify-items:end;transform:rotateY(16deg)}
+  .prob-col.der{justify-items:start;transform:rotateY(-16deg)}
+  .prob-col li{animation:flota 6s ease-in-out infinite}
+  .prob-col li:nth-child(2){animation-delay:-3s}
+  .prob-col.der li{animation-delay:-1.5s}.prob-col.der li:nth-child(2){animation-delay:-4.5s}
+  .prob-card{width:220px;padding:10px;gap:6px}
+  .prob-n{font-size:15px}.prob-p{font-size:14px}
+  .prob-barra{grid-template-columns:52px minmax(200px,1fr) auto auto;margin-top:26px}
+  .prob-barra .tallas{grid-column:auto}
+  .prob-acc{grid-column:auto;flex-wrap:nowrap}
+}
+@keyframes flota{50%{transform:translateY(-8px)}}
+
 /* guía */
 .guia{background:var(--dark);color:#fff;padding:52px 0;overflow:hidden}
 .guia-in{display:grid;gap:30px;align-items:center}
