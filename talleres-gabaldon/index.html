@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talleres Gabaldón · Chapa y pintura en Valencia desde 1987</title>
+<meta name="description" content="Taller de chapa y pintura en Valencia desde 1987, en el polígono Vara de Quart y en el Grao. Trabajamos con todas las compañías de seguros, cabina de pintura con secado al horno y coche de cortesía. Presupuesto por WhatsApp en el 681 36 53 95.">
+<meta name="theme-color" content="#0e0f11">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Talleres Gabaldón">
+<meta property="og:title" content="Talleres Gabaldón · Chapa y pintura en Valencia desde 1987">
+<meta property="og:description" content="Plancha y pintura del automóvil. Trabajamos con todas las compañías de seguros. Presupuesto por WhatsApp con una foto del golpe.">
+<meta property="og:image" content="https://ggeelcano.github.io/demos/talleres-gabaldon/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ggeelcano.github.io/demos/talleres-gabaldon/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e0f11'/%3E%3Cpath d='M8 40c10-14 30-20 48-14-14-2-28 4-36 14z' fill='%23e3262c'/%3E%3Ctext x='32' y='54' font-family='Arial' font-weight='900' font-size='16' fill='%23fff' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/coche-poster.webp" as="image" fetchpriority="high" media="(min-width:901px)">
+<link rel="preload" href="img/coche-poster-m.webp" as="image" fetchpriority="high" media="(max-width:900px)">
+<script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
+<link rel="modulepreload" href="js/vendor/three.module.min.js">
+<link rel="modulepreload" href="js/coche3d.js">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoBodyShop",
+  "name": "Talleres Gabaldón",
+  "legalName": "Talleres Gabaldón S.L.",
+  "foundingDate": "1987",
+  "description": "Taller de chapa y pintura en Valencia. Reparaciones con todas las compañías de seguros, bancada universal, cabina de pintura con secado al horno, pulido de faros, lunas, cerraduras y elevalunas.",
+  "email": "talleresgabaldon@yahoo.es",
+  "telephone": "+34963138557",
+  "address": { "@type": "PostalAddress", "streetAddress": "Carrer dels Ferrers, 3, bajo (Polígono Vara de Quart)", "postalCode": "46014", "addressLocality": "Valencia", "addressRegion": "Valencia", "addressCountry": "ES" },
+  "openingHours": ["Mo-Fr 08:30-14:00", "Mo-Fr 15:30-18:30"],
+  "department": [{
+    "@type": "AutoBodyShop",
+    "name": "Talleres Gabaldón (Grao)",
+    "telephone": "+34963307813",
+    "address": { "@type": "PostalAddress", "streetAddress": "Calle Méndez Núñez, 31", "postalCode": "46024", "addressLocality": "Valencia", "addressCountry": "ES" },
+    "openingHours": ["Mo-Fr 08:30-13:30", "Mo-Fr 15:30-19:00"]
+  }]
+}
+</script>
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 800;font-stretch:62% 125%;font-display:swap}
+:root{
+  --bg:#0e0f11;--bg2:#131518;--card:#17191d;--line:#272a30;--line2:#34383f;
+  --tx:#f3f4f6;--mut:#a7adb6;--mut2:#8b919a;
+  --red:#e3262c;--red2:#ff4b51;--redbg:#d41f26;
+  --r:14px;--hdr:72px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.6 Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+a[href^="tel:"]{white-space:nowrap}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:#000;padding:10px 14px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-stretch:118%;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(30px,4.4vw,54px);line-height:1.02;font-weight:800}
+h2 em,h1 em{font-style:normal;color:var(--red2)}
+.eyebrow{font:600 12px/1.2 ui-monospace,"Cascadia Mono",Consolas,monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin:0 0 16px;display:flex;align-items:center;gap:10px}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(227,38,44,.18)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sprite{display:none}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:700 16px/1 Archivo,sans-serif;font-stretch:108%;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),background .25s,border-color .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--redbg);color:#fff;box-shadow:0 10px 30px -10px rgba(227,38,44,.7)}
+.btn-red:hover{background:#e52a31;box-shadow:0 14px 34px -10px rgba(227,38,44,.85)}
+.btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line2);color:var(--tx)}
+.btn-ghost:hover{border-color:#5a5f68;background:rgba(255,255,255,.07)}
+.btn .ic{width:19px;height:19px}
+
+/* ---------- Cabecera ---------- */
+.progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;pointer-events:none}
+.progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red),#ff8a5c);transform-origin:0 50%;transform:scaleX(0)}
+.hdr{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--hdr);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 max(20px,calc((100% - 1240px)/2));transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.hdr.solid{background:rgba(14,15,17,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;min-width:0}
+.brand svg{width:46px;height:30px;flex:none}
+.brand .w{display:flex;flex-direction:column;line-height:1}
+.brand b{font-size:19px;font-weight:800;font-stretch:122%;letter-spacing:.01em}
+.brand small{font:600 10.5px/1 ui-monospace,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:5px}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a{text-decoration:none;font-weight:600;font-size:15px;color:#d9dce1;padding:10px 12px;border-radius:999px;transition:color .2s,background .2s}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav .nav-tel{display:inline-flex;align-items:center;gap:8px;background:var(--redbg);color:#fff;padding:11px 18px;margin-left:8px;font-stretch:108%}
+.nav .nav-tel:hover{background:#e52a31}
+.burger{display:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:#fff;cursor:pointer;position:relative;z-index:3}
+.burger i{position:absolute;left:14px;right:14px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s var(--ease),top .3s var(--ease)}
+.burger i:first-child{top:19px}.burger i:last-child{top:27px}
+.burger[aria-expanded="true"] i:first-child{top:23px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] i:last-child{top:23px;transform:rotate(-45deg)}
+
+/* ---------- Historia con el coche 3D ---------- */
+.story{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
+.stage-bg{position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 55% at 66% 58%,#24272c 0%,#15171a 45%,var(--bg) 75%)}
+.stage-bg .grid{position:absolute;inset:auto 0 0 0;height:46%;background:linear-gradient(transparent,var(--bg) 92%),repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 80px),repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 80px);transform:perspective(600px) rotateX(58deg);transform-origin:50% 100%;opacity:.7}
+.stage-bg .glow{position:absolute;width:62vmax;height:62vmax;left:66%;top:56%;translate:-50% -50%;background:radial-gradient(circle,rgba(227,38,44,.2),transparent 62%);filter:blur(10px);transition:background 1s}
+#coche,.poster{position:absolute;inset:0;width:100%;height:100%}
+#coche{opacity:0;transition:opacity .6s ease;touch-action:pan-y;cursor:grab}
+#coche:active{cursor:grabbing}
+.con-3d #coche{opacity:1}
+.poster{object-fit:cover;transition:opacity .6s ease}
+.con-3d .poster{opacity:0}
+.callout{position:absolute;left:0;top:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s}
+.callout.on{opacity:1}
+.callout i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px rgba(227,38,44,.25),0 0 0 14px rgba(227,38,44,.1);animation:ping 1.6s infinite}
+.callout b{position:absolute;left:26px;top:-58px;white-space:nowrap;background:#fff;color:#111;font-size:13px;font-weight:700;padding:7px 11px;border-radius:8px}
+.callout b::after{content:"";position:absolute;left:-18px;top:28px;width:22px;height:1px;background:#fff;transform:rotate(-55deg);transform-origin:100% 0}
+@keyframes ping{50%{box-shadow:0 0 0 9px rgba(227,38,44,.2),0 0 0 20px rgba(227,38,44,.05)}}
+.hud{position:absolute;right:max(20px,calc((100% - 1240px)/2));bottom:28px;z-index:2;font:600 11px/1.9 ui-monospace,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:#6d727b;text-align:right}
+.hud span{display:block;transition:color .3s}
+.hud span.on{color:#fff}
+.hud span.on::before{content:"";display:inline-block;width:18px;height:2px;background:var(--red);vertical-align:middle;margin-right:8px}
+.steps{position:relative;z-index:3;margin-top:-100vh;margin-top:-100svh}
+.step{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:calc(var(--hdr) + 20px) max(20px,calc((100% - 1240px)/2)) 40px;pointer-events:none}
+.card{pointer-events:auto;width:min(470px,100%);background:rgba(20,22,25,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:30px 30px 28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.card h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:14px}
+.card p{margin:0;color:#c9cdd3}
+.card .eyebrow{color:var(--red2)}
+.step-hero .card{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;width:min(600px,100%)}
+.step-hero h1{font-size:clamp(46px,5.7vw,88px);line-height:.94;font-weight:800;font-stretch:125%;text-transform:uppercase;margin-bottom:26px;max-width:9.2ch}
+.lead{font-size:clamp(17px,1.5vw,19px);color:#d4d7dc;max-width:470px;margin:0 0 30px!important}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.scroll-hint{margin-top:34px!important;display:flex;align-items:center;gap:12px;font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)!important}
+.mouse{width:22px;height:34px;border:2px solid #6d727b;border-radius:12px;position:relative}
+.mouse i{position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--red);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-3px)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.chips li{font-size:13.5px;font-weight:600;color:#ffd0d2;background:rgba(227,38,44,.12);border:1px solid rgba(227,38,44,.3);border-radius:999px;padding:6px 12px}
+.colores{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 22px}
+.colores button{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:var(--c);cursor:pointer;box-shadow:inset 0 -8px 14px rgba(0,0,0,.35),inset 0 6px 10px rgba(255,255,255,.25);transition:transform .2s,border-color .2s}
+.colores button:hover{transform:scale(1.08)}
+.colores button[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18),inset 0 -8px 14px rgba(0,0,0,.35),inset 0 6px 10px rgba(255,255,255,.25)}
+.colores-tit{font-size:14px;color:var(--mut)!important;margin-top:18px!important}
+.sin-3d .colores,.sin-3d .colores-tit{display:none}
+
+/* ---------- Cinta ---------- */
+.speed{overflow:hidden;padding:34px 0;border-block:1px solid var(--line);background:var(--bg2)}
+.speed-track{display:flex;gap:44px;white-space:nowrap;font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(34px,6vw,76px);line-height:1.05;will-change:transform}
+.speed-track span{display:inline-flex;align-items:center;gap:44px}
+.speed-track span::after{content:"";width:14px;height:14px;background:var(--red);transform:skewX(-20deg)}
+.speed-track.outline{color:transparent;-webkit-text-stroke:1.5px #4a4f57;margin-top:6px}
+.speed-track.outline span::after{background:none;border:1.5px solid #4a4f57}
+
+/* ---------- Secciones ---------- */
+.sec{padding:clamp(80px,11vw,140px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,60px)}
+.sec-head p.sub{max-width:420px;color:var(--mut);margin:0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.svc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px 24px;display:flex;flex-direction:column;transition:border-color .3s,transform .3s var(--ease),background .3s;overflow:hidden}
+.svc::before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgba(227,38,44,.16),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.svc:hover{border-color:#3a3e45;transform:translateY(-4px)}
+.svc:hover::before{opacity:1}
+.svc .n{font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.18em;color:#6d727b;margin-bottom:24px}
+.svc-ic{width:46px;height:46px;stroke:var(--red2);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-bottom:20px}
+.svc h3{font-size:19px;font-weight:700;line-height:1.2;margin-bottom:10px}
+.svc p{margin:0 0 18px;color:var(--mut);font-size:15.5px;line-height:1.55;flex:1}
+.ask{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#fff;text-decoration:none;align-self:flex-start}
+.ask .ic{width:16px;height:16px;color:var(--red2);transition:transform .25s}
+.ask:hover .ic{transform:translateX(4px)}
+.svc:hover .svc-ic .mv{animation:wig 1s var(--ease)}
+@keyframes wig{30%{transform:translate(2px,-2px)}60%{transform:translate(-1px,1px)}}
+
+/* Seguro y extras */
+.seguro{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.seguro-foto{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:#1b1d21}
+.seguro-foto img{width:100%;height:100%;object-fit:cover}
+.seguro-foto figcaption{position:absolute;left:14px;bottom:14px;background:rgba(14,15,17,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:13px;font-weight:600;padding:7px 11px;border-radius:8px}
+.seguro h2{margin-bottom:18px}
+.seguro p.txt{color:#c9cdd3;margin:0 0 26px}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 30px;padding:0;list-style:none}
+.extras li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.extras .ic{color:var(--red2);width:22px;height:22px;margin-top:2px}
+.extras b{display:block;font-size:15.5px}
+.extras span{display:block;color:var(--mut);font-size:14px;line-height:1.45;margin-top:2px}
+
+/* Presupuesto por foto */
+.sec-foto{background:linear-gradient(180deg,var(--bg),#121417 30%,var(--bg))}
+.foto-grid{display:grid;grid-template-columns:1fr 380px;gap:clamp(30px,6vw,90px);align-items:center}
+.pasos{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:14px;counter-reset:p}
+.pasos li{display:flex;gap:16px;align-items:flex-start;color:#c9cdd3}
+.pasos li::before{counter-increment:p;content:counter(p);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--redbg)}
+.pasos b{color:#fff}
+form.pres{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.campo{display:flex;flex-direction:column;gap:7px;min-width:0}
+.campo.full{grid-column:1/-1}
+.campo label{font-size:14px;font-weight:600;color:#d9dce1}
+.campo select,.campo input{appearance:none;-webkit-appearance:none;width:100%;min-height:50px;background:#0f1113;color:#fff;border:1px solid var(--line2);border-radius:10px;padding:0 14px;font:500 16px Archivo,sans-serif}
+.campo select{background-image:linear-gradient(45deg,transparent 50%,#aab 50%),linear-gradient(135deg,#aab 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.campo select:focus,.campo input:focus{border-color:#8a9099;outline:none;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+form.pres .btn{grid-column:1/-1;width:100%}
+.nota{grid-column:1/-1;margin:0;font-size:13.5px;color:var(--mut)}
+.movil{position:relative;width:100%;max-width:340px;margin-inline:auto;aspect-ratio:9/18.5;border-radius:44px;background:#0a0b0c;border:10px solid #1f2125;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px #34373d,inset 0 0 0 1px #000;overflow:hidden;transform:rotate(2deg)}
+.movil::before{content:"";position:absolute;top:10px;left:50%;width:96px;height:26px;margin-left:-48px;border-radius:20px;background:#000;z-index:3}
+.wa-top{display:flex;align-items:center;gap:10px;padding:46px 14px 12px;background:#1f2c33}
+.wa-top .av{width:36px;height:36px;border-radius:50%;background:#e3262c;display:grid;place-items:center;font-weight:800;font-size:14px}
+.wa-top b{display:block;font-size:14.5px;line-height:1.2}
+.wa-top small{color:#9fb0b8;font-size:12px}
+.wa-body{padding:14px 12px;display:flex;flex-direction:column;gap:8px;background:#0b141a;height:100%}
+.bub{max-width:82%;font-size:13.5px;line-height:1.4;padding:8px 10px 6px;border-radius:10px;position:relative;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s var(--ease)}
+.bub small{display:block;text-align:right;font-size:10.5px;color:rgba(255,255,255,.55);margin-top:2px}
+.bub.me{align-self:flex-end;background:#005c4b}
+.bub.them{align-self:flex-start;background:#202c33}
+.bub.img{padding:4px 4px 6px}
+.bub.img img{border-radius:8px;aspect-ratio:4/3;object-fit:cover;width:220px;height:auto;max-width:100%}
+.movil.go .bub{opacity:1;transform:none}
+.movil.go .bub:nth-child(2){transition-delay:.5s}.movil.go .bub:nth-child(3){transition-delay:1.3s}.movil.go .bub:nth-child(4){transition-delay:2.2s}
+.ej{font-size:12.5px;color:var(--mut2);text-align:center;margin-top:16px}
+
+/* Talleres */
+.talleres{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.taller{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.taller figure{margin:0;aspect-ratio:16/9;overflow:hidden;position:relative;background:#1b1d21}
+.taller figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.taller:hover figure img{transform:scale(1.04)}
+.estado{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;background:rgba(14,15,17,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.estado::before{content:"";width:8px;height:8px;border-radius:50%;background:#8b919a}
+.estado.abierto::before{background:#35d07f;box-shadow:0 0 0 4px rgba(53,208,127,.2)}
+.estado.cerrado::before{background:#ff6b6b}
+.taller-in{padding:26px;display:flex;flex-direction:column;gap:16px;flex:1}
+.taller h3{font-size:23px;font-weight:800}
+.taller .dir{color:#c9cdd3;margin:0}
+.datos{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:15.5px}
+.datos dt{color:var(--mut)}
+.datos dd{margin:0}
+.datos a{text-decoration:none;font-weight:600}
+.datos a:hover{text-decoration:underline}
+.taller .actions{margin-top:auto}
+.taller .btn{min-height:48px;padding:0 20px;font-size:15px}
+
+/* Instalaciones */
+.galeria{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:170px;gap:12px}
+.galeria figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:#1b1d21}
+.galeria figure:nth-child(1){grid-column:span 7;grid-row:span 2}
+.galeria figure:nth-child(2){grid-column:span 5;grid-row:span 2}
+.galeria figure:nth-child(3){grid-column:span 4;grid-row:span 2}
+.galeria figure:nth-child(4){grid-column:span 4;grid-row:span 2}
+.galeria figure:nth-child(5){grid-column:span 4;grid-row:span 2}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .5s}
+.galeria figure:hover img{transform:scale(1.05)}
+.galeria figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-size:14.5px;font-weight:600}
+
+/* Preguntas */
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:clamp(17px,1.6vw,20px);font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);background:linear-gradient(var(--red2),var(--red2)) center/12px 2px no-repeat,linear-gradient(var(--red2),var(--red2)) center/2px 12px no-repeat;transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 22px;color:#c3c8cf;max-width:720px}
+
+/* Final */
+.final{position:relative;overflow:hidden;border-radius:22px;padding:clamp(40px,6vw,80px);background:linear-gradient(120deg,#1a0c0d,#2a1012 45%,#15171a);border:1px solid #3a1d1f}
+.final::after{content:"";position:absolute;right:-10%;top:-40%;width:60%;aspect-ratio:1;background:radial-gradient(circle,rgba(227,38,44,.35),transparent 60%)}
+.final>*{position:relative;z-index:1}
+.final h2{max-width:760px;margin-bottom:18px}
+.final p{color:#d4d7dc;max-width:560px;margin:0 0 30px}
+footer{padding:50px 0 120px;border-top:1px solid var(--line);margin-top:clamp(70px,9vw,120px);color:var(--mut);font-size:14.5px}
+.pie{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.pie p{margin:0 0 6px}
+.pie a{text-decoration:none}.pie a:hover{color:#fff}
+
+/* Barra móvil */
+.barra{display:none}
+
+/* Aparición al bajar */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+  .nav{position:fixed;inset:0;z-index:2;flex-direction:column;align-items:stretch;justify-content:center;gap:4px;padding:90px 24px 40px;background:rgba(10,11,13,.97);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  .nav.open{opacity:1;visibility:visible}
+  .nav a{font-size:26px;font-stretch:118%;font-weight:800;padding:14px 8px;border-radius:10px}
+  .nav .nav-tel{justify-content:center;margin:20px 0 0;font-size:18px;padding:16px}
+  .burger{display:block}
+  .seguro,.foto-grid,.talleres{grid-template-columns:1fr}
+  .movil{max-width:330px}
+  .hud{display:none}
+  .stage-bg{background:radial-gradient(80% 45% at 50% 30%,#24272c 0%,#15171a 45%,var(--bg) 80%)}
+  .stage-bg .glow{left:50%;top:30%}
+  .step{align-items:flex-end;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .step-hero{align-items:flex-end}
+  .card{background:rgba(18,20,23,.9);-webkit-backdrop-filter:none;backdrop-filter:none;padding:24px 22px}
+  .step-hero .card{background:linear-gradient(transparent,rgba(14,15,17,.92) 22%);padding-top:40px;margin-inline:-20px;padding-inline:20px;width:calc(100% + 40px)}
+  .galeria{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .galeria figure:nth-child(n){grid-column:span 1;grid-row:span 1}
+  .galeria figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .barra{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(14,15,17,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .barra a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:62px;text-decoration:none;font-weight:700;font-size:16px}
+  .barra a+a{border-left:1px solid var(--line);color:#4be08e}
+}
+@media (max-width:600px){
+  :root{--hdr:64px}
+  body{font-size:16.5px}
+  .brand b{font-size:17px}
+  .brand small{font-size:9.5px;letter-spacing:.16em}
+  .brand svg{width:40px}
+  .cards{grid-template-columns:1fr}
+  .extras{grid-template-columns:1fr}
+  form.pres{grid-template-columns:1fr;padding:18px}
+  .step-hero h1{font-size:clamp(32px,10vw,50px);max-width:none;margin-bottom:18px}
+  .step-hero .btn-ghost{display:none}
+  .lead{margin-bottom:22px!important}
+  .actions .btn{flex:1 1 100%}
+  .scroll-hint{display:none!important}
+  .speed{padding:24px 0}
+  .callout b{font-size:12px}
+}
+@media (max-height:700px) and (max-width:900px){
+  .step-hero h1{font-size:40px;margin-bottom:14px}
+  .lead{font-size:15.5px;margin-bottom:16px!important}
+  .card p{font-size:15.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+  .movil .bub{opacity:1;transform:none}
+}
+</style>
+<script async src="https://gg-visitas.josugarciandia.workers.dev/v.js" data-demo="talleres-gabaldon"></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="logo" viewBox="0 0 92 60"><path d="M4 44C18 20 50 8 88 14 60 12 34 22 18 40Z" fill="#e3262c"/><path d="M14 48c16-14 40-22 70-22-24 3-44 12-58 24Z" fill="#fff"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.6 1.7 6.5L3 29l6.6-1.7A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 0 1 5.4 16C5.4 10.2 10.2 5.4 16 5.4S26.6 10.2 26.6 16 21.8 26.6 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2.1-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.6h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.5 4.8.8.3 1.4.5 1.8.7.8.2 1.5.2 2 .1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 16v-3l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v3a1 1 0 0 1-1 1h-1M3 16a1 1 0 0 0 1 1h1M8 17h8"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17.5" cy="17" r="1.8"/><path d="M5 13h14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s-7 7.5-7 12.5a7 7 0 0 0 14 0C19 10.5 12 3 12 3z"/></symbol>
+  <symbol id="i-wash" viewBox="0 0 24 24"><path d="M4 20h16M6 16l1.5-5h9L18 16M5 16h14v4H5zM9 7c0-1 1-1.5 1-2.5M13 7c0-1 1-1.5 1-2.5"/></symbol>
+</svg>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="hdr" id="hdr">
+  <a class="brand" href="#top" aria-label="Talleres Gabaldón, inicio">
+    <svg aria-hidden="true"><use href="#logo"/></svg>
+    <span class="w"><b>GABALDÓN</b><small>Talleres · desde 1987</small></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Principal">
+    <a href="#servicios">Servicios</a>
+    <a href="#seguros">Seguros</a>
+    <a href="#presupuesto">Presupuesto</a>
+    <a href="#talleres">Talleres</a>
+    <a href="#preguntas">Preguntas</a>
+    <a class="nav-tel" href="tel:+34963138557"><svg class="ic"><use href="#i-phone"/></svg>963 13 85 57</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</header>
+
+<main id="contenido">
+  <section class="story" id="top" aria-label="Presentación">
+    <div class="stage">
+      <div class="stage-bg" aria-hidden="true"><i class="glow"></i><i class="grid"></i></div>
+      <picture><source media="(max-width:900px)" srcset="img/coche-poster-m.webp"><img class="poster" src="img/coche-poster.webp" alt="" aria-hidden="true" fetchpriority="high"></picture>
+      <canvas id="coche" aria-label="Coche en 3D. Arrástrelo para girarlo." role="img"></canvas>
+      <div class="callout" aria-hidden="true"><i></i><b>Golpe en aleta y puerta</b></div>
+      <div class="hud" aria-hidden="true">
+        <span data-s="0">00 Inicio</span><span data-s="1">01 Golpe</span><span data-s="2">02 Chapa</span><span data-s="3">03 Pintura</span><span data-s="4">04 Pulido</span><span data-s="5">05 Listo</span>
+      </div>
+    </div>
+
+    <div class="steps">
+      <article class="step step-hero">
+        <div class="card">
+          <p class="eyebrow"><span class="dot"></span>Plancha y pintura · Valencia</p>
+          <h1>Como el <em>primer día.</em></h1>
+          <p class="lead">Taller de chapa y pintura en Valencia desde 1987, con dos talleres: en el polígono Vara de Quart y en el Grao. Trabajamos con todas las compañías de seguros.</p>
+          <div class="actions">
+            <a class="btn btn-red" href="#presupuesto"><svg class="ic"><use href="#i-wa"/></svg>Pedir presupuesto</a>
+            <a class="btn btn-ghost" href="#servicios">Ver servicios<svg class="ic"><use href="#i-arrow"/></svg></a>
+          </div>
+          <p class="scroll-hint"><span class="mouse"><i></i></span>Baje para reparar el coche</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="card">
+          <p class="eyebrow">01 · El golpe</p>
+          <h2>¿Acaba de darle un golpe?</h2>
+          <p>No se preocupe. Tráiganos el coche y nosotros llamamos a su compañía de seguros y damos el parte. Trabajamos con todas.</p>
+          <ul class="chips"><li>Todas las aseguradoras</li><li>Daños por robo</li><li>Parte amistoso</li></ul>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="card">
+          <p class="eyebrow">02 · Chapa</p>
+          <h2>Bancada universal para cualquier chasis.</h2>
+          <p>Enderezamos la carrocería y el chasis de todo tipo de vehículos. Si el golpe es leve, hacemos plancha y pintura en el día.</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="card">
+          <p class="eyebrow">03 · Pintura</p>
+          <h2>Cabina de pintura con secado al horno.</h2>
+          <p>Sacamos el tono exacto de su coche con colorimetría, para que no se note dónde estuvo el golpe.</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="card">
+          <p class="eyebrow">04 · Pulido</p>
+          <h2>Pulimentado y abrillantado.</h2>
+          <p>Le devolvemos el brillo a la pintura. Y si los faros están amarillos u opacos, los pulimos y lacamos para que vuelvan a alumbrar como antes.</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="card">
+          <p class="eyebrow">05 · Listo</p>
+          <h2>Y se lo devolvemos <em>lavado.</em></h2>
+          <p>Revisamos los niveles, lavamos el coche al terminar y, si lo necesita, le dejamos coche de cortesía mientras dura la reparación.</p>
+          <p class="colores-tit">Pruebe a cambiarle el color:</p>
+          <div class="colores" role="group" aria-label="Color del coche">
+            <button type="button" style="--c:#b5121b" data-c="#b5121b" aria-pressed="true" aria-label="Rojo"></button>
+            <button type="button" style="--c:#f1f1ee" data-c="#e9e9e4" aria-pressed="false" aria-label="Blanco"></button>
+            <button type="button" style="--c:#14161a" data-c="#0c0d10" aria-pressed="false" aria-label="Negro"></button>
+            <button type="button" style="--c:#6f747b" data-c="#5d6168" aria-pressed="false" aria-label="Gris"></button>
+            <button type="button" style="--c:#1d4f9c" data-c="#123f86" aria-pressed="false" aria-label="Azul"></button>
+            <button type="button" style="--c:#c9a227" data-c="#c79a12" aria-pressed="false" aria-label="Amarillo"></button>
+          </div>
+          <a class="btn btn-red" href="#presupuesto"><svg class="ic"><use href="#i-wa"/></svg>Pedir presupuesto</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="speed" aria-hidden="true">
+    <div class="speed-track" data-speed="1"><span>Plancha</span><span>Pintura</span><span>Seguros</span><span>Pulido</span><span>Faros</span><span>Lunas</span><span>Plancha</span><span>Pintura</span><span>Seguros</span><span>Pulido</span><span>Faros</span><span>Lunas</span></div>
+    <div class="speed-track outline" data-speed="-1"><span>Valencia</span><span>Vara de Quart</span><span>El Grao</span><span>Desde 1987</span><span>Valencia</span><span>Vara de Quart</span><span>El Grao</span><span>Desde 1987</span><span>Valencia</span><span>Vara de Quart</span></div>
+  </div>
+
+  <section class="sec" id="servicios">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Lo que hacemos</p>
+          <h2>Todo lo que necesita<br>su <em>carrocería.</em></h2>
+        </div>
+        <p class="sub">Nuestra amplia gama de servicios da respuesta a cualquier problema de chapa, pintura y lunas de su vehículo.</p>
+      </header>
+      <div class="cards">
+        <article class="svc reveal">
+          <span class="n">01</span>
+          <svg class="svc-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 8 11v11c0 10 7 18 16 21 9-3 16-11 16-21V11z"/><path class="mv" d="m17 24 5 5 10-10"/></svg>
+          <h3>Reparaciones con seguro</h3>
+          <p>Reparaciones de todo tipo con todas las compañías de seguros. Nosotros damos el parte.</p>
+          <a class="ask" href="https://wa.me/34681365395?text=Hola%2C%20quiero%20reparar%20mi%20coche%20por%20el%20seguro" target="_blank" rel="noopener">Consultar<svg class="ic"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="svc reveal">
+          <span class="n">02</span>
+          <svg class="svc-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 32h36M10 32V22l6-8h16l6 8v10"/><path class="mv" d="M20 22c2 3 6 3 8 0"/><path d="M14 38h4M30 38h4"/></svg>
+          <h3>Chapa</h3>
+          <p>Bancada universal para reparar todo tipo de chasis y carrocerías.</p>
+          <a class="ask" href="https://wa.me/34681365395?text=Hola%2C%20quiero%20consultar%20una%20reparaci%C3%B3n%20de%20chapa" target="_blank" rel="noopener">Consultar<svg class="ic"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="svc reveal">
+          <span class="n">03</span>
+          <svg class="svc-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 14h18v10H10z"/><path d="M28 18h6l4-4M19 24v6h-4v12"/><path class="mv" d="M38 22v.1M42 18v.1M42 26v.1M38 30v.1"/></svg>
+          <h3>Pintura al horno</h3>
+          <p>Cabina de pintado con secado al horno y colorimetría exacta del tono original.</p>
+          <a class="ask" href="https://wa.me/34681365395?text=Hola%2C%20quiero%20consultar%20sobre%20pintura" target="_blank" rel="noopener">Consultar<svg class="ic"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="svc reveal">
+          <span class="n">04</span>
+          <svg class="svc-ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="16"/><path class="mv" d="M24 16v10l7 5"/><path d="M20 4h8M24 4v6"/></svg>
+          <h3>Plancha y pintura en el día</h3>
+          <p>Para golpes y arañazos leves de carrocería: lo trae por la mañana y se lo lleva por la tarde.</p>
+          <a class="ask" href="https://wa.me/34681365395?text=Hola%2C%20quiero%20consultar%20una%20reparaci%C3%B3n%20en%20el%20d%C3%ADa" target="_blank" rel="noopener">Consultar<svg class="ic"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="svc reveal">
+          <span class="n">05</span>
+          <svg class="svc-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/><circle class="mv" cx="24" cy="24" r="6"/></svg>
+          <h3>Pulido y abrillantado</h3>
+          <p>Pulimentado y abrillantado del vehículo para recuperar el brillo de la pintura.</p>
+          <a class="ask" href="https://wa.me/34681365395?text=Hola%2C%20quiero%20consultar%20un%20pulido%20del%20coche" target="_blank" rel="noopener">Consultar<svg class="ic"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="svc reveal">
+          <span class="n">06</span>
+          <svg class="svc-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24c0-8 6-14 14-14h4v28h-4C12 38 6 32 6 24z"/><path class="mv" d="M30 16l12-3M30 24h12M30 32l12 3"/></svg>
+          <h3>Pulido y lacado de faros</h3>
+          <p>Devolvemos la transparencia a los faros amarillentos para que alumbren como antes.</p>
+          <a class="ask" href="https://wa.me/34681365395?text=Hola%2C%20quiero%20consultar%20un%20pulido%20de%20faros" target="_blank" rel="noopener">Consultar<svg class="ic"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="svc reveal">
+          <span class="n">07</span>
+          <svg class="svc-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34 14 12h20l6 22z"/><path class="mv" d="m20 18 4 4M26 18l2 2"/></svg>
+          <h3>Lunas y cristales</h3>
+          <p>Sustitución de cualquier cristal del automóvil: parabrisas, lunas laterales y traseras.</p>
+          <a class="ask" href="https://wa.me/34681365395?text=Hola%2C%20quiero%20consultar%20un%20cambio%20de%20luna" target="_blank" rel="noopener">Consultar<svg class="ic"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="svc reveal">
+          <span class="n">08</span>
+          <svg class="svc-ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="24" r="8"/><path class="mv" d="M24 24h18M36 24v6M41 24v4"/></svg>
+          <h3>Cerraduras y elevalunas</h3>
+          <p>Cambio de elevalunas y cerraduras codificando la misma llave. Reparamos los daños por robo.</p>
+          <a class="ask" href="https://wa.me/34681365395?text=Hola%2C%20quiero%20consultar%20sobre%20cerraduras%20o%20elevalunas" target="_blank" rel="noopener">Consultar<svg class="ic"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="seguros" style="padding-top:0">
+    <div class="wrap seguro">
+      <figure class="seguro-foto reveal">
+        <img src="img/bancada-640.webp" srcset="img/bancada-640.webp 640w, img/bancada.webp 1024w" sizes="(max-width:900px) 100vw, 600px" alt="Coche blanco con la parte delantera golpeada, subido a la bancada del taller" loading="lazy" width="1024" height="680">
+        <figcaption>En la bancada del taller del Grao</figcaption>
+      </figure>
+      <div class="reveal">
+        <p class="eyebrow">Seguros</p>
+        <h2>Nosotros hablamos con <em>su seguro.</em></h2>
+        <p class="txt">Trabajamos con todas las compañías. Llamamos a su aseguradora, damos el parte y nos entendemos con el perito. Usted solo tiene que traer el coche.</p>
+        <ul class="extras">
+          <li><svg class="ic"><use href="#i-car"/></svg><div><b>Coche de cortesía</b><span>Para que no se quede sin coche.</span></div></li>
+          <li><svg class="ic"><use href="#i-clock"/></svg><div><b>Encargos las 24 horas</b><span>Déjenos el aviso cuando le venga bien.</span></div></li>
+          <li><svg class="ic"><use href="#i-drop"/></svg><div><b>Revisión de niveles</b><span>Incluida con la reparación.</span></div></li>
+          <li><svg class="ic"><use href="#i-wash"/></svg><div><b>Lavado al acabar</b><span>Se lo entregamos limpio.</span></div></li>
+        </ul>
+        <a class="btn btn-ghost" href="#presupuesto">Pedir presupuesto<svg class="ic"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-foto" id="presupuesto">
+    <div class="wrap foto-grid">
+      <div class="reveal">
+        <p class="eyebrow">Presupuesto sin moverse de casa</p>
+        <h2>Mándenos una foto <em>del golpe.</em></h2>
+        <ol class="pasos">
+          <li><span><b>Rellene esto</b> y pulse el botón: se abre WhatsApp con el mensaje ya escrito.</span></li>
+          <li><span><b>Adjunte dos o tres fotos</b> del golpe, de cerca y de lejos.</span></li>
+          <li><span><b>Le damos un precio aproximado</b> y le buscamos hueco en el taller.</span></li>
+        </ol>
+        <form class="pres" id="pres" novalidate>
+          <div class="campo">
+            <label for="f-taller">Taller</label>
+            <select id="f-taller" name="taller">
+              <option value="Vara de Quart">Vara de Quart (Els Ferrers, 3)</option>
+              <option value="Grao">El Grao (Méndez Núñez, 31)</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="f-que">¿Qué le ha pasado?</label>
+            <select id="f-que" name="que">
+              <option>Un golpe o abolladura</option>
+              <option>Arañazos o rayones</option>
+              <option>Daños por robo</option>
+              <option>Faros amarillos u opacos</option>
+              <option>Luna o cristal roto</option>
+              <option>Otra cosa</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="f-seguro">¿Va por el seguro?</label>
+            <select id="f-seguro" name="seguro">
+              <option>Sí</option>
+              <option>No, lo pago yo</option>
+              <option>Todavía no lo sé</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="f-cia">Compañía (si la sabe)</label>
+            <input id="f-cia" name="cia" type="text" autocomplete="off" placeholder="Mapfre, Allianz, Línea Directa…">
+          </div>
+          <div class="campo full">
+            <label for="f-nombre">Su nombre</label>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" placeholder="Opcional">
+          </div>
+          <button class="btn btn-red" type="submit"><svg class="ic"><use href="#i-wa"/></svg>Abrir WhatsApp y enviar fotos</button>
+          <p class="nota">También puede mandarlas por correo a <a href="mailto:talleresgabaldon@yahoo.es">talleresgabaldon@yahoo.es</a>.</p>
+        </form>
+      </div>
+      <div class="reveal">
+        <div class="movil" id="movil" aria-hidden="true">
+          <div class="wa-top"><span class="av">G</span><span><b>Talleres Gabaldón</b><small>en línea</small></span></div>
+          <div class="wa-body">
+            <div class="bub me">Hola, me han dado un golpe en la aleta delantera. ¿Me dais precio? Voy por el seguro.<small>10:14</small></div>
+            <div class="bub me img"><img src="img/bancada-640.webp" alt="" loading="lazy" width="640" height="425"><small>10:14</small></div>
+            <div class="bub them">Buenos días. Con la foto le damos un precio aproximado y llamamos nosotros al seguro. ¿Le viene bien traerlo el lunes a las 9:00?<small>10:21</small></div>
+            <div class="bub me">Perfecto, allí estaré 👍<small>10:22</small></div>
+          </div>
+        </div>
+        <p class="ej">Ejemplo de conversación</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="talleres">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Dónde estamos</p>
+          <h2>Dos talleres <em>en Valencia.</em></h2>
+        </div>
+        <p class="sub">Concierte cita para las reparaciones de plancha y pintura. De lunes a viernes; sábados y domingos, cerrado.</p>
+      </header>
+      <div class="talleres">
+        <article class="taller reveal" data-horario="8:30-14:00,15:30-18:30">
+          <figure>
+            <img src="img/fachada-vara-de-quart.webp" alt="Fachada del taller de Vara de Quart, con el rótulo Talleres Gabaldón S.L., plancha y pintura del automóvil" loading="lazy" width="800" height="600">
+            <span class="estado" aria-live="polite">Horario</span>
+          </figure>
+          <div class="taller-in">
+            <h3>Vara de Quart</h3>
+            <p class="dir">Carrer dels Ferrers, 3, bajo · Polígono Vara de Quart · 46014 Valencia</p>
+            <dl class="datos">
+              <dt>Teléfono</dt><dd><a href="tel:+34963138557">963 13 85 57</a></dd>
+              <dt>Móvil</dt><dd><a href="tel:+34681365395">681 36 53 95</a> · WhatsApp</dd>
+              <dt>Horario</dt><dd>L-V de 8:30 a 14:00 y de 15:30 a 18:30</dd>
+            </dl>
+            <div class="actions">
+              <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&amp;query=Talleres%20Gabald%C3%B3n%2C%20Carrer%20dels%20Ferrers%203%2C%2046014%20Valencia" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Cómo llegar</a>
+              <a class="btn btn-ghost" href="tel:+34963138557"><svg class="ic"><use href="#i-phone"/></svg>Llamar</a>
+            </div>
+          </div>
+        </article>
+        <article class="taller reveal" data-horario="8:30-13:30,15:30-19:00">
+          <figure>
+            <img src="img/fachada-grao-640.webp" srcset="img/fachada-grao-640.webp 640w, img/fachada-grao.webp 1024w" sizes="(max-width:900px) 100vw, 600px" alt="Fachada del taller del Grao, en la calle Méndez Núñez, con la cabina de pintura al fondo" loading="lazy" width="1024" height="680">
+            <span class="estado" aria-live="polite">Horario</span>
+          </figure>
+          <div class="taller-in">
+            <h3>El Grao</h3>
+            <p class="dir">Calle Méndez Núñez, 31 · 46024 Valencia</p>
+            <dl class="datos">
+              <dt>Teléfono</dt><dd><a href="tel:+34963307813">963 30 78 13</a></dd>
+              <dt>Móvil</dt><dd><a href="tel:+34682909861">682 90 98 61</a></dd>
+              <dt>Horario</dt><dd>L-V de 8:30 a 13:30 y de 15:30 a 19:00</dd>
+            </dl>
+            <div class="actions">
+              <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&amp;query=Talleres%20Gabald%C3%B3n%2C%20Calle%20M%C3%A9ndez%20N%C3%BA%C3%B1ez%2031%2C%2046024%20Valencia" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Cómo llegar</a>
+              <a class="btn btn-ghost" href="tel:+34963307813"><svg class="ic"><use href="#i-phone"/></svg>Llamar</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="instalaciones" style="padding-top:0">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Instalaciones</p>
+          <h2>Conozca nuestro <em>taller.</em></h2>
+        </div>
+        <p class="sub">Sienta el gusto de ser atendido como se merece.</p>
+      </header>
+      <div class="galeria">
+        <figure class="reveal"><img src="img/cabina-vara-de-quart-640.webp" srcset="img/cabina-vara-de-quart-640.webp 640w, img/cabina-vara-de-quart.webp 1024w" sizes="(max-width:900px) 100vw, 700px" alt="Cabina de pintura con un coche dentro, en la nave de Vara de Quart" loading="lazy"><figcaption>Cabina de pintura con secado al horno</figcaption></figure>
+        <figure class="reveal"><img src="img/mezcla-pintura-640.webp" srcset="img/mezcla-pintura-640.webp 640w, img/mezcla-pintura.webp 1024w" sizes="(max-width:900px) 50vw, 500px" alt="Sala de mezcla de pintura con estanterías de botes de color" loading="lazy"><figcaption>Mezcla de color</figcaption></figure>
+        <figure class="reveal"><img src="img/nave-vara-de-quart-640.webp" srcset="img/nave-vara-de-quart-640.webp 640w, img/nave-vara-de-quart.webp 1024w" sizes="(max-width:900px) 50vw, 400px" alt="Nave del taller de Vara de Quart con varios coches en reparación" loading="lazy"><figcaption>Nave de Vara de Quart</figcaption></figure>
+        <figure class="reveal"><img src="img/oficina-640.webp" srcset="img/oficina-640.webp 640w, img/oficina.webp 1024w" sizes="(max-width:900px) 50vw, 400px" alt="Oficina de recepción del taller" loading="lazy"><figcaption>Recepción</figcaption></figure>
+        <figure class="reveal"><img src="img/zona-espera-640.webp" srcset="img/zona-espera-640.webp 640w, img/zona-espera.webp 1024w" sizes="(max-width:900px) 50vw, 400px" alt="Zona de espera con sofá, televisión y fuente de agua" loading="lazy"><figcaption>Zona de espera</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="preguntas" style="padding-top:0">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2>Antes de traer <em>su coche.</em></h2>
+        </div>
+      </header>
+      <div class="faq reveal">
+        <details><summary>¿Trabajan con mi seguro?</summary><p>Sí, trabajamos con todas las compañías de seguros. Nosotros llamamos a la aseguradora, damos el parte y tratamos con el perito.</p></details>
+        <details><summary>¿Me pueden dar precio sin llevar el coche?</summary><p>Sí. Mándenos fotos del golpe por WhatsApp al 681 36 53 95 o por correo a talleresgabaldon@yahoo.es y le damos un precio aproximado de la reparación.</p></details>
+        <details><summary>¿Cuánto tardan en arreglarlo?</summary><p>Los golpes y arañazos leves los reparamos en el día. Para el resto, le decimos el plazo cuando vemos el coche.</p></details>
+        <details><summary>¿Tienen coche de cortesía?</summary><p>Sí. Si lo necesita, le dejamos un coche mientras dura la reparación. Pregúntenos al pedir cita.</p></details>
+        <details><summary>¿Hace falta cita?</summary><p>Para las reparaciones de plancha y pintura, sí: llámenos o escríbanos y le buscamos hueco. Aceptamos encargos las 24 horas.</p></details>
+        <details><summary>¿Qué horario tienen?</summary><p>Vara de Quart: de lunes a viernes, de 8:30 a 14:00 y de 15:30 a 18:30. El Grao: de lunes a viernes, de 8:30 a 13:30 y de 15:30 a 19:00. Sábados y domingos, cerrado.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Contacto">
+    <div class="final reveal">
+      <p class="eyebrow" style="color:#ffb3b6">Desde 1987 a su servicio</p>
+      <h2>¿Le han dado un golpe? Mándenos la foto y le decimos cuánto cuesta.</h2>
+      <p>Sin compromiso. Le contestamos por WhatsApp en horario de taller.</p>
+      <div class="actions">
+        <a class="btn btn-red" href="https://wa.me/34681365395?text=Hola%2C%20quiero%20pedir%20presupuesto%20para%20mi%20coche" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:+34963138557"><svg class="ic"><use href="#i-phone"/></svg>963 13 85 57</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap pie">
+    <div>
+      <p><b style="color:#fff">Talleres Gabaldón S.L.</b> · Plancha y pintura del automóvil</p>
+      <p>Carrer dels Ferrers, 3, bajo · 46014 Valencia · <a href="tel:+34963138557">963 13 85 57</a></p>
+      <p>Calle Méndez Núñez, 31 · 46024 Valencia · <a href="tel:+34963307813">963 30 78 13</a></p>
+    </div>
+    <div>
+      <p><a href="mailto:talleresgabaldon@yahoo.es">talleresgabaldon@yahoo.es</a></p>
+      <p>© <span id="anio">2026</span> Talleres Gabaldón</p>
+    </div>
+  </div>
+</footer>
+
+<nav class="barra" aria-label="Contacto rápido">
+  <a href="tel:+34963138557"><svg class="ic"><use href="#i-phone"/></svg>Llamar</a>
+  <a href="https://wa.me/34681365395?text=Hola%2C%20quiero%20pedir%20presupuesto%20para%20mi%20coche" target="_blank" rel="noopener"><svg class="ic" style="width:22px;height:22px"><use href="#i-wa"/></svg>WhatsApp</a>
+</nav>
+
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // menú
+  const burger = $('#burger'), nav = $('#nav');
+  const cerrar = () => { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Abrir menú'); document.body.style.overflow = ''; };
+  burger.addEventListener('click', () => {
+    const abierto = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(abierto));
+    burger.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+    document.body.style.overflow = abierto ? 'hidden' : '';
+  });
+  $$('a', nav).forEach(a => a.addEventListener('click', cerrar));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { cerrar(); burger.focus(); } });
+
+  // scroll: cabecera, barra de progreso, avance de la historia, HUD y cinta
+  const hdr = $('#hdr'), bar = $('.progress i'), story = $('.story'), hud = $$('.hud span'), tracks = $$('.speed-track'), speed = $('.speed');
+  let ticking = false, lastY = scrollY, vel = 0, off = 0;
+  function onScroll() {
+    const y = scrollY, H = innerHeight;
+    hdr.classList.toggle('solid', y > 20);
+    const max = document.documentElement.scrollHeight - H;
+    bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    const top = story.offsetTop, len = story.offsetHeight - H;
+    const t = Math.max(0, Math.min(1, (y - top) / Math.max(1, len))) * 5;
+    window.gbT = t;
+    const k = Math.round(t);
+    hud.forEach((s, i) => s.classList.toggle('on', i === k));
+    ticking = false;
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  // cinta: se mueve sola y acelera al hacer scroll
+  if (!reduce) {
+    let visible = false;
+    new IntersectionObserver(e => { visible = e[0].isIntersecting; if (visible) requestAnimationFrame(loop); }).observe(speed);
+    function loop() {
+      const y = scrollY; vel = vel * 0.9 + Math.abs(y - lastY) * 0.1; lastY = y;
+      off += 0.6 + vel * 0.35;
+      tracks.forEach(tr => { const w = tr.scrollWidth / 2; const d = +tr.dataset.speed; const x = -((off % w)); tr.style.transform = `translate3d(${d > 0 ? x : -w - x}px,0,0)`; });
+      if (visible) requestAnimationFrame(loop);
+    }
+  }
+
+  // aparición al bajar
+  const io = new IntersectionObserver(en => en.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal').forEach(el => io.observe(el));
+  const movil = $('#movil');
+  new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { movil.classList.add('go'); o.disconnect(); } }, { threshold: .35 }).observe(movil);
+
+  // brillo que sigue al ratón en las tarjetas
+  $$('.svc').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
+
+  // colores del coche
+  $$('.colores button').forEach(b => b.addEventListener('click', () => {
+    $$('.colores button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    if (window.gbCoche) window.gbCoche.color(b.dataset.c);
+    const glow = $('.stage-bg .glow'); const c = b.dataset.c;
+    glow.style.background = `radial-gradient(circle, ${c}40, transparent 62%)`;
+  }));
+
+  // abierto / cerrado (hora de Valencia)
+  function ahoraMadrid() {
+    const p = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+    const g = t => (p.find(x => x.type === t) || {}).value;
+    const dias = { lun: 1, mar: 2, mié: 3, jue: 4, vie: 5, sáb: 6, dom: 0 };
+    const wd = dias[(g('weekday') || '').replace('.', '').toLowerCase()];
+    return { wd, min: (+g('hour') % 24) * 60 + +g('minute') };
+  }
+  const aMin = s => { const [h, m] = s.split(':'); return +h * 60 + +m; };
+  function estado() {
+    const { wd, min } = ahoraMadrid();
+    $$('.taller').forEach(t => {
+      const tramos = t.dataset.horario.split(',').map(x => x.split('-').map(aMin));
+      const el = $('.estado', t);
+      const lab = wd >= 1 && wd <= 5;
+      const dentro = lab && tramos.some(([a, b]) => min >= a && min < b);
+      let txt;
+      if (dentro) { const fin = tramos.find(([a, b]) => min >= a && min < b)[1]; txt = `Abierto · cierra a las ${Math.floor(fin / 60)}:${String(fin % 60).padStart(2, '0')}`; }
+      else {
+        const sig = lab ? tramos.find(([a]) => min < a) : null;
+        const fmt = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+        if (sig) txt = `Cerrado · abre a las ${fmt(sig[0])}`;
+        else txt = `Cerrado · abre ${wd >= 5 || wd === 0 ? 'el lunes' : 'mañana'} a las ${fmt(tramos[0][0])}`;
+      }
+      el.textContent = txt;
+      el.classList.toggle('abierto', dentro); el.classList.toggle('cerrado', !dentro);
+    });
+  }
+  estado(); setInterval(estado, 60000);
+
+  // formulario -> WhatsApp
+  $('#pres').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, v = n => f.elements[n].value.trim();
+    let m = `Hola, quería pedir presupuesto.\n· Taller: ${v('taller')}\n· Qué ha pasado: ${v('que')}\n· Seguro: ${v('seguro')}`;
+    if (v('cia')) m += ` (${v('cia')})`;
+    if (v('nombre')) m += `\n· Nombre: ${v('nombre')}`;
+    m += `\nAhora les mando las fotos.`;
+    window.open('https://wa.me/34681365395?text=' + encodeURIComponent(m), '_blank', 'noopener');
+  });
+  $('#anio').textContent = new Date().getFullYear();
+})();
+</script>
+<script type="module" src="js/coche3d.js"></script>
+</body>
+</html>
