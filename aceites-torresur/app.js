@@ -27,6 +27,7 @@
     { id: 'v5l', cos: 'v', img: 'p-5l.jpg', tam: '5 litros', env: 'Caja de 3 garrafas PET de 5 litros', l: 15, pr: 75 },
   ];
   P.forEach(p => { p.nom = 'Picual ' + (p.cos === 'n' ? 'sin filtrar' : 'filtrado') + ' ' + p.tam; p.camp = p.cos === 'n' ? 'Campaña 2026/27' : 'Campaña 2025/26'; });
+  P.forEach(p => { p.uds = +p.env.match(/\d+/)[0]; p.vidrio = /cristal negro/.test(p.env) ? 'Cristal negro' : /cristal/.test(p.env) ? 'Cristal' : 'PET'; });
   const prod = id => P.find(p => p.id === id);
   const NOTA = {
     n: 'Aceite de esta campaña, embotellado sin filtrar: más turbio y con más cuerpo. Mejor gastarlo en los primeros meses.',
@@ -104,24 +105,115 @@
   function pintarTienda() {
     $$('.pestanas button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.cos === cos)));
     $('#notaCos').textContent = NOTA[cos];
-    $('#rejilla').innerHTML = P.filter(p => p.cos === cos).map(p => `
+    $('#rejilla').innerHTML = P.filter(p => p.cos === cos).map(tarjeta).join('');
+  }
+  function tarjeta(p) {
+    return `
       <article class="prod">
-        <img src="img/${p.img}" alt="${esc(p.env)}, aceite de oliva virgen extra picual" width="600" height="600" loading="lazy">
-        <h3>${esc(p.nom)}</h3>
+        <a href="#/producto/${p.id}">
+          <img src="img/${p.img}" alt="${esc(p.env)}, aceite de oliva virgen extra picual" width="600" height="600" loading="lazy">
+          <h3>${esc(p.nom)}</h3>
+        </a>
         <p class="prod__env">${esc(p.env)}</p>
         <p class="prod__precio">${eur(p.pr)}</p>
         <p class="prod__unidad">${eur(p.pr / p.l)} el litro</p>
         <button class="btn" data-add="${p.id}">Añadir al carrito</button>
-      </article>`).join('');
+      </article>`;
   }
   $$('.pestanas button').forEach(b => b.onclick = () => { cos = b.dataset.cos; pintarTienda(); });
-  $('#rejilla').addEventListener('click', e => {
+  document.addEventListener('click', e => {
     const b = e.target.closest('[data-add]'); if (!b) return;
     cambiar(b.dataset.add, 1);
     b.textContent = 'Añadido'; b.classList.add('hecho');
     setTimeout(() => { b.textContent = 'Añadir al carrito'; b.classList.remove('hecho'); }, 1400);
     abrirCesta();
   });
+
+  // ---------- Ficha de producto ----------
+  let visor = null, cantFicha = 1;
+  function quitarVisor() { if (visor) { visor.parar(); visor = null; } }
+  function pintarFicha(id) {
+    quitarVisor();
+    const p = prod(id);
+    if (!p) { location.hash = '#/'; return; }
+    cantFicha = 1;
+    const tipo = p.cos === 'n' ? 'Sin filtrar' : 'Filtrado';
+    const en3d = p.img === 'p-500-negra.jpg';
+    const otras = P.filter(x => x.cos === p.cos && x.id !== p.id).slice(0, 4);
+    $('#ficha').innerHTML = `
+      <nav class="migas" aria-label="Estás en"><a href="#/">Inicio</a> / <a href="#/" data-ir="productos">Tienda</a> / <span>${esc(p.nom)}</span></nav>
+      <div class="ficha__cols">
+        <div class="ficha__foto">
+          <img src="img/${p.img}" alt="${esc(p.env)}, aceite de oliva virgen extra picual" width="600" height="600">
+          ${en3d ? '<canvas class="ficha__3d" id="ficha3d" role="img" aria-label="Botella de 500 ml en 3D. Se puede girar arrastrando." hidden></canvas><div class="ficha__ver" id="fichaVer" hidden><button type="button" data-ver="3d" aria-pressed="true">Ver en 3D</button><button type="button" data-ver="foto" aria-pressed="false">Foto</button></div>' : ''}
+        </div>
+        <div class="ficha__info">
+          <h1>${esc(p.nom)}</h1>
+          <p class="ficha__env">${esc(p.env)} · ${p.camp}</p>
+          <p class="ficha__precio">${eur(p.pr)}<small>IVA incluido · ${eur(p.pr / p.l)} el litro</small></p>
+          <p class="ficha__envio">Envío gratis. Entrega en 24-72 h en península.</p>
+          <div class="ficha__compra">
+            <div class="cant" aria-label="Cantidad de cajas"><button type="button" data-cf="-1" aria-label="Quitar una caja">−</button><span id="cantFicha">1</span><button type="button" data-cf="1" aria-label="Añadir una caja">+</button></div>
+            <button class="btn btn--verde" type="button" id="addFicha" data-id="${p.id}">Añadir al carrito</button>
+          </div>
+          <p class="ficha__desc">Aceite de oliva virgen extra de la variedad picual, ${tipo.toLowerCase()}, de la ${p.camp.toLowerCase()}. ${esc(p.env)}${p.vidrio === 'PET' ? '' : ', con tapón irrellenable'}. ${NOTA[p.cos]}</p>
+          <dl class="ficha__datos">
+            <dt>Variedad</dt><dd>Picual</dd>
+            <dt>Tipo</dt><dd>${tipo}</dd>
+            <dt>Campaña</dt><dd>${p.camp.replace('Campaña ', '')}</dd>
+            <dt>Envase</dt><dd>${p.vidrio}</dd>
+            <dt>La caja trae</dt><dd>${p.uds} unidades, ${String(p.l).replace('.', ',')} litros en total</dd>
+            <dt>Origen</dt><dd>Bujalance (Córdoba)</dd>
+          </dl>
+        </div>
+      </div>
+      <section class="ficha__mas" aria-labelledby="t-mas">
+        <h2 id="t-mas">Otras cajas de la ${p.camp.toLowerCase()}</h2>
+        <div class="rejilla">${otras.map(tarjeta).join('')}</div>
+      </section>`;
+    if (en3d) {
+      const monta = () => {
+        const c = document.getElementById('ficha3d'); if (!c || visor || !window.tsrBotella) return;
+        c.hidden = false; visor = window.tsrBotella.montar(c);
+        if (visor) $('#fichaVer').hidden = false; else c.hidden = true;
+      };
+      if (window.tsrBotella) monta(); else window.addEventListener('tsr-botella-lista', monta, { once: true });
+    }
+  }
+  $('#ficha').addEventListener('click', e => {
+    const cf = e.target.closest('[data-cf]');
+    if (cf) { cantFicha = Math.max(1, Math.min(20, cantFicha + +cf.dataset.cf)); $('#cantFicha').textContent = cantFicha; return; }
+    const add = e.target.closest('#addFicha');
+    if (add) { cambiar(add.dataset.id, cantFicha); add.textContent = 'Añadido'; setTimeout(() => { add.textContent = 'Añadir al carrito'; }, 1400); abrirCesta(); return; }
+    const ver = e.target.closest('[data-ver]');
+    if (ver) { const es3d = ver.dataset.ver === '3d'; $('#ficha3d').hidden = !es3d; $$('#fichaVer button').forEach(b => b.setAttribute('aria-pressed', String(b === ver))); }
+  });
+
+  // ---------- Mi cuenta ----------
+  function pintarCuenta() {
+    const mios = misPedidos().slice().reverse();
+    if (!mios.length) { $('#cuenta').innerHTML = '<div class="cuenta__vacia"><p>Todavía no has hecho ningún pedido de prueba.</p><a class="btn btn--verde" href="#/" data-ir="productos">Ir a la tienda</a></div>'; return; }
+    const u = mios[0];
+    $('#cuenta').innerHTML = `
+      <div class="caja-panel"><h2>Mis pedidos</h2>
+        <div class="tabla-env"><table class="tabla"><thead><tr><th scope="col">Pedido</th><th scope="col">Fecha</th><th scope="col">Cajas</th><th scope="col">Total</th><th scope="col">Estado</th><th scope="col"></th></tr></thead><tbody>
+        ${mios.map(p => { const e = EST_TXT[ESTADO_PASO[p.paso || 0]]; return `<tr><td data-l="Pedido"><strong>${p.n}</strong></td><td data-l="Fecha">${fechaCorta(new Date(p.fecha))}</td><td data-l="Cajas">${cajas(p.lineas)}</td><td data-l="Total">${eur(total(p.lineas))}</td><td data-l="Estado"><span class="est ${e[1]}">${e[0]}</span>${p.paso ? `<br><small class="gris">${seguimiento(p.n)}</small>` : ''}</td><td data-l="Detalle"><a href="#/pedido/${p.n}">Ver el pedido</a></td></tr>`; }).join('')}
+        </tbody></table></div>
+      </div>
+      <div class="caja-panel"><h2>Mis datos</h2><p class="cuenta__datos">${esc(u.nom)}<br>${esc(u.dir)}<br>${esc(u.cp)} ${esc(u.ciudad)}<br>${esc(u.email)}${u.tel ? ' · ' + esc(u.tel) : ''}</p></div>`;
+  }
+
+  // ---------- Contacto ----------
+  $('#verMapa').onclick = () => { $('#mapa').innerHTML = '<iframe title="Mapa de Aceites Torresur en Bujalance" loading="lazy" referrerpolicy="no-referrer" src="https://www.google.com/maps?q=Aceites+Torresur,+Bujalance,+C%C3%B3rdoba&output=embed"></iframe>'; };
+  $('#formContacto').onsubmit = e => {
+    e.preventDefault();
+    const f = e.target;
+    for (const el of f.querySelectorAll('[required]')) if (!el.value.trim()) { el.focus(); return; }
+    const l = leer('tsr-consultas', []);
+    l.push({ cuando: 'Ahora mismo', tipo: 'Formulario de contacto', txt: `«${f.mensaje.value.trim()}» De ${f.nombre.value.trim()}. Contacto: ${f.contacto.value.trim()}.`, de: 'Formulario de la web (desde esta muestra)' });
+    guardar('tsr-consultas', l);
+    f.innerHTML = '<h2>Mensaje recibido</h2><p>Gracias. Te contestamos en horario de almazara.</p><p class="contacto__nota">En la web real, a la almazara le llega resumido como consulta. En la muestra puedes verlo en <a href="#/panel">«3. Vuestro panel»</a>.</p>';
+  };
 
   // ---------- Caja ----------
   function pintarCaja() {
@@ -283,18 +375,24 @@
   }
 
   // ---------- Rutas ----------
-  const VISTAS = { tienda: '#v-tienda', caja: '#v-caja', pedido: '#v-pedido', panel: '#v-panel' };
+  const VISTAS = { tienda: '#v-tienda', caja: '#v-caja', pedido: '#v-pedido', panel: '#v-panel', instalaciones: '#v-instalaciones', historia: '#v-historia', productos: '#v-productos', producto: '#v-producto', contacto: '#v-contacto', cuenta: '#v-cuenta' };
+  const PESTANA = { pedido: 'pedido', panel: 'panel' };
+  const MENU = { caja: 'compra', producto: 'compra', pedido: 'cuenta' };
   function ruta() {
     const h = location.hash.replace(/^#\/?/, '');
     const [r, arg] = h.split('/');
     const v = VISTAS[r] ? r : 'tienda';
     Object.entries(VISTAS).forEach(([k, sel]) => { $(sel).hidden = k !== v; });
-    $$('.muestra__tabs a').forEach(a => a.classList.toggle('activo', a.dataset.tab === (v === 'caja' ? 'tienda' : v)));
+    $$('.muestra__tabs a').forEach(a => a.classList.toggle('activo', a.dataset.tab === (PESTANA[v] || 'tienda')));
+    $$('#menu a').forEach(a => a.classList.toggle('activo', a.dataset.menu === (MENU[v] || v)));
+    if (v !== 'producto') quitarVisor();
     $('#menu').classList.remove('abierto'); $('#hamb').setAttribute('aria-expanded', 'false');
     if (v === 'tienda') pintarTienda();
     if (v === 'caja') pintarCaja();
     if (v === 'pedido') pintarPedido(arg);
     if (v === 'panel') pintarPanel();
+    if (v === 'producto') pintarFicha(arg);
+    if (v === 'cuenta') pintarCuenta();
     if (!ir) window.scrollTo(0, 0);
   }
   let ir = null;

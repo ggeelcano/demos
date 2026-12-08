@@ -40,23 +40,9 @@ function estudio() {
   return e;
 }
 
-function iniciar() {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-
-  const scene = new THREE.Scene();
-  const pm = new THREE.PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(estudio(), 0.03).texture;
-  pm.dispose();
-  const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
-  const luz = new THREE.DirectionalLight(0xfff3df, 1.5); luz.position.set(4, 7, 6); scene.add(luz);
-  const contra = new THREE.DirectionalLight(0xffffff, 1.2); contra.position.set(-5, 4, -6); scene.add(contra);
-  const mundo = new THREE.Group(); scene.add(mundo);
-  const NITIDEZ = renderer.capabilities.getMaxAnisotropy();
-
-  // ---------- Botella negra de 500 ml (medidas tomadas de su foto de producto) ----------
+// ---------- Botella negra de 500 ml (medidas tomadas de su foto de producto) ----------
+// Devuelve una función que crea botellas; todas comparten geometría y materiales.
+function fabricaBotella(nitidez, alCargar) {
   const PERFIL = [[0, 0], [0.30, 0], [0.385, 0.004], [0.408, 0.02], [0.417, 0.055], [0.41, 0.3], [0.385, 1.0], [0.372, 1.30],
     [0.366, 1.345], [0.345, 1.40], [0.30, 1.455], [0.24, 1.505], [0.195, 1.545], [0.176, 1.585], [0.172, 1.62], [0.178, 1.66], [0.178, 1.70], [0.17, 1.72]];
   const TONOS = [[0, '#050504'], [0.05, '#0f0f06'], [0.3, '#131207'], [0.7, '#0a0905'], [1.05, '#0f0d06'], [1.3, '#1c1707'], [1.45, '#3d2e0a'], [1.6, '#5c440e'], [1.75, '#4d390c']];
@@ -90,8 +76,8 @@ function iniciar() {
     for (let i = 0; i < p.count; i++) { const fi = Math.atan2(p.getX(i), p.getZ(i)); uv.setX(i, (Math.sin(fi) / Math.sin(MEDIO) + 1) / 2); }
     uv.needsUpdate = true;
   }
-  const texEtq = new THREE.TextureLoader().load('img/etiqueta-500.webp', () => empuja());
-  texEtq.colorSpace = THREE.SRGBColorSpace; texEtq.anisotropy = NITIDEZ;
+  const texEtq = new THREE.TextureLoader().load('img/etiqueta-500.webp', alCargar);
+  texEtq.colorSpace = THREE.SRGBColorSpace; texEtq.anisotropy = nitidez;
   const matEtq = new THREE.MeshStandardMaterial({ map: texEtq, transparent: true, alphaTest: 0.04, roughness: 0.5, envMapIntensity: 0.55, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
 
   function crearBotella() {
@@ -104,6 +90,26 @@ function iniciar() {
     const etq = new THREE.Mesh(geoEtq, matEtq); etq.position.y = 0.675; g.add(etq);
     return g;
   }
+  return crearBotella;
+}
+
+function iniciar() {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  const scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(estudio(), 0.03).texture;
+  pm.dispose();
+  const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+  const luz = new THREE.DirectionalLight(0xfff3df, 1.5); luz.position.set(4, 7, 6); scene.add(luz);
+  const contra = new THREE.DirectionalLight(0xffffff, 1.2); contra.position.set(-5, 4, -6); scene.add(contra);
+  const mundo = new THREE.Group(); scene.add(mundo);
+  const NITIDEZ = renderer.capabilities.getMaxAnisotropy();
+
+  const crearBotella = fabricaBotella(NITIDEZ, () => empuja());
   // 6 huecos de la caja (3 × 2). La botella de la portada va al hueco del centro, delante.
   const HUECOS = [[0, 0.45], [-0.9, 0.45], [0.9, 0.45], [-0.9, -0.45], [0, -0.45], [0.9, -0.45]];
   const botellas = HUECOS.map(() => { const b = crearBotella(); mundo.add(b); return b; });
@@ -320,3 +326,49 @@ function iniciar() {
   medir();
   empuja();
 }
+
+// ---------- Visor de la botella para la ficha de la caja de 500 ml (botella negra) ----------
+// Gira sola a 20°/s, se para al tocarla y vuelve a los 3 s. Devuelve { parar() }.
+function montarVisor(lienzoFicha) {
+  const renderer = new THREE.WebGLRenderer({ canvas: lienzoFicha, antialias: true, alpha: true });
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  const scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(estudio(), 0.03).texture; pm.dispose();
+  const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
+  const l1 = new THREE.DirectionalLight(0xfff3df, 1.5); l1.position.set(4, 7, 6); scene.add(l1);
+  const l2 = new THREE.DirectionalLight(0xffffff, 1.2); l2.position.set(-5, 4, -6); scene.add(l2);
+  let vivo = true, andando = false, ult = performance.now(), giro = 0, arr = false, toque = -1e9, px = 0, visible = true;
+  const empuja = () => { if (vivo && !andando) { andando = true; ult = performance.now(); requestAnimationFrame(cuadro); } };
+  const botella = fabricaBotella(renderer.capabilities.getMaxAnisotropy(), empuja)();
+  scene.add(botella);
+  const sombra = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false,
+    map: lienzo(256, 256, (g, w) => { const r = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); r.addColorStop(0, 'rgba(0,0,0,.42)'); r.addColorStop(0.45, 'rgba(0,0,0,.18)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, w, w); }) }));
+  sombra.rotation.x = -Math.PI / 2; sombra.position.y = 0.003; scene.add(sombra);
+  camera.position.set(0, 1.32, 5.7); camera.lookAt(0, 1.08, 0);
+  function medir() {
+    const r = lienzoFicha.getBoundingClientRect(); if (r.width < 2) return;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(Math.round(r.width), Math.round(r.height), false);
+    camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); empuja();
+  }
+  const baja = e => { arr = true; px = e.clientX; toque = performance.now(); lienzoFicha.classList.add('arrastra'); empuja(); };
+  const mueve = e => { if (!arr) return; giro += (e.clientX - px) * 0.011; px = e.clientX; toque = performance.now(); empuja(); };
+  const sube = () => { if (arr) toque = performance.now(); arr = false; lienzoFicha.classList.remove('arrastra'); };
+  lienzoFicha.addEventListener('pointerdown', baja); addEventListener('pointermove', mueve); addEventListener('pointerup', sube); addEventListener('pointercancel', sube);
+  addEventListener('resize', medir);
+  const io = new IntersectionObserver(en => { visible = en[0].isIntersecting; if (visible) empuja(); }); io.observe(lienzoFicha);
+  function cuadro(now) {
+    if (!vivo) return;
+    const dt = Math.min(0.25, Math.max(0, (now - ult) / 1000)); ult = now;
+    const quieta = (now - toque) > 3000 && !arr;
+    if (quieta && !reduce) giro += dt * 0.35;
+    botella.rotation.y = giro;
+    renderer.render(scene, camera);
+    lienzoFicha.classList.add('listo');
+    if (visible && !document.hidden && (!reduce || arr || !quieta)) requestAnimationFrame(cuadro); else andando = false;
+  }
+  medir(); empuja();
+  return { giro: () => giro, parar() { vivo = false; io.disconnect(); lienzoFicha.removeEventListener('pointerdown', baja); removeEventListener('pointermove', mueve); removeEventListener('pointerup', sube); removeEventListener('pointercancel', sube); removeEventListener('resize', medir); renderer.dispose(); } };
+}
+window.tsrBotella = { montar(c) { try { return montarVisor(c); } catch (e) { console.warn(e); return null; } } };
+window.dispatchEvent(new Event('tsr-botella-lista'));
