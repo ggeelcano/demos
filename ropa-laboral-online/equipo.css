@@ -1,0 +1,154 @@
+/* Probador «de la cabeza a los pies» (Ropa Laboral Online): modelo con puntos por zona, tarjetas a los lados con línea hasta su punto,
+   y panel con personas, zonas, prendas, color, talla y total para toda la plantilla. Diseño del configurador que nos pasó Josu. */
+.equipo{--acc:#1ea7c9;--acc-s:#e3f5fa;background:linear-gradient(180deg,#fff 0,#f7f9fc 100%)}
+.eq-tipos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
+.eq-tipos span{font-size:14px;font-weight:700;color:var(--ink2);margin-right:4px}
+.eq-tipos button{height:38px;padding:0 15px;border:1px solid #d3d9e2;border-radius:999px;background:#fff;font:600 14px var(--fb);color:var(--ink)}
+.eq-tipos button:hover{border-color:var(--ink)}
+.eq-tipos button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.eq-tipos button[data-tipo="-1"]{border-style:dashed;color:var(--mute)}
+
+.eq{display:grid;gap:22px;align-items:start}
+@media(min-width:1000px){.eq{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:28px}}
+
+/* ---------- el cuerpo ---------- */
+.eq-cuerpo{background:#e9edf2;border-radius:22px;padding:18px 18px 16px;position:relative}
+@media(min-width:1000px){.eq-cuerpo{position:sticky;top:96px}}
+.eq-escena{position:relative;height:clamp(390px,118vw,520px)}
+@media(min-width:700px){.eq-escena{height:600px}}
+@media(min-width:1000px){.eq-escena{height:clamp(560px,46vw,640px)}}
+.eq-lineas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.eq-lineas path{fill:none;stroke:#9aa6b6;stroke-width:1.2;stroke-dasharray:3 4}
+.eq-lineas path.con{stroke:#6e7b8f}
+.eq-lineas path.on{stroke:var(--acc);stroke-width:1.6;stroke-dasharray:none}
+.eq-modelo{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%);z-index:2}
+.eq-modelo > img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s ease;filter:drop-shadow(0 18px 22px rgba(25,40,70,.18))}
+.eq-modelo > img.on{opacity:1}
+.eq-modelo::after{content:"";position:absolute;left:12%;right:12%;bottom:-1.2%;height:3.2%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,32,55,.28),transparent);z-index:-1}
+/* barrido de luz al cambiar de prenda (como en el probador del vídeo) */
+.eq-barrido{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--mo) center/contain no-repeat;mask:var(--mo) center/contain no-repeat;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.75) 48%,transparent 66%) no-repeat;background-size:250% 100%;background-position:120% 0;opacity:0}
+.eq-barrido.va{animation:eqBarre .9s ease-out}
+@keyframes eqBarre{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-30% 0}}
+
+/* puntos numerados sobre el cuerpo */
+.eq-pin{position:absolute;z-index:3;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;font:700 14px/1 var(--fb);color:var(--ink);box-shadow:0 3px 10px rgba(20,32,55,.22);transition:background .2s,color .2s,transform .2s}
+.eq-pin b{position:relative;z-index:1}
+.eq-pin:hover{transform:scale(1.1)}
+.eq-pin.con{background:var(--ink);color:#fff}
+.eq-pin.on{background:var(--acc);border-color:#fff;color:#fff}
+.eq-pin.on::before,.eq-pin.on::after{content:"";position:absolute;inset:-9px;border-radius:50%;background:rgba(30,167,201,.22);z-index:-1}
+.eq-pin.on::after{inset:-17px;background:rgba(30,167,201,.12)}
+@media(prefers-reduced-motion:no-preference){.eq-pin.on::after{animation:eqLate 1.8s ease-out infinite}}
+@keyframes eqLate{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.25);opacity:0}}
+
+/* tarjetas de cada zona */
+.eq-cartas{position:absolute;inset:0;z-index:4;pointer-events:none}
+.eq-carta{position:absolute;pointer-events:auto;display:flex;align-items:center;gap:10px;width:clamp(150px,30%,215px);padding:9px 10px;background:#fff;border:2px solid transparent;border-radius:14px;box-shadow:0 6px 18px rgba(20,35,60,.09);text-align:left;transition:border-color .2s,box-shadow .2s,transform .2s}
+.eq-carta.lado-i{left:0;flex-direction:row-reverse;justify-content:flex-end}
+.eq-carta.lado-d{right:0}
+.eq-carta:hover{box-shadow:0 8px 24px rgba(20,35,60,.15)}
+.eq-carta.on{border-color:var(--acc);box-shadow:0 0 0 4px rgba(30,167,201,.16),0 8px 24px rgba(20,35,60,.12)}
+.eq-carta.late{animation:eqCarta .45s ease}
+@keyframes eqCarta{40%{transform:scale(1.06)}}
+.eq-c-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.eq-c-txt strong{font:700 16px/1.05 var(--fd);text-transform:uppercase;color:var(--ink);letter-spacing:.01em}
+.eq-c-txt strong b{font-weight:800}
+.eq-c-txt em{font-style:normal;font-size:12px;line-height:1.3;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.eq-carta.con .eq-c-txt em{color:var(--ink2)}
+.eq-c-img{width:52px;height:52px;flex:none;border-radius:10px;background:#f3f5f8;display:grid;place-items:center;overflow:hidden;position:relative}
+.eq-c-img img{width:100%;height:100%;object-fit:contain;background:#fff}
+.eq-c-mas{width:30px;height:30px;border-radius:50%;border:1.5px solid #c3cbd6;display:grid;place-items:center;color:#7d8899}
+.eq-c-mas svg{width:15px;height:15px}
+.eq-c-mas[hidden]{display:none}
+
+/* barra: personas y lo que falta para portes gratis / descuento */
+.eq-barra{margin-top:12px;background:#fff;border-radius:12px;padding:11px 14px 13px;box-shadow:0 2px 8px rgba(20,35,60,.05)}
+.eq-barra p{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--ink)}
+.eq-barra b{display:block;position:relative;height:8px;border-radius:4px;background:#e3e8ef}
+.eq-barra i{display:block;height:100%;width:0;border-radius:4px;background:var(--acc);transition:width .45s}
+.eq-barra s{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;box-shadow:0 0 0 1px #c9d2df}
+.eq-barra.lleno i{background:#1d8a4f}
+.eq-nota{margin:10px 2px 0;font-size:13px;color:var(--mute)}
+
+/* ---------- el panel ---------- */
+.eq-panel{background:#fff;border:1px solid #e1e6ed;border-radius:22px;padding:20px 18px;display:grid;gap:18px;scroll-margin-top:90px}
+@media(min-width:700px){.eq-panel{padding:24px 24px}}
+.eq-paso h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:700 22px/1.05 var(--fd);text-transform:uppercase;color:var(--ink)}
+.eq-paso h3 b{width:30px;height:30px;flex:none;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 15px/1 var(--fb)}
+.eq-cuenta{margin-left:auto;font:700 13px/1 var(--fb);text-transform:none;color:var(--ink2);white-space:nowrap}
+.eq-paso + .eq-paso{border-top:1px solid #edf0f4;padding-top:16px}
+.eq-pers{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.eq-pers .cant{height:48px}
+.eq-pers .cant input{width:52px;font-size:18px}
+.eq-pers p{margin:0;font-size:14px;color:var(--mute)}
+.eq-zonas{display:flex;flex-wrap:wrap;gap:8px}
+.eq-zonas button{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 16px;border:1px solid #d3d9e2;border-radius:999px;background:#fff;font:600 15px var(--fb);color:var(--ink)}
+.eq-zonas button:hover{border-color:var(--ink)}
+.eq-zonas button i{display:none;width:16px;height:16px}
+.eq-zonas button i svg{width:16px;height:16px}
+.eq-zonas button.con i{display:inline-block}
+.eq-zonas button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.eq-subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.eq-subs[hidden]{display:none}
+.eq-subs button{height:34px;padding:0 13px;border:1px solid #d3d9e2;border-radius:999px;background:#fff;font:600 13px var(--fb);color:var(--ink2)}
+.eq-subs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.eq-prods{list-style:none;margin:12px 0 0;padding:2px 4px 2px 2px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:388px;overflow:auto;scrollbar-width:thin}
+@media(min-width:460px){.eq-prods{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1200px){.eq-prods{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.eq-prod{position:relative;width:100%;height:100%;display:flex;flex-direction:column;gap:4px;padding:8px 8px 10px;border:1px solid #e1e6ed;border-radius:12px;background:#fff;text-align:left;transition:border-color .2s,box-shadow .2s}
+.eq-prod:hover{border-color:#aab4c2}
+.eq-prod.on{border:2px solid var(--acc);padding:7px 7px 9px;box-shadow:0 0 0 3px rgba(30,167,201,.12)}
+.eq-p-img{aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:#fff;display:block}
+.eq-p-img img{width:100%;height:100%;object-fit:contain}
+.eq-p-n{font-size:12.5px;line-height:1.3;font-weight:600;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.eq-p-pr{font-size:14px;font-weight:700;color:var(--ink);margin-top:auto}
+.eq-p-mas{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.eq-p-mas svg{width:15px;height:15px}
+.eq-prod.on .eq-p-mas{background:var(--acc)}
+
+/* detalle de la prenda elegida en la zona activa */
+.eq-detalle{border-top:1px solid #edf0f4;padding-top:14px}
+.eq-d-vacio{margin:0;font-size:14px;color:var(--ink2)}
+.eq-d-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.eq-d-cab p{margin:0;font-size:15px;line-height:1.35;color:var(--ink)}
+.eq-d-cab p span{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.eq-d-cab strong{font:700 26px/1 var(--fd);color:var(--acc);white-space:nowrap}
+.eq-d-et{margin:12px 0 6px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.eq-d-col{display:flex;flex-wrap:wrap;gap:6px}
+.eq-d-col button{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px 0 8px;border:1px solid #d3d9e2;border-radius:999px;background:#fff;font:600 13px var(--fb);color:var(--ink)}
+.eq-d-col button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.eq-bola{width:18px;height:18px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--c) 50%,var(--c2) 50%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.eq-d-tallas button{min-width:44px;height:38px;font-size:14px}
+.eq-d-acc{display:flex;gap:18px;margin:10px 0 0}
+
+/* resumen y total */
+.eq-res{background:#f4f7fa;border-radius:16px;padding:16px}
+.eq-lineas-res{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.eq-lineas-res li{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink)}
+.eq-lineas-res li span:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;min-width:0}
+.eq-lineas-res li b{width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;display:inline-grid;place-items:center;font-size:11px;flex:none;transform:translateY(-1px)}
+.eq-lineas-res small{flex-basis:100%;padding-left:26px;font-size:12px;color:var(--mute)}
+.eq-lineas-res li span:last-child{font-weight:700;white-space:nowrap}
+.eq-lineas-res .vacio{color:var(--mute)}
+.eq-tot{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding:8px 0 0;border-top:1px solid #dde3ea;font-size:14px;color:var(--ink2)}
+.eq-tot strong{color:var(--ink);font-size:16px}
+.eq-tot.gran{border-top:0;padding-top:4px}
+.eq-tot.gran span{font-weight:700;color:var(--ink)}
+.eq-tot.gran strong{font:700 32px/1 var(--fd);color:var(--ink)}
+.eq-extra{margin:4px 0 12px;font-size:13px;color:var(--mute);text-align:right}
+.eq-extra b{color:#1d6b3a}
+.eq-res .btn + .btn{margin-top:8px}
+.eq-pie{margin:10px 0 0;font-size:12.5px;color:var(--mute)}
+
+/* ---------- móvil: tarjetas compactas (foto + zona) ---------- */
+@media(max-width:699px){
+  .eq-cuerpo{padding:12px 10px 12px;border-radius:18px}
+  .eq-carta{width:clamp(74px,27%,118px);flex-direction:column!important;align-items:center;justify-content:flex-start;gap:5px;padding:7px 6px;text-align:center;border-radius:12px}
+  .eq-c-txt strong{font-size:12.5px}
+  .eq-c-txt em{display:none}
+  .eq-c-img{width:44px;height:44px;order:-1}
+  .eq-pin{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:12px}
+  .eq-panel{padding:18px 14px}
+  .eq-zonas button{height:40px;padding:0 13px;font-size:14px}
+}
+@media(max-width:360px){.eq-c-txt strong{font-size:11px}.eq-c-img{width:38px;height:38px}}
