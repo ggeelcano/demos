@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mastika l'Horta | Verdura y fruta ecológica a domicilio en Valencia</title>
+<meta name="description" content="Agricultores ecológicos en Castellar-Oliveral. Recolectamos tu verdura el mismo día que te la llevamos a casa, de martes a viernes.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#30503f">
+<meta property="og:title" content="Mastika l'Horta, verdura ecológica de Valencia">
+<meta property="og:description" content="Recolectada el mismo día que te llega. Elige tu caja o móntala tú.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mastika l'Horta">
+<meta property="og:url" content="https://ggeelcano.github.io/demos/mastika-lhorta/?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://ggeelcano.github.io/demos/mastika-lhorta/img/og.jpg?v=1">
+<link rel="icon" href="img/hoja.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/publicsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
+<script async src="https://gg-visitas.josugarciandia.workers.dev/v.js" data-demo="mastika-lhorta"></script>
+</head>
+<body>
+<a class="salta" href="#cajas">Saltar a las cajas</a>
+
+<div class="aviso"><div class="ancho">
+  <p><span id="aviso-dia">Reparto de martes a viernes</span></p>
+  <p class="aviso__mas">Recogida gratis en seis puntos · Pedido mínimo 10 €</p>
+  <p class="aviso__tel"><a href="tel:+34633790865">633 79 08 65</a></p>
+</div></div>
+
+<header class="cab"><div class="ancho cab__fila">
+  <button class="cab__menu" id="abre-menu" aria-expanded="false" aria-controls="menu" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="cab__logo" href="#inicio"><img src="img/logo-oscuro.png" alt="Mastika l'Horta, ecològic i vital" width="1392" height="288"></a>
+  <nav class="menu" id="menu" aria-label="Principal"><ul>
+    <li><a href="#cajas">Cajas</a></li><li><a href="#ecotienda">Ecotienda</a></li><li><a href="#reparto">Dónde repartimos</a></li><li><a href="#club">Club Kuídate</a></li><li><a href="#nosotros">Quiénes somos</a></li><li><a href="#formacion">Formación</a></li>
+  </ul></nav>
+  <button class="cab__cesta" id="abre-cesta" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9zm5 0 3-6m5 6-3-6"/></svg><span>Cesta</span><b id="cuenta" aria-live="polite">0</b></button>
+</div></header>
+
+<main id="inicio">
+<section class="escena" id="escena" aria-label="De l'horta a casa">
+  <div class="escena__fija" id="fija">
+    <div class="escena__lienzo" id="lienzo"><img class="escena__foto" src="img/caja.webp" alt="Caja de Mastika l'Horta con zanahorias, remolacha, kale, hinojo y lechuga" width="1400" height="1050"></div>
+    <div id="etiquetas" class="etiquetas"></div>
+    <div class="paso ver" data-i="0"><div class="paso__txt">
+      <h1>De l’horta a&nbsp;casa</h1>
+      <p>Verdura ecológica de Castellar-Oliveral, a las afueras de Valencia. La recolectamos el mismo día que te la llevamos.</p>
+      <p class="paso__bot"><a class="bot" href="#cajas">Elige tu caja</a><a class="bot bot--liso" href="#cajas" data-montar>Monta la tuya</a></p>
+    </div></div>
+    <div class="paso" data-i="1"><div class="paso__txt">
+      <h2>Aquí crece lo que te comes</h2>
+      <p>Trabajamos tres hectáreas en l'Horta Sud, inscritas en el Comité de Agricultura Ecológica con el código ES‑ECO‑020‑CV. Pulsa una verdura y la apuntamos en tu cesta.</p>
+    </div></div>
+    <div class="paso" data-i="2"><div class="paso__txt">
+      <h2>La caja se llena esa misma mañana</h2>
+      <p>Esta es la caja de verdura pareja de esta semana, con nueve variedades. La patata viene de otros agricultores ecológicos de la zona. El resto es nuestro.</p>
+      <p class="paso__bot"><button class="bot" id="pide-pareja">Añadir por 19,88 €</button><a class="bot bot--liso" href="#cajas">Ver las ocho cajas</a></p>
+    </div></div>
+    <div class="paso" data-i="3"><div class="paso__txt">
+      <h2>Y te la dejamos en la puerta</h2>
+      <p>De martes a viernes, por 5 € en Valencia ciudad. Si prefieres pasar a por ella, los miércoles la recoges gratis cerca de casa. Guárdanos la caja vacía, que la reutilizamos.</p>
+      <p class="paso__bot"><a class="bot" href="#reparto">¿Llegáis a mi casa?</a></p>
+    </div></div>
+    <ol class="marcas" aria-hidden="true"><li class="on">La huerta</li><li>La tierra</li><li>La caja</li><li>Tu puerta</li></ol>
+  </div>
+</section>
+
+<section class="sec" id="cajas"><div class="ancho">
+  <div class="sec__cab"><h2>Tu caja de esta semana</h2><p>Mira lo que lleva antes de pedirla. Puedes cambiar lo que no te guste o empezar desde cero.</p></div>
+  <div class="caja">
+    <div class="caja__vis"><div class="caja__3d" id="visor"><img src="img/caja.webp" alt="" width="1400" height="1050"></div>
+      <div class="caja__pie"><span id="visor-txt" aria-live="polite"></span><button class="enl" id="sacudir">Sacudir la caja</button></div></div>
+    <div class="caja__pan">
+      <div class="pest" role="tablist"><button role="tab" id="t-hechas" aria-selected="true" aria-controls="p-hechas">Cajas preparadas</button><button role="tab" id="t-monta" aria-selected="false" aria-controls="p-monta" tabindex="-1">Monta la tuya</button></div>
+      <div id="p-hechas" role="tabpanel" aria-labelledby="t-hechas"><div class="lista-cajas" id="lista-cajas" role="radiogroup" aria-label="Cajas de temporada"></div>
+        <div class="lleva"><h3 id="lleva-tit"></h3><ul id="lleva"></ul></div>
+        <div class="caja__acc"><button class="bot" id="anade-caja"></button><button class="bot bot--liso" id="cambiar-caja">Cambiar algo</button></div></div>
+      <div id="p-monta" role="tabpanel" aria-labelledby="t-monta" hidden>
+        <div class="monta__fil" id="monta-fil"></div><div class="monta" id="monta"></div>
+        <div class="monta__pie"><div class="barra"><i id="barra"></i></div><p id="monta-txt"></p><div class="caja__acc"><button class="bot" id="anade-mia">Añadir a la cesta</button><button class="bot bot--liso" id="vaciar-mia">Vaciar</button></div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec navidad" id="navidad"><div class="ancho navidad__fila">
+  <img src="img/navidad.webp" alt="Cesta Navideña con verdura, naranjas, vino, huevos y conservas" width="900" height="1200" loading="lazy">
+  <div><h2>Cesta Navideña</h2><p>Fruta, huevos, vino, conservas, cacahuete, nueces, miel y turrón en una cesta de esparto.</p><p class="precio"><b>95,00 €</b></p><p><button class="bot" data-mas="6446">Añadir a la cesta</button></p></div>
+</div></section>
+
+<section class="sec" id="ecotienda"><div class="ancho">
+  <div class="sec__cab"><h2>Ecotienda</h2><p>Todo a granel y todo ecológico. Lo marcado como cosecha propia sale de nuestros campos.</p></div>
+  <div class="filtros"><div class="filtros__cat" id="cats" role="group" aria-label="Categorías"></div>
+    <div class="filtros__otros"><label class="check"><input type="checkbox" id="solo"> Solo cosecha propia</label><label class="busca"><span class="vh">Buscar</span><input type="search" id="q" placeholder="Buscar: tomate, pan, naranja…"></label></div></div>
+  <p class="cuantos" id="cuantos" aria-live="polite"></p>
+  <div class="rejilla" id="rejilla"></div>
+  <p class="centro"><button class="bot bot--liso" id="mas">Ver más</button></p>
+</div></section>
+
+<section class="sec reparto" id="reparto"><div class="ancho reparto__fila">
+  <div><h2>Dónde repartimos</h2>
+    <form id="f-zona" class="zona"><label for="pueblo">¿Dónde vives?</label><div class="zona__fila"><input id="pueblo" list="pueblos" placeholder="Valencia, Paterna, Castellón…" autocomplete="off"><datalist id="pueblos"></datalist><button class="bot">Ver</button></div></form>
+    <div id="zona-res" class="zona__res" aria-live="polite"><p>Valencia ciudad y l'Horta Sud: <b>5 €</b>. Segunda corona: <b>6 €</b>. Al resto de la península lo enviamos con MRW y llega al día siguiente.</p></div>
+    <p class="nota">¿Lo quieres el miércoles? Haz el pedido antes de la medianoche del lunes. Lo que no cultivamos nosotros tenemos que encargarlo con un día.</p>
+  </div>
+  <div><h3>Recogida gratis, los miércoles</h3><ul class="puntos" id="puntos"></ul></div>
+</div></section>
+
+<section class="sec club" id="club"><div class="ancho club__fila">
+  <div class="club__txt"><h2>Club Kuídate</h2><p>Recibe tu caja sin acordarte de pedirla. Al suscribirte entras en el club, con un 5 % menos en el resto de tus compras y un 10 % en los cursos.</p>
+    <div class="cada" role="radiogroup" aria-label="Cada cuánto"><button role="radio" aria-checked="true" data-cada="s">Cada semana</button><button role="radio" aria-checked="false" data-cada="q">Cada quince días</button></div>
+    <p class="precio"><b id="club-p">55,00 €</b> al mes <span id="club-x"></span></p>
+    <p><button class="bot bot--claro" id="club-bot">Quiero suscribirme</button></p>
+    <p class="nota">Caja de verdura o mixta, tamaño individual.</p></div>
+  <img src="img/bodegon.webp" alt="Verduras recién recolectadas de Mastika l'Horta" width="1148" height="668" loading="lazy">
+</div></section>
+
+<section class="sec" id="nosotros"><div class="ancho nos">
+  <div class="nos__fot"><img src="img/bruno.webp" alt="Bruno Muñoz regando a manta en sus campos de Castellar-Oliveral" width="1145" height="502" loading="lazy"><img src="img/plantel.webp" alt="Bruno y Laura con el plantel, entre coles" width="1152" height="768" loading="lazy"></div>
+  <div class="nos__txt"><h2>Soy vuestro agricultor, Bruno Muñoz</h2>
+    <p>Empecé Mastika l'Horta en 2014 y hoy la llevamos Laura y yo. Me formé con Vicent Martí, Premio Nacional de Agricultura Ecológica, y en 2023 el Ayuntamiento de Valencia y el Consejo Agrario me dieron el premio al joven agricultor ejemplar.</p>
+    <p>Casi ninguno de nuestros campos tiene vecinos al lado, así que no nos llegan los tratamientos de nadie. Tampoco usamos plástico para adelantar cosechas. Si quieres comprobarlo, ven a verlos.</p>
+    <img class="sello" src="img/sello.png" alt="Agricultura ecológica de la Unión Europea, certificado por el CAECV" width="150" height="62" loading="lazy"></div>
+</div></section>
+
+<section class="sec opi" id="opiniones"><div class="ancho"><h2>Lo que dicen los que ya piden</h2><div class="opi__fila">
+  <blockquote><p lang="ca">Productes ben frescos, es nota que són recol·lectats el mateix dia! I un equip molt professional i proper.</p><cite>Natàlia Sellés</cite></blockquote>
+  <blockquote><p>Siempre es un lujo comer productos de temporada y de calidad y esto con ellos es posible. El servicio a domicilio es una maravilla.</p><cite>Isabel Maria</cite></blockquote>
+  <blockquote><p>Tengo una tienda de fruta y verdura ecológica en Paterna y los productos de Bruno son excelentes, eso es lo que dicen mis clientes.</p><cite>Daniela Viola</cite></blockquote>
+</div><p class="nota">4,19 de 5 en Trusted Shops, con 95 opiniones.</p></div></section>
+
+<section class="sec formacion" id="formacion"><div class="ancho form__fila">
+  <img src="img/curso.webp" alt="Taller en los campos de Mastika l'Horta" width="1400" height="788" loading="lazy">
+  <div><h2>Ven al campo</h2><ul class="lista">
+    <li><b>Recolecta tu verdura</b><span>Visita guiada para familias. Solo pagas lo que te llevas.</span></li>
+    <li><b>Aprende a cultivar</b><span>Una mañana práctica para montar tu huerto, con las manos en la tierra.</span></li>
+    <li><b>Huerto escolar</b><span>Montamos el huerto en colegios e institutos y damos los talleres.</span></li>
+    <li><b>Huerto en casa</b><span>Te acompañamos desde la siembra hasta la primera cosecha.</span></li></ul>
+    <p><a class="bot bot--liso" href="https://wa.me/34633790865?text=Hola%2C%20quiero%20saber%20la%20fecha%20del%20pr%C3%B3ximo%20taller">Preguntar fechas</a></p></div>
+</div></section>
+
+<section class="sec dto"><div class="ancho dto__fila"><div><h2>Un 20 % en tu primer pedido</h2><p>Apúntate al boletín y te llega el cupón al correo. Dura diez días.</p></div>
+  <form id="f-dto"><label class="vh" for="correo">Correo</label><input id="correo" type="email" required placeholder="Tu correo" autocomplete="email"><button class="bot bot--claro">Quiero el cupón</button><p id="dto-ok" aria-live="polite"></p></form></div></section>
+</main>
+
+<footer class="pie"><div class="ancho pie__fila">
+  <div><img src="img/logo-blanco.png" alt="Mastika l'Horta" width="200" height="116" loading="lazy"></div>
+  <div><h3>Estamos en</h3><p>Camí del Brosquil, 2D<br>Castellar-Oliveral, Valencia</p><p><a href="https://goo.gl/maps/aky1fgNnTkop9vcbA">Cómo llegar</a></p></div>
+  <div><h3>Hablamos</h3><p><a href="tel:+34633790865">633 79 08 65</a><br><a href="mailto:contacto@mastikalhorta.com">contacto@mastikalhorta.com</a></p><p>Lunes a viernes, de 9 a 20 h<br>Sábados, de 10 a 14 h</p></div>
+  <div><h3>Síguenos</h3><p><a href="https://www.instagram.com/mastika_lhorta/">Instagram</a><br><a href="https://www.youtube.com/channel/UCZL8hF8w8UoadWnIVst7IpA">YouTube</a></p><p><a href="trastienda.html">Qué pasa con cada pedido</a></p></div>
+</div></footer>
+
+<dialog class="cesta" id="cesta" aria-labelledby="cesta-t"><div class="cesta__cab"><h2 id="cesta-t">Tu cesta</h2><button class="x" data-cierra aria-label="Cerrar">×</button></div><div class="cesta__cuerpo" id="cesta-cuerpo"></div><div class="cesta__pie" id="cesta-pie"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<button class="chat-b" id="chat-b" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/></svg><span>¿Dudas?</span></button>
+<section class="chat" id="chat" aria-label="Asistente de Mastika l'Horta" hidden>
+  <div class="chat__cab"><img src="img/hoja.svg" alt="" width="34" height="34"><div><b>Asistente de Mastika</b><span>Contesta a cualquier hora</span></div><button class="x" id="chat-x" aria-label="Cerrar">×</button></div>
+  <div class="chat__log" id="chat-log" aria-live="polite"></div><div class="chat__sug" id="chat-sug"></div>
+  <form id="chat-f"><label class="vh" for="chat-i">Tu pregunta</label><input id="chat-i" autocomplete="off" placeholder="Escribe tu pregunta"><button class="bot">Enviar</button></form><p class="chat__nota">Muestra: contesta con los datos de vuestra web.</p>
+</section>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
