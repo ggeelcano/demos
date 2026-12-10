@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dream Bike · Bicicletas KTM en Burgos</title>
+<meta name="description" content="Tu tienda de bicicletas KTM en Burgos: eléctricas, montaña, gravel y carretera, ropa, recambios y accesorios. Distribuidor oficial KTM Bikes. Entrega de 2 a 6 días laborables.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dream Bike">
+<meta property="og:title" content="Dream Bike · Bicicletas KTM en Burgos">
+<meta property="og:description" content="Mira la bici en 3D, desmóntala pieza a pieza y encuentra el recambio que buscas. Distribuidor oficial KTM Bikes.">
+<meta property="og:url" content="https://ggeelcano.github.io/demos/dreambike/">
+<meta property="og:image" content="https://ggeelcano.github.io/demos/dreambike/img/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#121314">
+<link rel="icon" href="img/favicon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<script>
+  // la portada 3D solo si el navegador tiene WebGL
+  (function () { try { var c = document.createElement('canvas'); if (window.WebGL2RenderingContext && c.getContext('webgl2')) document.documentElement.classList.add('con-3d'); } catch (e) {} })();
+</script>
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
+<script async src="https://gg-visitas.josugarciandia.workers.dev/v.js" data-demo="dreambike"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></symbol>
+  <symbol id="i-cesta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 8h14l-1.2 12H6.2zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-abajo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-izq" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-der" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></symbol>
+</svg>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<div class="avisos">
+  <div class="envoltura avisos__in">
+    <span><b>Distribuidor Oficial KTM Bikes</b></span>
+    <span class="avisos__sep avisos__pc">Pedidos KTM en stock: de 2 a 6 días laborables</span>
+    <span class="avisos__sep avisos__pc"><a href="mailto:web@dreambike.es">web@dreambike.es</a></span>
+    <span class="avisos__sep"><a href="https://motoracingburgos.net/" target="_blank" rel="noopener">Motos KTM</a></span>
+  </div>
+</div>
+
+<header class="cab">
+  <div class="envoltura cab__in">
+    <a class="cab__logo" href="#contenido" aria-label="Dream Bike, inicio"><img src="img/logo.png" alt="Dream Bike" width="297" height="106"></a>
+    <form class="busca" role="search" id="busca-cab">
+      <label class="oculto" for="q-cab">Buscar en la tienda</label>
+      <input id="q-cab" type="search" placeholder="Busca bici, casco, cadena…" autocomplete="off" role="combobox" aria-controls="sugerencias" aria-expanded="false" aria-autocomplete="list">
+      <button type="submit" aria-label="Buscar"><svg width="20" height="20" aria-hidden="true"><use href="#i-lupa"/></svg></button>
+      <ul class="busca__sug" id="sugerencias" role="listbox" aria-label="Sugerencias" hidden></ul>
+    </form>
+    <div class="cab__acc">
+      <div class="cab__tels"><svg width="22" height="22" aria-hidden="true"><use href="#i-tel"/></svg><span><a href="tel:+34607553345">607 55 33 45</a><a href="tel:+34947214207">947 21 42 07</a></span></div>
+      <a class="cab__tel" href="tel:+34947214207" aria-label="Llamar al 947 21 42 07"><svg width="22" height="22" aria-hidden="true"><use href="#i-tel"/></svg></a>
+      <a class="cab__wa" href="https://wa.me/34607553345?text=Hola%2C%20ten%C3%ADa%20una%20consulta%20sobre%20la%20tienda" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="22" height="22" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+      <button class="cab__cesta" type="button" id="abrir-cesta" aria-haspopup="dialog" aria-controls="cesta" aria-label="Abrir el carrito"><svg width="24" height="24" aria-hidden="true"><use href="#i-cesta"/></svg><span class="cab__cuenta" id="cuenta-cesta">0</span><span class="cab__cesta-tx" id="total-cab">Carrito</span></button>
+      <button class="cab__menu" type="button" id="abrir-menu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="menu" id="menu" aria-label="Secciones">
+    <div class="envoltura">
+      <ul class="menu__ul">
+        <li><a href="#tienda" data-ir="bicis">Bicicletas</a></li>
+        <li><a href="#tienda" data-ir="bicis:emtb">E-MTB</a></li>
+        <li><a href="#tienda" data-ir="equip">Equípate</a></li>
+        <li><a href="#tienda" data-ir="comp">Componentes</a></li>
+        <li><a href="#tienda" data-ir="acc">Accesorios</a></li>
+        <li><a href="#tienda" data-ir="comp" data-q="Shimano">Shimano</a></li>
+        <li><a href="#tienda" data-ir="bicis:ocasion">Ocasión</a></li>
+        <li><a href="#tienda" data-ir="acc:taller">Taller</a></li>
+        <li><a href="#donde">Dónde estamos</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="contenido">
+
+  <!-- PORTADA 3D -->
+  <section class="escena" id="escena" data-paso="0" aria-label="Portada">
+    <div class="escena__fija">
+      <picture class="escena__foto">
+        <source media="(max-width:899px)" srcset="img/ban-sx-m.webp">
+        <img src="img/ban-sx.webp" alt="Bicicleta eléctrica KTM Macina Scarp SX Master Di2 al atardecer en la montaña" width="1800" height="675">
+      </picture>
+      <canvas class="escena__lienzo" id="bici3d" role="img" aria-label="Bicicleta eléctrica de montaña en 3D que gira. Al bajar se desmonta pieza a pieza, se ven el motor y la batería y trabaja la suspensión. Se puede girar arrastrando."></canvas>
+      <div class="e-capa" id="e-capa"></div>
+
+      <div class="escena__pasos envoltura">
+        <div class="e-paso e-paso--0 activo" data-paso="0">
+          <h1>Bicicletas KTM en Burgos</h1>
+          <p class="e-sub">Eléctricas, montaña, gravel y carretera. <span data-n="bicis">137</span> modelos con su precio, y los pedidos KTM en stock te llegan de 2 a 6 días laborables.</p>
+          <div class="e-acc">
+            <a class="btn btn--nar" href="#tienda" data-ir="bicis">Ver bicicletas</a>
+            <a class="btn" href="#ofertas">Ver ofertas</a>
+          </div>
+          <p class="e-baja"><button type="button" data-ir-paso="1">Baja y desmonta la bici pieza a pieza <svg width="18" height="18" aria-hidden="true"><use href="#i-abajo"/></svg></button></p>
+        </div>
+        <div class="e-paso" data-paso="1">
+          <h2>Toca la pieza que buscas</h2>
+          <p><span data-n="comp">720</span> recambios y componentes ordenados por zonas de la bici. Pulsa en una y te llevamos a ella.</p>
+          <ul class="e-piezas" id="e-piezas"></ul>
+        </div>
+        <div class="e-paso" data-paso="2">
+          <h2>Motor y batería Bosch</h2>
+          <p><span data-n="bosch">86</span> modelos llevan motor Bosch, con baterías de 400 a 800 Wh. También tenemos tapas, cargadores, pantallas y cables para la tuya.</p>
+          <div class="e-acc"><a class="btn btn--nar" href="#tienda" data-ir="bicis:elec">Ver eléctricas</a><a class="btn" href="#tienda" data-ir="comp:bateria">Recambios e-bike</a></div>
+        </div>
+        <div class="e-paso" data-paso="3">
+          <h2>140 mm de suspensión</h2>
+          <p>La Macina Scarp SX Master Di2 lleva horquilla y amortiguador FOX, cuadro de carbono y pesa 19,4 kg. <span class="e-precio"><s>6.799 €</s> <b>4.691,31 €</b></span></p>
+          <div class="e-acc"><button type="button" class="btn btn--nar" data-ficha="137124">Ver esta bici</button><a class="btn" href="#tienda" data-ir="bicis:emtb">Todas las E-MTB</a></div>
+        </div>
+        <div class="e-paso" data-paso="4">
+          <h2>¿Quieres la mejor oferta?</h2>
+          <p>Dinos qué bicicleta te gusta y te hacemos un vale de descuento para que te la lleves al mejor precio.</p>
+          <div class="e-acc"><a class="btn btn--nar" href="#oferta">Mejorar oferta</a><a class="btn" href="#tienda" data-ir="bicis">Elegir bici</a></div>
+        </div>
+      </div>
+      <ol class="e-prog" aria-label="Partes de la portada">
+        <li><button type="button" data-ir-paso="1">Piezas</button></li>
+        <li><button type="button" data-ir-paso="2">Motor</button></li>
+        <li><button type="button" data-ir-paso="3">Suspensión</button></li>
+        <li><button type="button" data-ir-paso="4">Oferta</button></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SUS CUATRO VENTAJAS -->
+  <section class="ventajas" aria-label="Ventajas">
+    <ul class="envoltura ventajas__ul">
+      <li><a href="#info-envios"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M26 16a10 10 0 1 1-3-7.1M26 5v5h-5M16 10v6l4 3"/></svg><span><b>Entrega express</b>De 2 a 6 días laborables</span></a></li>
+      <li><a href="#info-pago"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 9h24v15H4zM4 14h24M8 20h6"/></svg><span><b>Financia tu compra</b>Cetelem, Aplázame y Cofidis</span></a></li>
+      <li><a href="#tienda" data-ir="comp"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 11l11-6 11 6v11l-11 6-11-6zM5 11l11 6 11-6M16 17v11"/></svg><span><b>Recambios originales</b>KTM, Shimano y Bosch</span></a></li>
+      <li><a href="https://wa.me/34607553345?text=Hola%2C%20quer%C3%ADa%20informaci%C3%B3n%20de%20las%20ventajas%20para%20profesionales" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 13 16 5l11 8v14H5zM12 24l8-8M13 17h.1M19 23h.1" stroke-linecap="round"/></svg><span><b>Ventajas para profesionales</b>Consúltanos por WhatsApp</span></a></li>
+    </ul>
+  </section>
+
+  <!-- TIPOS DE BICI -->
+  <section class="bloque" aria-labelledby="t-tipos">
+    <div class="envoltura">
+      <h2 class="titulo" id="t-tipos"><span>¿Qué bici buscas?</span></h2>
+      <ul class="tipos" id="tipos"></ul>
+    </div>
+  </section>
+
+  <!-- OFERTAS -->
+  <section class="bloque bloque--gris" id="ofertas" aria-labelledby="t-of">
+    <div class="envoltura">
+      <div class="cabtit"><h2 class="titulo" id="t-of"><span>Bicicletas en oferta</span></h2><a class="enlace" href="#tienda" data-ir="bicis" data-orden="dto">Ver todas las ofertas</a></div>
+      <ul class="productos productos--tira" id="lista-ofertas"></ul>
+    </div>
+  </section>
+
+  <!-- SUS BANNERS -->
+  <section class="banners" aria-label="Bicicletas destacadas">
+    <div class="banners__pista" id="banners" tabindex="0">
+      <button type="button" data-ficha="137113"><picture><source media="(max-width:700px)" srcset="img/ban-kapoho-m.webp"><img src="img/ban-kapoho.webp" alt="KTM Macina Kapoho Master Di2, oferta 4.795 euros. Ver la ficha" width="1800" height="675" loading="lazy"></picture></button>
+      <button type="button" data-ficha="137572"><picture><source media="(max-width:700px)" srcset="img/ban-gravel-m.webp"><img src="img/ban-gravel.webp" alt="KTM Gravelator Exonic. Ver la ficha" width="1800" height="675" loading="lazy"></picture></button>
+      <button type="button" data-ficha="137124"><picture><source media="(max-width:700px)" srcset="img/ban-sx-m.webp"><img src="img/ban-sx.webp" alt="KTM Macina Scarp SX Master Di2, oferta 4.691 euros. Ver la ficha" width="1800" height="675" loading="lazy"></picture></button>
+      <button type="button" data-ficha="137036"><picture><source media="(max-width:700px)" srcset="img/ban-scarp-m.webp"><img src="img/ban-scarp.webp" alt="KTM Scarp Prime 32. Ver la ficha" width="1800" height="675" loading="lazy"></picture></button>
+    </div>
+    <button class="banners__b banners__b--izq" type="button" id="ban-izq" aria-label="Anterior"><svg width="26" height="26" aria-hidden="true"><use href="#i-izq"/></svg></button>
+    <button class="banners__b banners__b--der" type="button" id="ban-der" aria-label="Siguiente"><svg width="26" height="26" aria-hidden="true"><use href="#i-der"/></svg></button>
+  </section>
+
+  <!-- TIENDA -->
+  <section class="bloque" id="tienda" aria-labelledby="t-tienda">
+    <div class="envoltura">
+      <h2 class="titulo" id="t-tienda"><span>La tienda</span></h2>
+      <div class="filtros" role="group" aria-label="Filtros">
+        <div class="filtros__tabs" role="tablist" aria-label="Sección" id="tabs">
+          <button type="button" role="tab" data-tab="bicis" aria-selected="true">Bicicletas</button>
+          <button type="button" role="tab" data-tab="equip" aria-selected="false">Equípate</button>
+          <button type="button" role="tab" data-tab="comp" aria-selected="false">Componentes</button>
+          <button type="button" role="tab" data-tab="acc" aria-selected="false">Accesorios</button>
+        </div>
+        <div class="filtros__sub" id="subs" role="group" aria-label="Categoría"></div>
+        <div class="filtros__fila">
+          <div class="campo campo--q"><label for="f-q">Buscar</label><input id="f-q" type="search" placeholder="Ej. Macina, casco, Shimano" autocomplete="off"></div>
+          <div class="campo" id="c-precio"><label for="f-precio">Precio</label><select id="f-precio"><option value="">Cualquiera</option><option value="0-1500">Hasta 1.500 €</option><option value="1500-2500">De 1.500 a 2.500 €</option><option value="2500-3500">De 2.500 a 3.500 €</option><option value="3500-5000">De 3.500 a 5.000 €</option><option value="5000-99999">Más de 5.000 €</option></select></div>
+          <div class="campo"><label for="f-orden">Ordenar</label><select id="f-orden"><option value="rel">Destacados</option><option value="dto">Mayor descuento</option><option value="pr">Precio: menor a mayor</option><option value="-pr">Precio: mayor a menor</option></select></div>
+        </div>
+      </div>
+      <p class="resultado" id="resultado" aria-live="polite"></p>
+      <ul class="productos" id="productos"></ul>
+      <div class="mas"><button type="button" class="btn" id="ver-mas" hidden>Ver más</button></div>
+    </div>
+  </section>
+
+  <!-- MEJORAR OFERTA -->
+  <section class="bloque bloque--negro" id="oferta" aria-labelledby="t-oferta">
+    <div class="envoltura dos">
+      <div class="dos__tx">
+        <h2 class="titulo titulo--claro" id="t-oferta"><span>¿Quieres la mejor oferta?</span></h2>
+        <p>Llama o contacta con nosotros y te ofreceremos la mejor oferta del mercado para la bicicleta que te guste. Te haremos un vale de descuento para que disfrutes de tu nueva bicicleta al mejor precio.</p>
+        <p class="tels"><a href="tel:+34607553345">607 55 33 45</a><a href="tel:+34947214207">947 21 42 07</a></p>
+      </div>
+      <form class="form form--claro" id="form-oferta">
+        <div class="campo"><label for="o-bici">¿Qué bicicleta te interesa?</label><input id="o-bici" list="o-lista" required placeholder="Ej. Macina Style 830" autocomplete="off"><datalist id="o-lista"></datalist></div>
+        <div class="form__fila">
+          <div class="campo"><label for="o-talla">Tu altura o tu talla</label><input id="o-talla" placeholder="Ej. 1,78 m"></div>
+          <div class="campo"><label for="o-cp">Código postal (para el envío)</label><input id="o-cp" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="Ej. 09005"></div>
+        </div>
+        <button class="btn btn--nar" type="submit"><svg width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg> Mejorar oferta por WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- DÓNDE ESTAMOS -->
+  <section class="bloque" id="donde" aria-labelledby="t-donde">
+    <div class="envoltura">
+      <h2 class="titulo" id="t-donde"><span>Nuestra tienda en Burgos</span></h2>
+      <div class="donde">
+        <figure class="donde__foto"><img src="img/tienda-1.webp" alt="Bicicletas KTM expuestas en la tienda de Dream Bike en Burgos" width="900" height="676" loading="lazy"></figure>
+        <div class="donde__tx">
+          <p class="dir"><b>Dream Bike</b><br>C/ San Francisco, 161 bajo<br>09005 Burgos</p>
+          <p class="dir"><b>Horario</b> <span class="horario" id="abierto"></span><br>Lunes a viernes<br>9:00 a 14:00 y 15:00 a 18:00</p>
+          <p class="dir"><a href="tel:+34607553345">607 55 33 45</a> · <a href="tel:+34947214207">947 21 42 07</a><br><a href="mailto:web@dreambike.es">web@dreambike.es</a></p>
+          <div class="e-acc">
+            <a class="btn btn--nar" href="https://www.google.com/maps/dir/?api=1&amp;destination=Calle+San+Francisco+161+09005+Burgos" target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="btn" href="https://wa.me/34607553345" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+        <div class="mapa"><iframe title="Mapa: Dream Bike, calle San Francisco 161, Burgos" src="https://maps.google.com/maps?q=Calle%20San%20Francisco%20161%2C%2009005%20Burgos&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFORMACIÓN -->
+  <section class="bloque bloque--gris" id="info" aria-labelledby="t-info">
+    <div class="envoltura">
+      <h2 class="titulo" id="t-info"><span>Lo que debes saber</span></h2>
+      <div class="acordeon">
+        <details id="info-envios">
+          <summary>Envío y entrega</summary>
+          <p>Los pedidos de productos KTM en stock se entregan de 2 a 6 días laborables. El stock de KTM se actualiza cada 2 horas. En el resto de marcas depende del fabricante y te avisamos si no lo hubiera.</p>
+          <table><caption class="oculto">Gastos de envío en península</caption><thead><tr><th scope="col">Península, IVA incluido</th><th scope="col">Tarifa máxima</th></tr></thead><tbody><tr><td>Hasta 2 kg</td><td>7,99 €</td></tr><tr><td>De 2 a 10 kg</td><td>17,00 €</td></tr><tr><td>De 10 a 30 kg (una bicicleta)</td><td>25,00 €</td></tr></tbody></table>
+          <p>Fuera de la península y resto de Europa: consúltanos antes de hacer el pedido.</p>
+        </details>
+        <details id="info-pago">
+          <summary>Formas de pago y financiación</summary>
+          <p>Tarjeta, transferencia bancaria y PayPal. Puedes financiar tu bicicleta con Cetelem, Aplázame o Cofidis.</p>
+        </details>
+        <details>
+          <summary>Cambios y devoluciones</summary>
+          <p>Tienes 14 días naturales desde que recibes el pedido. Escríbenos antes a <a href="mailto:web@dreambike.es">web@dreambike.es</a> con el ticket o la factura. El producto tiene que estar sin usar y en su embalaje original. La devolución tiene unos gastos de gestión de 3,50 €.</p>
+        </details>
+        <details>
+          <summary>¿Cómo sé si un recambio le vale a mi bici?</summary>
+          <p>Mándanos por <a href="https://wa.me/34607553345?text=Hola%2C%20quer%C3%ADa%20saber%20si%20un%20recambio%20le%20vale%20a%20mi%20bici%3A%20" target="_blank" rel="noopener">WhatsApp</a> el modelo y el año de tu bicicleta y te lo confirmamos antes de que lo pidas.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura pie__in">
+    <div>
+      <img src="img/logo.png" alt="Dream Bike" width="186" height="66" loading="lazy">
+      <p>Distribuidor Oficial KTM Bikes<br>C/ San Francisco, 161 bajo<br>09005 Burgos</p>
+    </div>
+    <div>
+      <h2>Tienda</h2>
+      <ul><li><a href="#tienda" data-ir="bicis">Bicicletas</a></li><li><a href="#tienda" data-ir="equip">Equípate</a></li><li><a href="#tienda" data-ir="comp">Componentes</a></li><li><a href="#tienda" data-ir="acc">Accesorios</a></li><li><a href="#tienda" data-ir="bicis:ocasion">Ocasión</a></li></ul>
+    </div>
+    <div>
+      <h2>Lo que debes saber</h2>
+      <ul><li><a href="#info-envios">Envío y devolución</a></li><li><a href="#info-pago">Pago y financiación</a></li><li><a href="#oferta">Mejorar oferta</a></li><li><a href="https://motoracingburgos.net/" target="_blank" rel="noopener">Motos KTM</a></li></ul>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+      <ul><li><a href="tel:+34607553345">607 55 33 45</a></li><li><a href="tel:+34947214207">947 21 42 07</a></li><li><a href="mailto:web@dreambike.es">web@dreambike.es</a></li><li><a href="https://www.facebook.com/ktmdreambike" target="_blank" rel="noopener">Facebook</a></li></ul>
+    </div>
+  </div>
+  <div class="envoltura pie__legal"><span>© 2026 Dream Bike</span><a href="#info-envios">Envío y devolución</a><a href="#info-pago">Pago seguro</a></div>
+</footer>
+
+<!-- FICHA -->
+<dialog class="ficha" id="ficha" aria-labelledby="ficha-t">
+  <div class="ficha__in">
+    <button class="ficha__cerrar" type="button" data-cerrar aria-label="Cerrar ficha"><svg width="22" height="22" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="ficha__media"><img id="ficha-foto" alt="" width="720" height="500"><p class="ficha__desc" id="ficha-desc"></p></div>
+    <div class="ficha__tx">
+      <p class="ficha__marca" id="ficha-marca"></p>
+      <h2 id="ficha-t"></h2>
+      <p class="ficha__precio" id="ficha-precio"></p>
+      <div id="ficha-tallas" class="tallas" hidden><p id="tallas-t">Talla</p><div role="radiogroup" aria-labelledby="tallas-t" id="tallas-l"></div></div>
+      <div class="ficha__compra">
+        <label class="oculto" for="ficha-cant">Cantidad</label>
+        <input id="ficha-cant" type="number" min="1" max="20" value="1" inputmode="numeric">
+        <button class="btn btn--nar" type="button" id="ficha-anadir">Añadir al carrito</button>
+      </div>
+      <a class="btn ficha__wa" id="ficha-wa" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg> <span></span></a>
+      <ul class="ficha__ventajas" id="ficha-ventajas"></ul>
+      <table class="ficha__datos"><caption>Especificaciones</caption><tbody id="ficha-datos"></tbody></table>
+    </div>
+  </div>
+</dialog>
+
+<!-- CARRITO -->
+<dialog class="cesta" id="cesta" aria-labelledby="cesta-t">
+  <div class="cesta__in">
+    <div class="cesta__cab"><h2 id="cesta-t">Tu carrito</h2><button type="button" data-cerrar aria-label="Cerrar carrito"><svg width="22" height="22" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <ul class="cesta__lista" id="cesta-lista"></ul>
+    <div class="cesta__pie" id="cesta-pie">
+      <p><span>Productos (IVA incl.)</span><b id="cesta-sub"></b></p>
+      <p><span>Envío a península</span><b id="cesta-envio"></b></p>
+      <p class="cesta__total"><span>Total</span><b id="cesta-total"></b></p>
+      <button class="btn btn--nar" type="button" id="cesta-pedir">Hacer el pedido por WhatsApp</button>
+      <button class="btn" type="button" data-cerrar>Seguir comprando</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="aviso-cesta" id="aviso-cesta" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+<script type="module" src="js/portada3d.js"></script>
+</body>
+</html>
