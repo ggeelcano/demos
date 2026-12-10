@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fatbikes y movilidad eléctrica | The Garage Kode</title>
+<meta name="description" content="Fatbikes, bicicletas eléctricas, patinetes y baterías en Elche. Monta tu SUPER73 en 3D y mira cómo queda antes de pedirla. Envío a toda España.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e1512">
+<meta property="og:title" content="The Garage Kode: monta tu SUPER73 en 3D">
+<meta property="og:description" content="Fatbikes, bicicletas eléctricas, patinetes y baterías. Tienda y taller en Elche.">
+<meta property="og:image" content="https://ggeelcano.github.io/demos/garage-kode/img/og.jpg?v=1">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/favicon.webp">
+<link rel="preload" href="fonts/bebasneue_n4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/raleway_n4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tienda.css">
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
+<script async src="https://gg-visitas.josugarciandia.workers.dev/v.js" data-demo="garage-kode"></script>
+</head>
+<body>
+<a class="salta" href="#catalogo">Saltar a los productos</a>
+
+<div class="aviso">
+  <span>Envío gratis en compras de más de 100 €</span><span class="solo-pc">Opciones de financiación</span><span class="solo-pc">Tienda y taller en Elche</span>
+</div>
+
+<header class="cab">
+  <button class="cab__menu" id="abreMenu" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a class="cab__logo" href="#portada" aria-label="The Garage Kode, inicio"><img src="img/logo.webp" width="64" height="64" alt="The Garage Kode"></a>
+  <nav class="cab__nav" id="menu" aria-label="Secciones">
+    <button class="cab__cierra" id="cierraMenu" aria-label="Cerrar el menú">×</button>
+    <a href="#catalogo" data-cat="fatbikes">Fatbikes</a>
+    <a href="#catalogo" data-cat="super73">SUPER73</a>
+    <a href="#catalogo" data-cat="bicis">Bicicletas</a>
+    <a href="#catalogo" data-cat="patinetes">Patinetes</a>
+    <a href="#catalogo" data-cat="infantil">Infantiles y motos</a>
+    <a href="#baterias">Baterías</a>
+    <a href="#taller">Taller</a>
+    <a href="#montaje" class="cab__monta">Monta la tuya en 3D</a>
+  </nav>
+  <div class="cab__acc">
+    <button id="abreBusca" aria-label="Buscar en la tienda"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg></button>
+    <a class="cab__wa" href="https://wa.me/34680134159" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" class="lleno"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.600-6.100c-.3-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.400.200-.400.700-1.300.1-.200 0-.3 0-.500l-.8-1.800c-.2-.500-.4-.400-.6-.400h-.5c-.2 0-.5.100-.7.300-.7.700-1 1.600-1 2.500.1 1 .5 2 1.200 2.900a10.900 10.900 0 0 0 4.200 3.700c1.500.6 2.100.7 2.800.6.5-.1 1.500-.6 1.700-1.200.2-.6.200-1.100.1-1.200l-.5-.3Z"/></svg></a>
+    <button id="abreCarro" aria-label="Abrir el carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l2.500 12h11L21 7H6.200"/><circle cx="9" cy="20" r="1.500"/><circle cx="17" cy="20" r="1.500"/></svg><b id="numCarro" hidden>0</b></button>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- ========== PORTADA 3D ========== -->
+<section class="pista" id="portada" aria-label="Portada">
+  <div class="fija" id="escena">
+    <picture><source media="(max-width:860px)" srcset="img/poster-mv.webp"><img class="poster" src="img/poster.webp" alt="Fatbike eléctrica SUPER73 naranja" fetchpriority="high"></picture>
+    <div class="p1">
+      <h1>Fatbikes eléctricas.<br>Muévete a tu manera.</h1>
+      <p>MATE BIKE, ENGWE y SUPER73. Asesoramiento y envío a toda España.</p>
+      <div class="botones"><a class="bot" href="#catalogo" data-cat="fatbikes">Ver fatbikes</a><a class="bot bot--linea" href="#montaje">Monta tu SUPER73</a></div>
+    </div>
+    <div class="modelos" id="modelosPortada" role="group" aria-label="Cambiar el modelo de la portada"></div>
+    <div class="p2" aria-hidden="true">
+      <h2>Qué lleva una SUPER73</h2>
+      <svg class="guias" id="guias"></svg>
+      <ul class="etiquetas" id="etiquetas">
+        <li data-a="bateria"><b>Batería 48 V 15 Ah</b><span>certificada UL2271</span></li>
+        <li data-a="motor"><b>Motor de 250 W</b><span>en el buje trasero</span></li>
+        <li data-a="suspension"><b>Suspensión delantera</b><span>horquilla de doble pletina</span></li>
+        <li data-a="rueda"><b>Ruedas de 20 × 4,5</b><span>neumáticos Maxxis SuperSucker</span></li>
+      </ul>
+    </div>
+    <div class="p3">
+      <h2>Móntala a tu gusto</h2>
+      <p>31 discos de rueda, guardabarros, cestas, faros y estriberas. Ves cómo queda y lo que cuesta antes de pedirla.</p>
+      <a class="bot" href="#montaje">Montar la mía</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONFIGURADOR ========== -->
+<section class="montaje" id="montaje" aria-labelledby="tMontaje">
+  <div class="montaje__caja">
+    <div class="visor">
+  <div class="montaje__cab">
+    <h2 id="tMontaje">Monta tu SUPER73</h2>
+    <p>Elige modelo y ponle piezas. Solo salen las que valen para esa bici.</p>
+  </div>
+      <div class="visor__3d" id="visor"></div>
+      <p class="visor__pista">Arrastra para girarla</p>
+    </div>
+    <div class="panel">
+      <fieldset><legend>Modelo</legend><div class="op-mod" id="opModelo"></div></fieldset>
+      <fieldset><legend>Disco de la rueda trasera <em id="nomDisco">sin disco</em></legend><div class="op-disco" id="opDisco"></div><p class="nota">Forty Customs, 190 € cada juego. Se fabrica bajo pedido y se monta sin quitar la rueda.</p></fieldset>
+      <fieldset><legend>Guardabarros y carga</legend><div class="op-fila" id="opCarga"></div></fieldset>
+      <fieldset><legend>Luces</legend><div class="op-fila" id="opLuces"></div><p class="nota" id="notaLuces" hidden>Las ZX y Z Miami dan 48 V a las luces, así que se añade el módulo DC-DC que necesitan. Así no te llega un faro que no puedes conectar.</p></fieldset>
+      <fieldset><legend>Estriberas <em id="nomEst">sin estriberas</em></legend><div class="op-est" id="opEst"></div></fieldset>
+      <fieldset><legend>Seguridad</legend><div class="op-fila" id="opGps"></div></fieldset>
+    </div>
+    <div class="total" id="total" aria-live="polite">
+      <div class="total__pre"><span id="totTxt">Tu SUPER73</span><strong id="totPre"></strong><s id="totAntes"></s><em id="totAhorro"></em></div>
+      <details class="total__lista"><summary><span id="totNum"></span></summary><ul id="totLista"></ul></details>
+      <div class="total__bot"><button class="bot" id="addMontaje">Añadir todo al carrito</button><a class="bot bot--wa" id="waMontaje" href="#" target="_blank" rel="noopener">Por WhatsApp</a><button class="enl" id="copiaMontaje">Copiar enlace de mi montaje</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CATEGORÍAS ========== -->
+<section class="cats" aria-label="Categorías">
+  <h2>Explora nuestras categorías</h2>
+  <div class="cats__re">
+    <a href="#catalogo" data-cat="bicis"><img src="img/cat-bicis.webp" alt="Bicicleta eléctrica MATE en la tienda de Elche" loading="lazy"><b>Bicicletas eléctricas</b><span>Urbanas, plegables y fatbikes</span></a>
+    <a href="#catalogo" data-cat="infantil"><img src="img/cat-infantil.webp" alt="Moto eléctrica infantil" loading="lazy"><b>Bicis y motos infantiles</b><span>Grandes aventuras para los más pequeños</span></a>
+    <a href="#catalogo" data-cat="patinetes"><img src="img/cat-patinetes.webp" alt="Patinete eléctrico Dualtron" loading="lazy"><b>Patinetes eléctricos</b><span>Para ciudad, ocio y alto rendimiento</span></a>
+    <a href="#baterias"><img src="img/cat-baterias.webp" alt="Batería de MATE Bike" loading="lazy"><b>Baterías</b><span>Energía para tu movilidad eléctrica</span></a>
+  </div>
+</section>
+
+<!-- ========== CATÁLOGO ========== -->
+<section class="cata" id="catalogo" aria-labelledby="tCata">
+  <div class="cata__cab"><h2 id="tCata">Fatbikes eléctricas</h2><p id="cuenta"></p></div>
+  <div class="pest" id="pest" role="tablist" aria-label="Categorías de la tienda"></div>
+  <div class="filtros">
+    <label>Marca <select id="fMarca"></select></label>
+    <label>Precio <select id="fPrecio"><option value="">Todos</option><option value="0-500">Hasta 500 €</option><option value="500-1000">De 500 a 1.000 €</option><option value="1000-1500">De 1.000 a 1.500 €</option><option value="1500-2500">De 1.500 a 2.500 €</option><option value="2500-99999">Más de 2.500 €</option></select></label>
+    <label>Orden <select id="fOrden"><option value="">Destacados</option><option value="asc">Más baratos primero</option><option value="desc">Más caros primero</option><option value="dto">Mayor descuento</option></select></label>
+    <label class="casilla"><input type="checkbox" id="fOferta"> En oferta</label>
+    <label class="casilla" id="lDgt"><input type="checkbox" id="fDgt"> Homologado DGT</label>
+    <label class="casilla" id="lPleg"><input type="checkbox" id="fPleg"> Plegable</label>
+  </div>
+  <div class="prods" id="prods"></div>
+  <p class="mas"><button class="bot bot--osc" id="verMas" hidden>Ver más</button></p>
+</section>
+
+<!-- ========== BATERÍAS ========== -->
+<section class="bat" id="baterias" aria-labelledby="tBat">
+  <div class="bat__img"><img src="img/bat-medida.webp" alt="Baterías para patinetes y bicicletas eléctricas" loading="lazy"></div>
+  <div class="bat__txt">
+    <h2 id="tBat">Baterías a medida</h2>
+    <p>Dale más autonomía a tu patinete o a tu bici. Celdas Samsung, BMS con protección contra sobrecargas y cortocircuitos, y montaje en nuestro taller de Elche.</p>
+    <div class="bat__v" role="group" aria-label="Voltaje"><button data-v="48" aria-pressed="true">48 V</button><button data-v="60" aria-pressed="false">60 V</button></div>
+    <label class="bat__ah">Capacidad: <b id="batAh"></b><input type="range" id="rAh" min="0" max="6" step="1" value="3"></label>
+    <div class="bat__pre"><strong id="batPre"></strong><s id="batAntes"></s><span id="batWh"></span></div>
+    <div class="botones"><button class="bot" id="addBat">Añadir al carrito</button><a class="bot bot--linea" id="waBat" href="#" target="_blank" rel="noopener">¿Vale para la mía?</a></div>
+  </div>
+</section>
+
+<!-- ========== TALLER ========== -->
+<section class="taller" id="taller" aria-labelledby="tTaller">
+  <img src="img/fachada.webp" alt="Fachada de The Garage Kode en Elche" loading="lazy">
+  <div>
+    <h2 id="tTaller">Taller propio en Elche</h2>
+    <p>Hacemos diagnósticos, mantenimiento y reparación de bicicletas y patinetes eléctricos. Cuéntanos qué le ocurre a tu vehículo y te orientamos sobre la revisión o reparación que necesita.</p>
+    <dl>
+      <div><dt>Dónde</dt><dd>Calle Capitán Alfonso Vives 90, bajo, local 1<br>03204 Elche (Alicante)</dd></div>
+      <div><dt>Horario</dt><dd>Lunes a viernes, de 9:00 a 14:00 y de 16:00 a 19:30 <span id="abierto"></span></dd></div>
+      <div><dt>Teléfono</dt><dd><a href="tel:+34680134159">680 134 159</a></dd></div>
+    </dl>
+    <form class="cita" id="cita">
+      <label>Qué tienes <input name="que" required placeholder="Patinete Smartgyro K5, SUPER73…"></label>
+      <label>Qué le pasa <input name="pasa" required placeholder="No carga, frena mal, quiero más batería…"></label>
+      <button class="bot" type="submit">Pedir cita por WhatsApp</button>
+    </form>
+    <p><a class="enl" href="https://www.google.com/maps/search/?api=1&query=Calle+Capit%C3%A1n+Alfonso+Vives+90+03204+Elche" target="_blank" rel="noopener">Cómo llegar</a></p>
+  </div>
+</section>
+
+<!-- ========== OPINIONES ========== -->
+<section class="opi" aria-labelledby="tOpi">
+  <h2 id="tOpi">Opiniones de nuestros clientes</h2>
+  <div class="opi__re">
+    <blockquote><p>Simplemente espectacular, una bestia!!! La atención excelente e inmejorable por parte de Antonio.</p><cite>Juan Carlos Palacios <span>Dualtron Achilleus</span></cite></blockquote>
+    <blockquote><p>Estoy súper contenta con la compra. Fueron súper rápidos y además resolvieron todas mis dudas. Sin duda repetiré.</p><cite>Ainara Rodríguez</cite></blockquote>
+    <blockquote><p>Superó mis expectativas en cuanto a la bicicleta y como tienda 100% recomendable, muy atento</p><cite>Fco</cite></blockquote>
+    <blockquote><p>Excelente trabajo, buen trato por parte de todo el personal, ha sido muy rápido y eficaz.</p><cite>Sneyder Montenegro</cite></blockquote>
+  </div>
+</section>
+
+<!-- ========== BLOG ========== -->
+<section class="blog" aria-labelledby="tBlog">
+  <h2 id="tBlog">Guías y blog</h2>
+  <div class="blog__re">
+    <a href="https://www.thegaragekode.es/blogs/news/como-llevar-bicicleta-tren-renfe-autobus" target="_blank" rel="noopener"><img src="img/blog1.webp" alt="" loading="lazy"><time>9 de diciembre de 2026</time><b>Cómo llevar tu bicicleta en tren (Renfe, Iryo, Ouigo) y autobús</b></a>
+    <a href="https://www.thegaragekode.es/blogs/news/baterias-para-motos-electricas-a-medida-fabricacion-reparacion-y-mejoras" target="_blank" rel="noopener"><img src="img/blog2.webp" alt="" loading="lazy"><time>4 de diciembre de 2026</time><b>Baterías para motos eléctricas a medida: fabricación, reparación y mejoras</b></a>
+    <a href="https://www.thegaragekode.es/blogs/news/mantenimiento-del-patinete-electrico-8-claves-para-cuidarlo-y-evitar-averias" target="_blank" rel="noopener"><img src="img/blog3.webp" alt="" loading="lazy"><time>1 de diciembre de 2026</time><b>Mantenimiento del patinete eléctrico: 8 claves para cuidarlo</b></a>
+  </div>
+</section>
+
+<div class="marcas" aria-label="Marcas">
+  <img src="img/m-engwe.webp" alt="ENGWE" loading="lazy"><img src="img/m-mate.webp" alt="MATE" loading="lazy"><img src="img/m-teverun.webp" alt="Teverun" loading="lazy"><img src="img/m-dualtron.webp" alt="Dualtron" loading="lazy"><img src="img/m-ecoxtrem.webp" alt="Ecoxtrem" loading="lazy">
+</div>
+</main>
+
+<footer class="pie">
+  <div class="pie__re">
+    <div><img src="img/logo.webp" width="84" height="84" alt="" loading="lazy"><p>Vehículos de movilidad personal.<br>Tienda y taller en Elche.</p></div>
+    <div><h3>The Garage Kode</h3><p>Calle Capitán Alfonso Vives 90, bajo, local 1<br>03204 Elche (Alicante)<br><a href="tel:+34680134159">680 134 159</a><br><a href="mailto:hola@thegaragekode.es">hola@thegaragekode.es</a></p></div>
+    <div><h3>Ayuda</h3><ul><li><a href="https://www.thegaragekode.es/policies/shipping-policy" target="_blank" rel="noopener">Política de envío</a></li><li><a href="https://www.thegaragekode.es/policies/refund-policy" target="_blank" rel="noopener">Devoluciones</a></li><li><a href="https://www.thegaragekode.es/policies/privacy-policy" target="_blank" rel="noopener">Privacidad</a></li><li><a href="https://www.thegaragekode.es/policies/legal-notice" target="_blank" rel="noopener">Aviso legal</a></li></ul></div>
+    <div><h3>Síguenos</h3><ul><li><a href="https://www.instagram.com/thegaragekode/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@thegaragekode" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.youtube.com/@TheGarageKode" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.facebook.com/thegaragekode" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+  </div>
+  <p class="pie__leg">© 2026 The Garage Kode. ANTONIOFENOLL S.L., NIF B70668645.</p>
+</footer>
+
+<!-- buscador -->
+<dialog class="busca" id="busca" aria-label="Buscar"><form method="dialog"><label class="oculto" for="q">Buscar en la tienda</label><input id="q" type="search" placeholder="Busca por marca, modelo o pieza" autocomplete="off"><button class="x" aria-label="Cerrar">×</button></form><div id="sug"></div></dialog>
+<!-- ficha -->
+<dialog class="ficha" id="ficha" aria-label="Ficha de producto"><button class="x" data-cierra aria-label="Cerrar">×</button><div id="fichaCont"></div></dialog>
+<!-- carrito -->
+<dialog class="carro" id="carro" aria-label="Carrito"><div class="carro__cab"><h2>Carrito</h2><button class="x" data-cierra aria-label="Cerrar">×</button></div><div class="envio" id="envio"></div><div class="carro__lista" id="carroLista"></div><div class="carro__pie" id="carroPie"></div></dialog>
+<div class="tostada" id="tostada" role="status"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
