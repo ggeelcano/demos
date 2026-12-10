@@ -133,6 +133,10 @@
 
       <nav class="cinta" aria-label="Marcas destacadas"><div class="cinta-pista">${cinta(false)}${cinta(true)}</div></nav>
 
+      <section class="bloque pb-bloque" id="probador"><div class="wrap">
+        <div data-probador><h2>El probador</h2><p>Combina el vestido, el abrigo, los zapatos y el bolso para ver cómo quedan juntos antes de comprarlos.</p></div>
+      </div></section>
+
       <section class="bloque"><div class="wrap">
         <div class="bloque-cab"><div><h2>Recién llegadas</h2><p>Lo último que ha entrado en la tienda. Como cada pieza es única, lo que ves hoy puede no estar mañana.</p></div><a class="enlace" href="#/tienda">Ver las ${P.length} piezas</a></div>
         <div class="rejilla">${rejilla(recien)}</div>
@@ -193,6 +197,14 @@
       </div></section>`
     };
   };
+
+  V.probador = (par) => ({
+    titulo: 'Probador · Renuevo Torrelodones',
+    html: `<section class="pb-bloque" style="padding:8px 0 80px"><div class="wrap">
+      <p class="migas"><a href="#/">Inicio</a><span aria-hidden="true">/</span>Probador</p>
+      <div data-probador="${esc(par.pieza || '')}"><h1>El probador</h1><p>Combina el vestido, el abrigo, los zapatos y el bolso para ver cómo quedan juntos antes de comprarlos.</p></div>
+    </div></section>`
+  });
 
   V.tienda = (par) => {
     const lista = aplica(par);
@@ -255,6 +267,7 @@
             <div class="acciones">
               <button class="btn btn-ancho" type="button" data-add="${p.id}"${enCesta ? ' disabled' : ''}>${enCesta ? 'Ya está en tu cesta' : 'Añadir a la cesta'}</button>
               <a class="btn btn-linea btn-ancho" href="${wa(pregunta)}" target="_blank" rel="noopener">${ICON.wa}Preguntar por WhatsApp</a>
+              ${window.enProbador(p.id) ? `<a class="btn btn-linea btn-ancho" href="#/probador?pieza=${p.id}">Probar en el probador</a>` : ''}
               <button class="btn btn-linea btn-ancho" type="button" data-fav="${p.id}" aria-pressed="${favs.has(p.id)}">${favs.has(p.id) ? 'Guardada en favoritos' : 'Guardar en favoritos'}</button>
             </div>
             ${det.length ? `<table class="datos"><caption class="sr">Detalles</caption><tbody>${det.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>` : ''}
@@ -512,7 +525,7 @@
     const n = s => P.filter(p => p.seccion === s).length;
     $('#menu-cuerpo').innerHTML = `<a href="#/tienda">Novedades <small>${P.length}</small></a>` +
       Object.keys(SEC).filter(n).map(s => `<a href="${enlace({}, { sec: s })}">${SEC_T[s]} <small>${n(s)}</small></a>`).join('') +
-      `<a href="#/marcas">Marcas <small>${MARCAS.length}</small></a><a href="#/vende">Vende con nosotros</a>
+      `<a href="#/probador">Probador</a><a href="#/marcas">Marcas <small>${MARCAS.length}</small></a><a href="#/vende">Vende con nosotros</a>
       <div class="menu-sec"><a href="#/favoritos">Mis favoritos${favs.size ? ' (' + favs.size + ')' : ''}</a><a href="#/nosotros">Quiénes somos</a><a href="#/ayuda">Envíos, devoluciones y pago</a>
       <a href="${wa('Hola, ')}" target="_blank" rel="noopener">WhatsApp 629 05 71 55</a><a href="mailto:${MAIL}">${MAIL}</a><a href="${IG}" target="_blank" rel="noopener">Instagram @renuevotorre</a></div>`;
   }
@@ -534,6 +547,13 @@
   // --- aviso
   let tt; function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2600); }
 
+  // --- lo que necesita el probador (probador.js)
+  const UTIL = {
+    esc, eur, porId, wa, ICON,
+    enCesta: id => cesta.includes(id),
+    alCesta: ids => { ids.forEach(id => { if (!cesta.includes(id)) cesta.push(id); }); guardar('cesta', cesta); contadores(); abrir('cesta', $('[aria-controls="cesta"]')); }
+  };
+
   // --- rutas
   function ruta() {
     const h = location.hash.replace(/^#/, '') || '/';
@@ -550,6 +570,7 @@
     const main = $('#contenido');
     main.innerHTML = v.html; document.title = v.titulo;
     v.despues && v.despues();
+    const pb = $('[data-probador]'); if (pb) window.montarProbador(pb, UTIL, +pb.dataset.probador || 0);
     $$('.nav a').forEach(a => { const href = a.getAttribute('href'); a.toggleAttribute('aria-current', href === '#' + h || (href === '#/tienda' && h === '/tienda')); if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'page'); });
     window.scrollTo(0, 0);
     if (ruta.yaCargo) main.focus({ preventScroll: true });
