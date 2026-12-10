@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capital Home | Casas en venta en el oeste y la sierra de Madrid</title>
+<meta name="description" content="Inmobiliaria con 9 oficinas en el oeste y la sierra de Madrid. Mira las casas en venta sobre el mapa y pide la valoración gratuita de la tuya.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1470">
+<link rel="icon" href="img/icono.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Capital Home">
+<meta property="og:title" content="Capital Home | Casas en venta en el oeste y la sierra de Madrid">
+<meta property="og:description" content="Mira las casas en venta sobre el mapa en relieve y monta la tuya en 3D para pedir la valoración.">
+<meta property="og:image" content="https://ggeelcano.github.io/demos/capital-home/img/og.jpg">
+<meta property="og:url" content="https://ggeelcano.github.io/demos/capital-home/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/mapa/relieve.bin" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
+<script async src="https://gg-visitas.josugarciandia.workers.dev/v.js" data-demo="capital-home"></script>
+</head>
+<body>
+<a class="salta" href="#casas">Ir a las casas en venta</a>
+
+<header class="cab">
+  <div class="ancho cab__f">
+    <a class="cab__logo" href="index.html" aria-label="Capital Home, inicio"><img src="img/logo.svg" alt="Capital Home" width="212" height="28"></a>
+    <button class="cab__menu" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span><b class="sr">Menú</b></button>
+    <nav class="nav" id="menu" aria-label="Principal">
+      <a href="#casas">Comprar</a>
+      <a href="#vender">Vender</a>
+      <a href="#hipoteca">Financiación</a>
+      <a href="#oficinas">Oficinas</a>
+      <a href="quienes-somos.html">Quiénes somos</a>
+      <a class="bt bt--cielo" href="https://wa.me/34659942312?text=Hola%2C%20os%20escribo%20desde%20la%20web." target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="portada" id="mapa" aria-label="Mapa de casas en venta">
+  <div class="mapa" id="mapa3d"></div>
+  <div class="ancho portada__f">
+    <div class="portada__txt">
+      <h1>Casas en venta en el oeste y la sierra de Madrid</h1>
+      <form class="busca" id="busca">
+        <label>Dónde<select id="f-pob"></select></label>
+        <label>Tipo<select id="f-tipo"><option value="">Cualquiera</option><option value="piso">Pisos, dúplex y áticos</option><option value="adosado">Chalets adosados</option><option value="pareado">Chalets pareados</option><option value="chalet">Chalets independientes</option><option value="parcela">Parcelas</option><option value="local">Locales</option></select></label>
+        <label>Precio máximo<select id="f-pre"><option value="">Sin límite</option><option value="200000">200.000 €</option><option value="250000">250.000 €</option><option value="300000">300.000 €</option><option value="400000">400.000 €</option><option value="500000">500.000 €</option><option value="600000">600.000 €</option><option value="800000">800.000 €</option></select></label>
+        <label>Dormitorios<select id="f-dor"><option value="">Da igual</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="4">4 o más</option><option value="5">5 o más</option></select></label>
+        <button class="bt bt--cielo" type="submit" id="f-btn">Buscar</button>
+      </form>
+      <div class="panel" id="panel" hidden></div>
+    </div>
+  </div>
+  <p class="portada__pie"><span id="mapa-ayuda">Toca un pueblo para ver sus casas. Arrastra para girar.</span> <span class="cred">Foto aérea: PNOA, © Instituto Geográfico Nacional (CC BY 4.0)</span></p>
+</section>
+
+<section class="sec" id="casas">
+  <div class="ancho">
+    <div class="sec__cab"><h2 id="casas-tit">Nuevas propiedades</h2><p id="casas-num" aria-live="polite"></p></div>
+    <div class="casas" id="lista"></div>
+    <p class="centro"><button class="bt bt--linea" type="button" id="mas">Ver más casas</button></p>
+  </div>
+</section>
+
+<section class="sec sec--crema" id="vender">
+  <div class="ancho">
+    <div class="sec__cab sec__cab--col"><h2>¿Cuánto vale tu casa?</h2><p>Móntala aquí tal y como es. La oficina de tu zona la recibe y te prepara la valoración, gratis y sin compromiso.</p></div>
+    <div class="monta">
+      <div class="monta__vis">
+        <div class="monta__fijo"><div class="casa3d" id="casa3d"><p class="carga">Levantando la casa…</p></div>
+        <button class="bt bt--azul monta__abrir" type="button" id="abrir" aria-pressed="false">Ver por dentro</button></div>
+      </div>
+      <form class="monta__form" id="monta">
+        <fieldset><legend>Tu casa es</legend><div class="op" id="m-tipo">
+          <label><input type="radio" name="tipo" value="piso"><span>Piso</span></label><label><input type="radio" name="tipo" value="adosado"><span>Adosado</span></label><label><input type="radio" name="tipo" value="pareado"><span>Pareado</span></label><label><input type="radio" name="tipo" value="chalet" checked><span>Chalet</span></label></div></fieldset>
+        <div class="fila2">
+          <label class="cam">Municipio<select id="m-pob"></select></label>
+          <label class="cam">Estado<select id="m-est"><option>Buen estado</option><option>Reformada hace poco</option><option>Para reformar</option><option>Obra nueva</option></select></label>
+        </div>
+        <label class="cam cam--ran"><span>Metros construidos <output id="m-m2o">180 m²</output></span><input type="range" id="m-m2" min="45" max="450" step="5" value="180"></label>
+        <div class="fila3">
+          <div class="num" data-num="dorm"><span id="l-dorm">Dormitorios</span><div><button type="button" data-d="-1" aria-label="Quitar un dormitorio">−</button><output aria-labelledby="l-dorm">4</output><button type="button" data-d="1" aria-label="Añadir un dormitorio">+</button></div></div>
+          <div class="num" data-num="ban"><span id="l-ban">Baños</span><div><button type="button" data-d="-1" aria-label="Quitar un baño">−</button><output aria-labelledby="l-ban">3</output><button type="button" data-d="1" aria-label="Añadir un baño">+</button></div></div>
+          <div class="num" data-num="plantas"><span id="l-plantas">Plantas</span><div><button type="button" data-d="-1" aria-label="Quitar una planta">−</button><output aria-labelledby="l-plantas">2</output><button type="button" data-d="1" aria-label="Añadir una planta">+</button></div></div>
+        </div>
+        <div class="fila2">
+          <fieldset><legend>Fachada</legend><div class="mues"><label><input type="radio" name="fachada" value="ladrillo" checked><i style="background:#b5674a"></i><span>Ladrillo</span></label><label><input type="radio" name="fachada" value="blanca"><i style="background:#f6f2ea"></i><span>Blanca</span></label><label><input type="radio" name="fachada" value="piedra"><i style="background:#a5a096"></i><span>Piedra</span></label></div></fieldset>
+          <fieldset id="g-tejado"><legend>Tejado</legend><div class="mues"><label><input type="radio" name="tejado" value="teja" checked><i style="background:#b9573a"></i><span>Teja</span></label><label><input type="radio" name="tejado" value="pizarra"><i style="background:#4a4f57"></i><span>Pizarra</span></label><label><input type="radio" name="tejado" value="plano"><i style="background:#cfc7ba"></i><span>Plano</span></label></div></fieldset>
+        </div>
+        <fieldset><legend>Tiene</legend><div class="tiene" id="m-ext">
+          <label><input type="checkbox" value="garaje" checked><span>Garaje</span></label><label><input type="checkbox" value="jardin" checked><span>Jardín</span></label><label><input type="checkbox" value="piscina" checked><span>Piscina</span></label><label><input type="checkbox" value="terraza"><span>Terraza o porche</span></label><label data-solo="casa"><input type="checkbox" value="solar"><span>Placas solares</span></label><label><input type="checkbox" value="trastero"><span>Trastero</span></label><label data-solo="piso"><input type="checkbox" value="ascensor"><span>Ascensor</span></label></div></fieldset>
+        <div class="fila2">
+          <label class="cam">Tu nombre<input type="text" id="m-nom" autocomplete="name"></label>
+          <label class="cam">Teléfono<input type="tel" id="m-tel" autocomplete="tel" inputmode="tel"></label>
+        </div>
+        <button class="bt bt--azul bt--g" type="submit">Pedir mi valoración por WhatsApp</button>
+        <p class="nota" id="m-ofi"></p>
+      </form>
+    </div>
+    <div class="parec"><h3 id="parec-tit">Casas parecidas que vendemos ahora</h3><div class="casas casas--3" id="parec"></div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="ancho dos">
+    <h2>Te ayudamos con lo que más cuesta al vender</h2>
+    <dl class="serv">
+      <div><dt>Valoración de vivienda</dt><dd>Estudiamos tu casa entera para que el precio sea el que pide el mercado y el que tú necesitas.</dd></div>
+      <div><dt>Vivienda de protección oficial</dt><dd>Somos especialistas en vender y comprar VPO. Gestionamos y tramitamos todos los documentos.</dd></div>
+      <div><dt>Herencias</dt><dd>Llevamos los trámites de una casa heredada y vigilamos los plazos hasta la venta.</dd></div>
+      <div><dt>Certificado energético</dt><dd>Lo pedimos y lo tramitamos. Si vendes con nosotros, lo pagamos nosotros.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec sec--azul" id="hipoteca">
+  <div class="ancho hipo">
+    <div>
+      <h2>Tu hipoteca, con Hipotecas Capital</h2>
+      <p>Tenemos departamento financiero propio. Hipotecas Capital es intermediario de crédito y busca por ti las mejores condiciones para comprar tu casa.</p>
+      <p class="hipo__tel"><a href="tel:+34657028454">657 02 84 54</a><br><a href="mailto:hipotecas@capitalhome.es">hipotecas@capitalhome.es</a></p>
+    </div>
+    <form class="calc" id="calc">
+      <label class="cam cam--ran"><span>Precio de la casa <output id="h-po"></output></span><input type="range" id="h-p" min="100000" max="1200000" step="5000" value="330000"></label>
+      <label class="cam cam--ran"><span>Pones de entrada <output id="h-eo"></output></span><input type="range" id="h-e" min="0" max="60" step="5" value="20"></label>
+      <div class="fila2"><label class="cam">Años<select id="h-a"><option>15</option><option>20</option><option>25</option><option selected>30</option></select></label><label class="cam">Interés fijo (%)<input type="number" id="h-i" min="0.5" max="9" step="0.05" value="2.75"></label></div>
+      <p class="calc__r"><span>Cuota al mes</span><b id="h-r"></b></p>
+      <p class="nota" id="h-n"></p>
+    </form>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="ancho">
+    <div class="sec__cab"><h2>Lo que cuentan nuestros clientes</h2><p>4,8 en Google con más de 300 reseñas</p></div>
+    <div class="rese">
+      <blockquote><p>La experiencia con Capital Home ha sido excelente […] en todo momento nos han guiado, ayudado, aconsejado y han hecho que este proceso que puede parecer muy tedioso sea mucho más sencillo.</p><cite>Cristian Sánchez Montenegro</cite></blockquote>
+      <blockquote><p>Hemos vendido y comprado con ellos de forma rápida y profesional, además de con un trato muy cercano, estando siempre pendientes del proceso y de atender a nuestras demandas.</p><cite>Ana Isabel Carpintero</cite></blockquote>
+      <blockquote><p>Con Sara fue todo fácil y resolvió todas las dudas. Se agradece.</p><cite>Helena Cerveto</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--gris" id="oficinas">
+  <div class="ancho">
+    <div class="sec__cab"><h2>Encuentra tu oficina</h2></div>
+    <ul class="ofis" id="ofis"></ul>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="ancho quien">
+    <img src="img/equipo-navalcarnero.webp" width="850" height="531" alt="Equipo de Capital Home Navalcarnero" loading="lazy">
+    <div><h2>Más de 15 años vendiendo casas en Madrid</h2><p>Más de 30 agentes repartidos en nueve oficinas, y un departamento financiero propio. Nos ocupamos desde la valoración hasta la firma.</p><p><a class="bt bt--linea" href="quienes-somos.html">Conoce al equipo</a></p></div>
+  </div>
+</section>
+</main>
+
+<footer class="pie" id="pie"></footer>
+<dialog class="ficha" id="ficha" aria-label="Detalle de la vivienda"></dialog>
+
+<script src="js/datos.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
