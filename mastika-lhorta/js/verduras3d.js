@@ -13,9 +13,9 @@ function ru(x, y, z, s = 0) { return (Math.sin(x * 1.7 + y * 2.3 + s) + Math.sin
 const movil = matchMedia('(pointer: coarse)').matches;
 export const MAT = {
   mate: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .78, metalness: 0 }),
-  brillo: new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .3, clearcoat: .55, clearcoatRoughness: .28 }),
+  brillo: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .27 }),
   hoja: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .74, envMapIntensity: .8, side: THREE.DoubleSide }),
-  cristal: new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .12, clearcoat: 1, clearcoatRoughness: .08 }),
+  cristal: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .08 }),
 };
 
 /* ---------- generadores ---------- */
@@ -23,7 +23,7 @@ export const MAT = {
 export function torno(perfil, o = {}) {
   const { seg = movil ? 22 : 30, alto = movil ? 22 : 30, ondas = 0, amp = 0, fase = 0, bulto = 0, bf = 2.4, seed = 1, color, doblar = 0, aplastar = 1, modula } = o;
   const curva = new THREE.SplineCurve(perfil.map(p => new THREE.Vector2(p[0], p[1]))).getPoints(alto);
-  const y0 = curva[0].y, y1 = curva[alto].y; const pos = [], col = [], idx = []; const c = new THREE.Color();
+  const y0 = curva[0].y, y1 = curva[alto].y; const pos = [], col = [], idx = [], uv = []; const c = new THREE.Color();
   for (let i = 0; i <= alto; i++) {
     const t = (curva[i].y - y0) / (y1 - y0 || 1);
     for (let j = 0; j <= seg; j++) {
@@ -32,11 +32,11 @@ export function torno(perfil, o = {}) {
       let x = Math.cos(a) * r, z = Math.sin(a) * r * aplastar, y = curva[i].y;
       if (bulto) { const n = ru(x * bf, y * bf, z * bf, seed * 3.1); const k = 1 + n * bulto; x *= k; z *= k; y += n * bulto * .25 * (i && i < alto ? 1 : 0); }
       if (doblar) { const u = t - .5; x += doblar * (u * u - .08); }
-      pos.push(x, y, z); color(c, t, a, i, x, y, z); col.push(c.r, c.g, c.b);
+      pos.push(x, y, z); if (o.uv) uv.push(j / seg, t); color(c, t, a, i, x, y, z); col.push(c.r, c.g, c.b);
     }
   }
   const w = seg + 1; for (let i = 0; i < alto; i++) for (let j = 0; j < seg; j++) { const a = i * w + j, b = a + 1, d = a + w, e = d + 1; idx.push(a, d, b, b, d, e); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); if (o.uv) g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals();
   const n = g.attributes.normal; for (let i = 0; i <= alto; i++) { const a = i * w, b = a + seg; const v = new THREE.Vector3(n.getX(a) + n.getX(b), n.getY(a) + n.getY(b), n.getZ(a) + n.getZ(b)).normalize(); n.setXYZ(a, v.x, v.y, v.z); n.setXYZ(b, v.x, v.y, v.z); }
   for (let j = 0; j <= seg; j++) { if (curva[0].x < .03) n.setXYZ(j, 0, -1, 0); if (curva[alto].x < .03) n.setXYZ(alto * w + j, 0, 1, 0); }
   return g;
@@ -67,7 +67,7 @@ export function coloca(g, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, s = 1) { 
 export function tubo(pts, r0, r1, col0, col1, lados = 5, pasos = 8) {
   const cu = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))); const pos = [], col = [], idx = [], nor = []; const fr = cu.computeFrenetFrames(pasos, false); const P = new THREE.Vector3();
   for (let i = 0; i <= pasos; i++) { const t = i / pasos; cu.getPoint(t, P); const r = r0 + (r1 - r0) * t, k = mezcla(col0, col1, t); for (let j = 0; j <= lados; j++) { const a = j / lados * 6.2832; const n = fr.normals[i].clone().multiplyScalar(Math.cos(a)).addScaledVector(fr.binormals[i], Math.sin(a)); pos.push(P.x + n.x * r, P.y + n.y * r, P.z + n.z * r); nor.push(n.x, n.y, n.z); col.push(k.r, k.g, k.b); } }
-  const w = lados + 1; for (let i = 0; i < pasos; i++) for (let j = 0; j < lados; j++) { const a = i * w + j; idx.push(a, a + w, a + 1, a + 1, a + w, a + w + 1); }
+  const w = lados + 1; for (let i = 0; i < pasos; i++) for (let j = 0; j < lados; j++) { const a = i * w + j; idx.push(a, a + 1, a + w, a + 1, a + w + 1, a + w); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); return g;
 }
 export function bola(r, col, o = {}) { const g = new THREE.SphereGeometry(r, o.s || 14, o.h || 10); g.deleteAttribute('uv'); const p = g.attributes.position, cc = [], c2 = o.col2 || col; for (let i = 0; i < p.count; i++) { const k = mezcla(col, c2, p.getY(i) / r * .5 + .5); cc.push(k.r, k.g, k.b); } g.setAttribute('color', new THREE.Float32BufferAttribute(cc, 3)); return g; }
@@ -182,6 +182,7 @@ function cartonHuevos(n) {
 export const DE = { 1306: ['acelgaRoja'], 1304: ['acelga'], 1412: ['aguacate', 4], 1309: ['ajo', 4], 4690: ['hierba'], 1312: ['apio'], 9200: ['berenjenaBlanca', 2], 1314: ['berenjena', 2], 1316: ['berenjenaRayada', 2], 1319: ['boniato', 3], 1320: ['brocoli'], 1329: ['calabacin', 3], 11591: ['calabazaCacahuete'], 11595: ['calabazaRedonda'], 1340: ['puerro'], 1420: ['caqui', 4], 1341: ['cardo'], 1345: ['cebolla', 4], 1347: ['cebollaTierna'], 1349: ['chirivia', 4], 5861: ['hierba'], 6407: ['colChina'], 1355: ['kale'], 1361: ['colLisa'], 1356: ['colLombarda'], 1363: ['colRizada'], 1353: ['colirrabano'], 1366: ['escarola'], 1368: ['espinaca'], 1370: ['bolsa'], 1418: ['granada', 3], 1374: ['hinojo'], 1462: ['huevos12'], 11531: ['huevos'], 1421: ['kiwi', 6], 1493: ['laurel'], 1381: ['lechugaRoble'], 1384: ['lechugaRomana'], 1690: ['bolsa'], 1422: ['limon', 5], 1423: ['mandarina', 6], 1424: ['manzana', 5], 1454: ['tarro'], 1386: ['nabo', 3], 1389: ['nabo', 2], 1430: ['naranja', 4], 6410: ['pakChoi'], 1471: ['pan'], 1472: ['pan'], 1473: ['pan'], 3570: ['patata', 5], 1388: ['patata', 6], 1392: ['pepino', 3], 1434: ['pera', 5], 1495: ['hierba'], 1394: ['pimientoRojo', 3], 1396: ['pimientoVerde', 3], 1399: ['pimientoItaliano', 5], 1435: ['platano'], 1436: ['pomelo', 3], 1401: ['puerro'], 1403: ['rabano'], 1405: ['remolacha', 3], 1496: ['romero'], 1678: ['botella'], 1676: ['botella'], 1407: ['cherry'], 1406: ['tomate', 5], 1453: ['bolsa'], 1442: ['uva', 2], 1411: ['zanahoria', 5], 1410: ['zanahoriaManojo'], 1367: ['zanahoriaMorada'], 1443: ['aceite'], 15050: ['racion'], 15013: ['racion'], 15165: ['racion'], 15058: ['racion'], 15055: ['racion'] };
 
 const guardado = new Map();
+export const registra = r => Object.assign(RECETA, r); // foto3d.js mete aquí las recetas con textura de foto
 export function modelo(clave, variante = 1) {
   const k = clave + '·' + variante; let d = guardado.get(k);
   if (!d) { d = (RECETA[clave] || RECETA.bolsa)(variante); guardado.set(k, d); }

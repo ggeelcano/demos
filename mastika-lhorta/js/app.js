@@ -95,19 +95,19 @@ const haz3d = () => { try { const c = document.createElement('canvas'); return !
 const sin3d = () => document.documentElement.classList.add('sin3d');
 const mz = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t)); const CIELO = [[[253, 236, 222], [233, 240, 216]], [[224, 239, 246], [231, 239, 214]], [[250, 243, 226], [234, 238, 211]], [[252, 228, 196], [246, 224, 196]]];
 async function portada() {
-  const { crearPortada, ETIQUETAS } = await import('./portada3d.js'); const P = crearPortada($('#lienzo')); window.__portada = P; const fija = $('#fija'), es = $('#escena'), pasos = $$('.paso'), marcas = $$('.marcas li');
+  const { crearPortada, ETIQUETAS } = await import('./portada3d.js'); const F = await import('./foto3d.js'); const P = crearPortada($('#lienzo')); await F.listo(); await P.arranca(); window.__portada = P; const fija = $('#fija'), es = $('#escena'), pasos = $$('.paso'), marcas = $$('.marcas li');
   const cont = $('#etiquetas'), chico = () => innerWidth < 900; const { Vector3 } = await import('three'); const E = ETIQUETAS.map(e => { const p = TODO.get(e.id), b = document.createElement('button'); b.className = 'etq' + (e.d === 'a' ? ' arr' : ''); b.innerHTML = `${esc(p.n)}<b>${eur(p.p)}${p.u ? '/kg' : ''}</b>`; b.setAttribute('aria-label', `Añadir ${p.n}`); b.onclick = () => anade(e.id, 1); cont.appendChild(b); return { ...e, b, v: new Vector3(...e.p) }; });
   const enMovil = new Set([1410, 1384, 1405, 1363]); let act = -1, sky = '';
   const leer = () => { const r = es.getBoundingClientRect(), alto = fija.offsetHeight, tope = parseFloat(getComputedStyle(fija).top) || 0; P.ir(Math.max(0, Math.min(3, (tope - r.top) / (r.height - alto) * 3.15 - .07))); };
   addEventListener('scroll', leer, { passive: true }); addEventListener('resize', leer); leer();
   P.alPaso.push(sm => {
     const i = Math.round(sm), c = Math.abs(sm - i) < .34 ? i : -1; if (c !== act) { act = c; pasos.forEach((p, k) => p.classList.toggle('ver', k === c)); } marcas.forEach((m, k) => m.classList.toggle('on', k === i));
-    const a = Math.min(2, Math.floor(sm)), k = sm - a, s1 = mz(CIELO[a][0], CIELO[a + 1][0], k), s2 = mz(CIELO[a][1], CIELO[a + 1][1], k), n = `linear-gradient(rgb(${s1}),rgb(${s2}))`; if (n !== sky) fija.style.background = sky = n;
+    const a = Math.min(2, Math.floor(sm)), k = sm - a, s1 = mz(CIELO[a][0], CIELO[a + 1][0], k), s2 = mz(CIELO[a][1], CIELO[a + 1][1], k), n = `linear-gradient(rgb(${s1}),rgb(${s2}))`; if (n !== sky) { fija.style.background = sky = n; P.fondo(s1, s2); }
     const on = sm > .78 && sm < 1.1; for (const e of E) { const v = on && (!chico() || (enMovil.has(e.id) && (innerWidth > 350 || (e.id !== 1363 && e.id !== 1405)))); if (v !== e.on) { e.on = v; e.b.classList.toggle('on', v); e.b.tabIndex = v ? 0 : -1; } if (v) { const q = P.punto(e.v, P.isla), w = e.b.offsetWidth, h = e.b.offsetHeight; const x = Math.max(6, Math.min(P.W - w - 6, q.x - w / 2)), y = e.d === 'a' ? q.y - h - 18 : q.y + 18; e.b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; } }
   });
   await P.lista; document.documentElement.classList.add('listo3d');
 }
-async function elVisor() { const { crearVisor } = await import('./visor3d.js'); visor = crearVisor($('#visor')); window.__visor = visor; llenar(); }
+async function elVisor() { const { crearVisor } = await import('./visor3d.js'); await (await import('./foto3d.js')).listo(); const v = crearVisor($('#visor')); await v.prepara(); visor = v; window.__visor = v; llenar(); }
 if (haz3d()) { const arranca = () => { portada().catch(e => { console.error(e); sin3d(); }); const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); elVisor().catch(e => { console.error(e); sin3d(); }); } }, { rootMargin: '700px' }); io.observe($('#visor')); }; 'requestIdleCallback' in window ? requestIdleCallback(arranca, { timeout: 400 }) : setTimeout(arranca, 120); } else sin3d();
 
 pintaCuenta(); montarChat({ anade, textoZona });
