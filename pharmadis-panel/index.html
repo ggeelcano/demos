@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel de Pharmadis (prueba)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pharmadis">
+<meta property="og:title" content="Panel de Pharmadis (prueba)">
+<meta property="og:description" content="Cómo subir productos y llevar los pedidos de la tienda nueva.">
+<meta property="og:url" content="https://ggeelcano.github.io/demos/pharmadis-panel/">
+<meta property="og:image" content="https://ggeelcano.github.io/demos/pharmadis-panel/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;font:400 15px/1.5 -apple-system,"Segoe UI",system-ui,sans-serif;color:#1d1f22;background:#f4f5f7;overflow:hidden}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #d40900;outline-offset:2px}
+.top{flex:none;display:flex;align-items:center;gap:20px;background:#fff;border-bottom:1px solid #e2e4e8;padding:8px 16px;min-height:54px}
+.top img{height:24px;width:auto;display:block}
+.tabs{display:flex;border:1px solid #b9bdc4;border-radius:6px;overflow:hidden}
+.tabs button{border:0;background:#fff;padding:7px 18px;font-weight:600;color:#1d1f22}
+.tabs button+button{border-left:1px solid #b9bdc4}
+.tabs button[aria-pressed=true]{background:#141414;color:#fff}
+.tabs button:disabled{opacity:.5;cursor:default}
+.nota{margin-left:auto;color:#5a5f66;font-size:14px}
+.vista{flex:1;position:relative;min-height:0}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.carga{position:absolute;inset:0;background:#f4f5f7;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:24px}
+.carga[hidden]{display:none}
+.carga img{height:34px;width:auto}
+.carga p{margin:0;font-size:17px}
+.linea{width:280px;height:6px;background:#e2e4e8;border-radius:3px;overflow:hidden}
+.linea i{display:block;height:100%;width:0;background:#d40900;transition:width .5s linear}
+@media(max-width:640px){.nota{display:none}.top{gap:10px;padding:8px 10px;justify-content:space-between}.top img{height:17px}.tabs button{padding:8px 13px}}
+</style>
+<script async src="https://gg-visitas.josugarciandia.workers.dev/v.js" data-demo="pharmadis-panel"></script>
+</head>
+<body>
+<div class="top"><img src="logo.webp" alt="Pharmadis" width="740" height="120"><div class="tabs" role="group" aria-label="Qué ver"><button type="button" data-v="panel" aria-pressed="true" disabled>Panel</button><button type="button" data-v="tienda" aria-pressed="false" disabled>Tienda</button></div><span class="nota">Prueba: los pedidos y los clientes son inventados</span></div>
+<div class="vista"><iframe id="f" title="Panel de Pharmadis"></iframe>
+<div class="carga" id="carga" role="status"><img src="logo.webp" alt="" width="740" height="120"><p id="msg">Preparando el panel. La primera vez tarda medio minuto.</p><div class="linea"><i id="b"></i></div></div></div>
+<script type="module">
+const $ = s => document.querySelector(s), bar = $('#b'), t0 = Date.now();
+const reloj = setInterval(() => { const s = (Date.now() - t0) / 1000; if (s > 60) $('#msg').textContent = 'Está tardando más de lo normal, un momento…'; bar.style.width = Math.min(96, 100 * (1 - Math.exp(-s / 14))) + '%'; }, 400);
+const INI = { panel: '/wp-admin/admin.php?page=ph-inicio', tienda: '/tienda/tienda.php' };
+// la página de dentro avisa de por dónde va, para marcar Panel o Tienda
+addEventListener('message', e => {
+  const p = e.data && e.data.ph; if (typeof p !== 'string' || !e.origin.endsWith('.wordpress.net')) return;
+  dispatchEvent(new Event('pointerdown')); // para que el contador sepa que siguen dentro
+  const v = p.includes('/tienda/') ? 'tienda' : p.includes('/wp-admin/') ? 'panel' : ''; if (v) document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+});
+try {
+  const [{ startPlaygroundWeb }, zip] = await Promise.all([
+    import('https://playground.wordpress.net/client/index.js'),
+    fetch('panel.zip').then(r => { if (!r.ok) throw new Error('panel.zip ' + r.status); return r.arrayBuffer(); }),
+  ]);
+  const pg = await startPlaygroundWeb({
+    iframe: $('#f'), remoteUrl: 'https://playground.wordpress.net/remote.html',
+    onBlueprintStepCompleted: (r, s) => (window.__pasos ||= []).push(s.step + ' ' + ((Date.now() - t0) / 1000).toFixed(1)),
+    blueprint: {
+      landingPage: INI.panel, preferredVersions: { php: '8.3', wp: '7.2' }, features: { networking: false },
+      steps: [
+        { step: 'installPlugin', pluginData: { resource: 'wordpress.org/plugins', slug: 'woocommerce.11.3.2.zip' }, options: { activate: false } },
+        { step: 'setSiteLanguage', language: 'es_ES' },
+        { step: 'unzip', zipFile: { resource: 'literal', name: 'panel.zip', contents: new Uint8Array(zip) }, extractToPath: '/wordpress' },
+        { step: 'runPHP', code: '<?php $p = "/wordpress/wp-content/database/db-path.php"; $p = file_exists($p) ? require $p : "/wordpress/wp-content/database/.ht.sqlite"; copy("/wordpress/wp-content/ph/base.sqlite", $p);' },
+        { step: 'runPHP', code: '<?php ob_start(); require "/wordpress/wp-content/ph/fechas.php"; file_put_contents("/wordpress/wp-content/ph/setup.log", ob_get_clean());' },
+        { step: 'login', username: 'maria' },
+      ],
+    },
+  });
+  await pg.isReady();
+  window.pg = pg; window.__t = [((Date.now() - t0) / 1000).toFixed(1)];
+  window.__setup = await pg.readFileAsText('/wordpress/wp-content/ph/setup.log');
+  if (!/^OK/.test(window.__setup)) throw new Error('setup');
+  await pg.goTo(INI.panel);
+  clearInterval(reloj); bar.style.width = '100%';
+  document.querySelectorAll('.tabs button').forEach(b => { b.disabled = false; b.addEventListener('click', () => pg.goTo(INI[b.dataset.v])); });
+  setTimeout(() => { $('#carga').hidden = true; window.listo = 1; }, 500);
+  if (!location.search.includes('prueba')) addEventListener('beforeunload', e => e.preventDefault());
+} catch (e) {
+  clearInterval(reloj); window.listo = 2; window.__err = e.message + ' ' + (e.cause?.message || '') + ' ' + (window.__setup || '');
+  $('#msg').textContent = 'No ha cargado. Recarga la página o ábrela en un ordenador con Chrome.'; console.error(e);
+}
+</script>
+</body>
+</html>
