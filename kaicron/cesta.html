@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu cesta | Editorial Kaicron</title>
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script async src="https://gg-visitas.josugarciandia.workers.dev/v.js" data-demo="kaicron"></script>
+</head>
+<body data-pagina="cesta">
+<div id="cabecera"></div>
+
+<main id="principal">
+  <div class="envoltura">
+    <ol class="pasos" aria-label="Pasos de la compra">
+      <li aria-current="step">Cesta</li>
+      <li>Tus datos y envío</li>
+      <li>Pago</li>
+    </ol>
+
+    <div id="cesta-vacia" class="vacio" hidden>
+      <h1>Tu cesta está vacía</h1>
+      <p>Echa un vistazo a nuestros libros y añade los que quieras.</p>
+      <a class="btn" href="libros.html">Ver los libros</a>
+    </div>
+
+    <div id="cesta-llena" class="cesta-grid">
+      <section aria-labelledby="cesta-tit">
+        <h1 id="cesta-tit" tabindex="-1">Tu cesta</h1>
+        <div id="lineas"></div>
+        <p style="margin-top:18px"><a class="enlace" href="libros.html">Seguir comprando</a></p>
+      </section>
+      <aside class="resumen" aria-labelledby="t-resumen">
+        <h2 id="t-resumen">Resumen del pedido</h2>
+        <dl>
+          <div><dt>Subtotal</dt><dd id="r-sub">0,00 €</dd></div>
+          <div><dt>Envío</dt><dd class="nota">Se calcula con tu dirección</dd></div>
+          <div class="total"><dt>Total</dt><dd id="r-total">0,00 €</dd></div>
+        </dl>
+        <a class="btn bloque" href="compra.html">Tramitar pedido</a>
+        <p class="sin-cuenta">No hace falta crear una cuenta para comprar.</p>
+        <details class="cupon">
+          <summary>¿Tienes un código de descuento?</summary>
+          <form id="form-cupon"><label class="sr" for="cupon">Código de descuento</label><input id="cupon" placeholder="Escribe el código"><button class="btn oscuro" type="submit">Aplicar</button></form>
+          <p class="msg" id="cupon-msg" aria-live="polite"></p>
+        </details>
+        <ul class="confianza">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pago seguro con tarjeta a través de Redsys</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/></svg>15 días para devolverlo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>¿Dudas? Llámanos al 643 710 661</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+  <section class="seccion crema" aria-labelledby="t-completa">
+    <div class="envoltura">
+      <div class="tit-sec"><h2 id="t-completa">Completa tu pedido</h2></div>
+      <div class="rejilla" id="completa"></div>
+    </div>
+  </section>
+</main>
+<div class="barra-pagar" id="barra-pagar"><div><small>Total (IVA incl.)</small><b id="barra-tot">0,00 €</b></div><a class="btn" href="compra.html">Tramitar pedido</a></div>
+
+<div id="pie"></div>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

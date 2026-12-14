@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finalizar compra | Editorial Kaicron</title>
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script async src="https://gg-visitas.josugarciandia.workers.dev/v.js" data-demo="kaicron"></script>
+</head>
+<body data-pagina="compra">
+<div id="cabecera"></div>
+
+<main id="principal">
+  <div class="envoltura">
+    <ol class="pasos" aria-label="Pasos de la compra">
+      <li class="hecho"><a href="cesta.html">Cesta</a></li>
+      <li aria-current="step">Tus datos y envío</li>
+      <li>Pago</li>
+    </ol>
+
+    <details class="resumen-movil">
+      <summary><span>Ver tu pedido</span><span id="resumen-movil-tot">0,00 €</span></summary>
+      <ul class="mini-lineas"></ul>
+    </details>
+
+    <div class="cesta-grid">
+      <form class="formulario" id="form-compra" novalidate>
+        <h1 style="margin-bottom:18px">Finalizar compra</h1>
+        <fieldset>
+          <legend>Tus datos</legend>
+          <p class="ayuda">Compras como invitado. Si ya tienes cuenta, <a class="enlace" href="#" onclick="return false">inicia sesión</a>.</p>
+          <div class="campos">
+            <div class="campo ancho"><label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="email" required aria-describedby="err-email"><p class="error" id="err-email" hidden>Escribe un correo válido para enviarte la confirmación.</p></div>
+            <div class="campo"><label for="nombre">Nombre y apellidos</label><input id="nombre" autocomplete="name" required aria-describedby="err-nombre"><p class="error" id="err-nombre" hidden>Falta el nombre.</p></div>
+            <div class="campo"><label for="tel">Teléfono (para el transportista)</label><input id="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Dirección de envío</legend>
+          <div class="campos">
+            <div class="campo ancho"><label for="dir">Calle, número y piso</label><input id="dir" autocomplete="street-address" required aria-describedby="err-dir"><p class="error" id="err-dir" hidden>Falta la dirección.</p></div>
+            <div class="campo"><label for="cp">Código postal</label><input id="cp" autocomplete="postal-code" inputmode="numeric" maxlength="5" required aria-describedby="err-cp"><p class="error" id="err-cp" hidden>El código postal tiene 5 cifras.</p></div>
+            <div class="campo"><label for="ciudad">Población</label><input id="ciudad" autocomplete="address-level2" required aria-describedby="err-ciudad"><p class="error" id="err-ciudad" hidden>Falta la población.</p></div>
+            <div class="campo"><label for="prov">Provincia</label><input id="prov" autocomplete="address-level1"></div>
+            <div class="campo"><label for="pais">País</label><select id="pais" autocomplete="country-name"><option>España</option><option>Portugal</option><option>Francia</option><option>Andorra</option></select></div>
+          </div>
+          <label class="check-linea"><input type="checkbox" id="quiero-factura"> Quiero factura a nombre de una empresa o asociación</label>
+          <div class="campos empresa" id="empresa" hidden>
+            <div class="campo"><label for="razon">Razón social</label><input id="razon" autocomplete="organization"></div>
+            <div class="campo"><label for="nif">NIF / CIF</label><input id="nif"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Envío</legend>
+          <label class="opcion"><input type="radio" name="envio" checked><span><b>Envío a domicilio</b><small>Con Correos o DHL. El precio depende del destino y del peso del pedido.</small></span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Pago</legend>
+          <label class="opcion"><input type="radio" name="pago" checked><span><b>Tarjeta de crédito o débito</b><small>Pago seguro a través de Redsys. Te llevamos a la pasarela de tu banco al pulsar «Pagar».</small></span></label>
+          <label class="check-linea"><input type="checkbox" id="acepto" required aria-describedby="err-acepto"> <span>He leído y acepto los <a class="enlace" href="#" onclick="return false">términos y condiciones</a> y la <a class="enlace" href="#" onclick="return false">política de privacidad</a>.</span></label>
+          <p class="error" id="err-acepto" hidden style="margin:-8px 0 14px">Tienes que aceptar las condiciones para seguir.</p>
+        </fieldset>
+        <button class="btn bloque" type="submit" id="btn-pagar">Pagar</button>
+        <p class="sin-cuenta" style="text-align:center;font-size:13px;color:var(--gris)">Puedes cancelar el pedido durante 5 días y devolverlo durante 15.</p>
+      </form>
+
+      <aside class="resumen compra-lateral" aria-labelledby="t-tu-pedido">
+        <h2 id="t-tu-pedido">Tu pedido</h2>
+        <ul class="mini-lineas"></ul>
+        <dl>
+          <div><dt>Subtotal</dt><dd class="c-sub">0,00 €</dd></div>
+          <div><dt>Envío</dt><dd class="nota">Según destino</dd></div>
+          <div class="total"><dt>Total</dt><dd class="c-total">0,00 €</dd></div>
+        </dl>
+        <p class="sin-cuenta">IVA incluido</p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<dialog class="dialogo" id="dlg-pago" aria-labelledby="dlg-tit">
+  <h2 id="dlg-tit">Pasarías al pago con Redsys</h2>
+  <p>En la tienda de verdad, aquí se abre la pasarela segura de Redsys para pagar con tarjeta. En esta muestra no se cobra nada.</p>
+  <button class="btn" type="button" id="dlg-cerrar">Entendido</button>
+</dialog>
+
+<div id="pie"></div>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
