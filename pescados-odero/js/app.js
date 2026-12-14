@@ -1,4 +1,4 @@
-// Menú, género, pedido por WhatsApp, fotos de la nave y mapa.
+// Menú, género, pedido por WhatsApp, fotos de la nave, mapa y bloques que aparecen al bajar.
 const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
 const WA = '34667363040';
 
@@ -21,7 +21,7 @@ const ESP = [
   ['sardina', 'Sardina', 'Cerco', 1], ['boqueron', 'Boquerón', 'Cerco', 1], ['caballa', 'Caballa', 'Cerco', 1], ['melva', 'Melva', 'Cerco', 1], ['jurel', 'Jurel', 'Cerco', 0],
   ['chirla', 'Chirla', 'Chirla y rastro', 1],
 ];
-$('#lista').innerHTML = ESP.filter(e => e[3]).map(e => `<li><div class="gen__f"><img src="img/gen/${e[0]}.${e[0] === 'chirla' ? 'jpg' : 'webp'}" alt="" loading="lazy"></div><h3>${e[1]}</h3><p>${e[2]}</p><button type="button" data-k="${e[0]}" aria-pressed="false" aria-label="Añadir ${e[1]} al pedido">Añadir al pedido</button></li>`).join('');
+$('#lista').innerHTML = ESP.filter(e => e[3]).map((e, i) => `<li class="rev" style="--i:${i % 4}"><div class="gen__f"><img src="img/gen/${e[0]}.${e[0] === 'chirla' ? 'jpg' : 'webp'}" alt="" loading="lazy"></div><h3>${e[1]}</h3><p>${e[2]}</p><button type="button" data-k="${e[0]}" aria-pressed="false" aria-label="Añadir ${e[1]} al pedido">Añadir al pedido</button></li>`).join('');
 $('#lista').addEventListener('click', e => { const b = e.target.closest('button'); if (b) poner(b.dataset.k, !ped.has(b.dataset.k)); });
 
 // ---- pedido ----
@@ -57,3 +57,10 @@ $('.lupa__x').onclick = () => lupa.close(); $('.lupa__a').onclick = () => ver(n 
 
 // ---- mapa, solo si lo piden ----
 $('#ver-mapa').addEventListener('click', () => { $('#mapa').innerHTML = '<iframe title="Mapa de Pescados Odero" src="https://www.google.com/maps?q=Calle+Isaac+Newton+1,+11540+Sanl%C3%BAcar+de+Barrameda&output=embed" loading="lazy"></iframe>'; });
+
+// ---- los bloques aparecen con un fundido al llegar a ellos ----
+const rev = $$('.rev');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: .06 });
+  rev.forEach(el => io.observe(el));
+} else rev.forEach(el => el.classList.add('visto'));
