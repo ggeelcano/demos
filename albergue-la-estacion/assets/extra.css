@@ -1,0 +1,70 @@
+/* Albergue La Estación — ajustes sobre la plantilla */
+
+/* Logo (vieira con reloj de estación + texto en dos líneas, como su logo) */
+.brand{gap:10px}
+.brand .lmk{width:46px;height:auto;flex:none;color:#fff;transition:.4s}
+.ltxt{display:flex;flex-direction:column;font-family:'Inter',sans-serif;font-weight:500;line-height:1.02;font-size:1.02rem;letter-spacing:-.005em;color:#fff;transition:.4s}
+.ltxt b{font-weight:500;font-size:1.32rem;color:var(--gold-light);transition:.4s}
+header.scrolled .brand .lmk{color:#3b3b3b}
+header.scrolled .ltxt{color:#555}
+header.scrolled .ltxt b{color:var(--gold)}
+.loader .mark{display:flex;align-items:center;gap:12px;padding:16px 24px}
+.loader .lmk{width:62px;height:auto;color:#3b3b3b}
+.loader .ltxt{color:#555;font-size:1.25rem}
+.loader .ltxt b{color:var(--gold);font-size:1.6rem}
+.foot-logo .lmk{width:52px;color:var(--cream)}
+.foot-logo .ltxt{color:var(--cream)}
+.foot-logo .ltxt b{color:var(--gold-light)}
+
+/* Teléfono en la portada */
+.hero-badge a.u{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+
+/* Dos fichas en «Dormir», centradas */
+.rooms-grid.two{grid-template-columns:repeat(2,1fr);max-width:860px;margin:0 auto}
+@media(max-width:760px){.rooms-grid.two{grid-template-columns:1fr}}
+
+/* Aviso de su web: cambios y cancelaciones por teléfono */
+.aviso{border-left:3px solid var(--gold);background:#fff;padding:14px 18px;border-radius:0 10px 10px 0;font-size:.95rem;color:var(--ink);margin-top:-6px}
+
+/* Calendario: días de invierno (solo grupos) y aviso */
+.bk-day.bk-inv:not(.bk-in):not(.bk-out):not(.bk-range){color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(98,112,26,.07) 5px 7px)}
+.bk-warn{background:#fbf6e3;border:1px solid #eadfae;color:#5b4a10;font-size:.86rem;line-height:1.5;padding:10px 14px;border-radius:10px;margin:-4px 0 16px}
+.check-row{display:flex;flex-wrap:wrap;gap:0 22px}
+
+/* Fotos pequeñas de su web: que no se estiren de más en la galería */
+.gallery-grid img[width="400"],.gallery-grid img[width="640"]{max-width:100%}
+.gallery-grid img{height:auto}
+.hero h1{max-width:900px}
+footer{background:#1f240b}
+.bk-legend{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);margin:10px 2px 0}
+.bk-legend i{width:16px;height:16px;border-radius:4px;flex:none;border:1px solid rgba(98,112,26,.18);background:repeating-linear-gradient(135deg,transparent 0 3px,rgba(98,112,26,.16) 3px 5px)}
+.loc-map iframe{opacity:1}
+header .menu a.nav-cta,header.scrolled .menu a.nav-cta{color:#fff}header .menu a.nav-cta::after{display:none}
+/* Portada: que el texto nunca quede debajo de la cabecera (la regla .wrap del móvil anulaba el padding) */
+.hero .hero-inner{padding-top:110px;padding-bottom:70px}
+.ltxt{white-space:nowrap}
+@media(max-width:600px){.hero .hero-inner{padding-top:104px;padding-bottom:76px}.hero-badges{margin-top:34px;gap:14px}}
+@media(max-width:370px){.brand .lmk{width:38px}.ltxt{font-size:.9rem}.ltxt b{font-size:1.12rem}.hero h1{font-size:2.45rem}}
+@media(max-width:560px){.gallery-grid{columns:2;column-gap:10px}.gallery-grid img{margin-bottom:10px;border-radius:8px}}
+
+/* ---------- Vieira 3D en la portada ---------- */
+.hero-3d{position:absolute;z-index:2;pointer-events:none}
+.hero-3d canvas{display:block;width:100%;height:100%;pointer-events:auto;touch-action:pan-y;cursor:grab;filter:drop-shadow(0 28px 26px rgba(0,0,0,.42));opacity:0;transition:opacity 1s ease}
+.hero-3d.listo canvas{opacity:1}
+.hero-3d canvas:active{cursor:grabbing}
+.hero.no3d .hero-3d{display:none}
+@media(min-width:980px){
+  .hero-3d{top:0;bottom:0;right:max(10px,calc((100vw - 1260px)/2));width:min(42vw,540px)}
+  .hero .hero-inner{max-width:1200px;width:100%}
+  .hero-inner>*{max-width:640px}
+  .hero h1{font-size:clamp(2.8rem,5.2vw,4.6rem)}
+}
+@media(max-width:979px){
+  .hero{flex-direction:column;align-items:stretch;justify-content:flex-start}
+  .hero-3d{position:relative;order:-1;width:100%;height:clamp(260px,40vh,360px);flex:none}
+  .hero:not(.no3d) .hero-inner{padding-top:0}
+}
+.hero .hero-inner{pointer-events:none}
+.hero .hero-inner>*{pointer-events:auto}
+@media(min-width:980px) and (max-width:1280px){.hero-inner>*{max-width:min(640px,52vw)}}
+@media(min-width:980px){.hero .hero-inner h1{max-width:min(640px,52vw)}}
