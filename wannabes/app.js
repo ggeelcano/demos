@@ -151,3 +151,12 @@
 
   window.WB = { addCart, abrirFicha, aviso, euro, irA, cerrar, foto };
 })();
+
+// aparición suave al hacer scroll (sin JS o con «reducir movimiento» se ve todo desde el principio)
+(() => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const els = document.querySelectorAll('.sec-tit, .card, .lookbook li, .brand-img, .seasons li, .ventajas li');
+  document.documentElement.classList.add('js-revela');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+  els.forEach(el => { el.classList.add('revela'); io.observe(el); });
+})();
