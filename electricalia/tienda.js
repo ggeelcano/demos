@@ -207,6 +207,63 @@ window.TIENDA={
      "href": "tienda.html?c=iluminacion",
      "id": 1075
     }
+   ],
+   "slides": [
+    {
+     "ante": "Repuestos de ollas rápidas",
+     "t": "Repuestos para tu olla rápida",
+     "d": "Juntas, válvulas, mangos y asas de Magefesa, Fagor, Alza, Monix y otras 5 marcas.",
+     "boton": "Buscar por modelo",
+     "href": "#repuestos",
+     "ids": [
+      98,
+      84,
+      78
+     ],
+     "fondo": "#e9f1fb"
+    },
+    {
+     "ante": "Calefacción",
+     "t": "Calefacción para este invierno",
+     "d": "Braseros, radiadores de aceite, termoventiladores y convectores.",
+     "desde": "calefaccion",
+     "boton": "Ver calefacción",
+     "href": "tienda.html?c=calefaccion",
+     "ids": [
+      663,
+      661,
+      670
+     ],
+     "fondo": "#fdeee4"
+    },
+    {
+     "ante": "Mecanismos",
+     "t": "Mecanismos por serie",
+     "d": "Efapel Logus 90, Simon 27 y Solera Europa, de empotrar y de superficie.",
+     "desde": "mecanismos-empotrar",
+     "boton": "Ver mecanismos",
+     "href": "tienda.html?c=mecanismos-enchufes",
+     "ids": [
+      1245,
+      1221,
+      1285
+     ],
+     "fondo": "#eef0f4"
+    },
+    {
+     "ante": "Iluminación LED",
+     "t": "Bombillas LED para cada casquillo",
+     "d": "E27, E14 y GU10, más downlights y proyectores.",
+     "desde": "bombillas-led",
+     "boton": "Ver iluminación",
+     "href": "tienda.html?c=iluminacion",
+     "ids": [
+      949,
+      953,
+      1075
+     ],
+     "fondo": "#fff6d9"
+    }
    ]
   },
   {

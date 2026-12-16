@@ -331,6 +331,15 @@
   }
   const ventajas = (vs, col) => `<section class="ventajas" aria-label="Ventajas"${col ? ` style="--vent-col:${col}"` : ''}><div class="cont"><ul>${vs.map(v => `<li>${I[v.i] || ''}<div><b>${esc(v.t)}</b>${v.d ? `<small>${esc(v.d)}</small>` : ''}</div></li>`).join('')}</ul></div></section>`;
   // Un objeto 3D en la cabecera (opcional): lienzo + foto de repuesto si no hay WebGL + rótulo con enlace
+  // carrusel promocional: diapositivas con fotos de producto (fondo blanco fundido con el color de la diapositiva)
+  const minRama = s => { const l = [...(ramas.get(s) || [])].filter(p => p.st !== 'ago'); return l.length ? Math.min(...l.map(p => rango(p).min)) : 0; };
+  const carrusel = sl => `<div class="hb-slider" aria-roledescription="carrusel" aria-label="Promociones">
+      ${sl.map((x, k) => { const fotos = (x.ids || []).map(id => porId.get(id)?.i[0]).filter(Boolean), desde = x.desde ? minRama(x.desde) : 0;
+        return `<article class="hb-slide" data-k="${k}"${k ? ' hidden' : ''} style="--sl-fondo:${x.fondo || '#eef3fb'}" aria-roledescription="diapositiva" aria-label="${k + 1} de ${sl.length}">
+          <div class="sl-txt">${x.ante ? `<p class="sl-ante">${esc(x.ante)}</p>` : ''}<h2>${esc(x.t)}</h2>${x.d ? `<p class="sl-d">${esc(x.d)}</p>` : ''}${desde ? `<p class="sl-desde">Desde ${eur(desde)}</p>` : ''}<a class="btn" href="${x.href}">${esc(x.boton || 'Ver más')}</a></div>
+          <a class="sl-fotos n${fotos.length}" href="${x.href}" tabindex="-1" aria-hidden="true">${fotos.map(f => `<img src="${esc(f)}" alt="" width="300" height="300"${k ? ' loading="lazy"' : ''}>`).join('')}</a></article>`; }).join('')}
+      ${sl.length > 1 ? `<div class="sl-nav"><div class="sl-puntos">${sl.map((x, k) => `<button type="button" aria-label="Ver promoción ${k + 1}: ${esc(x.t)}"${k ? '' : ' aria-current="true"'}></button>`).join('')}</div>
+        <button type="button" class="sl-flecha sl-ant" aria-label="Promoción anterior">${I.izq}</button><button type="button" class="sl-flecha sl-sig" aria-label="Promoción siguiente">${I.der}</button></div>` : ''}</div>`;
   const tresD = d => `<div class="hero-3d"><canvas role="img" aria-label="${esc(d.alt)}"></canvas>${d.foto ? `<img class="hero-3d-foto" src="${d.foto}" alt="${esc(d.alt)}" width="${d.fotoWH?.[0] || 400}" height="${d.fotoWH?.[1] || 800}">` : ''}<span class="hero-3d-ayuda" aria-hidden="true">${esc(d.ayuda || 'Arrastra para girarla')}</span>${d.pie ? `<a class="hero-3d-pie" href="${d.pie.href}">${esc(d.pie.t)}</a>` : ''}</div>`;
   const SEC = {
     hero: s => `<section class="hero${s.centro ? ' centro' : ''}${s.tresD ? ' con-3d' : ''}" style="background-image:url('${s.img}')${s.pos ? `;background-position:${s.pos}` : ''}"><div class="cont"><div class="hero-txt">
@@ -376,7 +385,7 @@
         <form class="hb-form" action="tienda.html" role="search" autocomplete="off"><label class="vh" for="q2">Buscar productos</label>
           <input id="q2" name="q" type="search" placeholder="${esc(s.placeholder || T.buscaTexto || '')}" aria-autocomplete="list" aria-controls="sug2"><button class="btn" type="submit">${I.lupa}<span>Buscar</span></button><div class="sug" id="sug2" hidden></div></form>
         ${(s.chips || []).length ? `<div class="hb-chips"><span>${esc(s.chipsT || 'Lo más buscado:')}</span>${s.chips.map(c => `<a href="${c.href || 'tienda.html?q=' + encodeURIComponent(c.q || c.t)}">${esc(c.t)}</a>`).join('')}</div>` : ''}</div>
-      ${(s.atajos || []).length ? `<ul class="hb-atajos">${s.atajos.map(a => `<li><a href="${a.href}"><img src="${esc(a.img || porId.get(a.id)?.i[0] || '')}" alt="" width="88" height="88"><span><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span>${I.der}</a></li>`).join('')}</ul>` : ''}
+      ${(s.slides || []).length ? carrusel(s.slides) : (s.atajos || []).length ? `<ul class="hb-atajos">${s.atajos.map(a => `<li><a href="${a.href}"><img src="${esc(a.img || porId.get(a.id)?.i[0] || '')}" alt="" width="88" height="88"><span><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span>${I.der}</a></li>`).join('')}</ul>` : ''}
       </div></section>`,
     // todas las familias con foto, número de productos y sus primeras subcategorías
     familias: s => `<section class="sec fams-sec${s.gris ? ' gris' : ''}"><div class="cont"><div class="sec-cab"><h2>${esc(s.titulo)}</h2>${s.sub ? `<p>${esc(s.sub)}</p>` : ''}<a href="${paginaIndice()}">${esc(s.verTodoT || 'Ver todas las categorías')}</a></div>
@@ -415,6 +424,23 @@
       $('.v-ant', v).onclick = () => ir(act - 1); $('.v-sig', v).onclick = () => ir(act + 1);
     });
     if ($('#q2')) buscador($('#q2'), $('#sug2'));
+    $$('.hb-slider').forEach(c => {
+      const sl = $$('.hb-slide', c), pt = $$('.sl-puntos button', c); if (sl.length < 2) return;
+      let act = 0, t = null, parado = false;
+      const ir = k => { act = (k + sl.length) % sl.length; sl.forEach((x, i) => { x.hidden = i !== act; }); pt.forEach((b, i) => i === act ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); };
+      const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const arrancar = () => { clearInterval(t); if (!quieto && !parado) t = setInterval(() => ir(act + 1), 6000); };
+      const mano = k => { ir(k); arrancar(); };
+      pt.forEach((b, i) => b.onclick = () => mano(i));
+      $('.sl-ant', c).onclick = () => mano(act - 1); $('.sl-sig', c).onclick = () => mano(act + 1);
+      c.addEventListener('mouseenter', () => clearInterval(t)); c.addEventListener('mouseleave', arrancar);
+      c.addEventListener('focusin', () => clearInterval(t)); c.addEventListener('focusout', arrancar);
+      // deslizar con el dedo
+      let x0 = null;
+      c.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+      c.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) mano(act + (dx < 0 ? 1 : -1)); }, { passive: true });
+      arrancar();
+    });
     $$('.modelo').forEach(sec => {
       const p2 = $('.mod-p2', sec), ops2 = $('.mod-ops', p2), res = $('.mod-res', sec);
       let marca = null;
