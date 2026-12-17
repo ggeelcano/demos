@@ -1,0 +1,54 @@
+/* Despiece de olla en 3D (portada). Va después de base.css y marca.css. */
+.dsp{background:radial-gradient(90% 85% at 72% 50%,#0a4392 0%,#003074 46%,#001d47 100%);color:#fff}
+.dsp-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"cab tres" "form tres";grid-template-rows:auto 1fr;gap:0 44px;padding-top:42px;padding-bottom:36px}
+.dsp-cab{grid-area:cab}
+.dsp-cab h1{font-size:40px;line-height:1.12;font-weight:700;margin:0 0 12px;color:#fff;letter-spacing:-.01em}
+.dsp-cab p{font-size:17px;line-height:1.5;color:#c9d6ea;margin:0 0 22px;max-width:46ch}
+.dsp-form{grid-area:form}
+.dsp-campo{margin-bottom:18px}
+.dsp-et{display:block;font-size:14px;font-weight:500;color:#c9d6ea;margin-bottom:8px}
+.dsp-marcas{display:flex;flex-wrap:wrap;gap:8px}
+.dsp-marcas button,.dsp-piezas button{font:500 14px/1.2 var(--f-txt);color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.26);border-radius:6px;min-height:38px;padding:0 12px;cursor:pointer;transition:background .15s,border-color .15s}
+.dsp-marcas small,.dsp-piezas small{font-size:12px;opacity:.7;margin-left:4px}
+.dsp-marcas button[aria-pressed=true],.dsp-piezas button[aria-pressed=true]{background:#cd5b1c;border-color:#cd5b1c}
+.dsp-marcas button[aria-pressed=true] small,.dsp-piezas button[aria-pressed=true] small{opacity:.9}
+@media (hover:hover) and (pointer:fine){.dsp-marcas button:hover,.dsp-piezas button:hover{border-color:#fff;background:rgba(255,255,255,.12)}.dsp-marcas button[aria-pressed=true]:hover,.dsp-piezas button[aria-pressed=true]:hover{background:#b14b12;border-color:#b14b12}}
+.dsp select{width:100%;max-width:420px;height:44px;border-radius:6px;border:1px solid #fff;background:#fff;color:#172033;font:400 15px var(--f-txt);padding:0 10px}
+.dsp select:disabled{opacity:.55}
+.dsp-piezas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.dsp-tel{font-size:14px;color:#c9d6ea;margin:4px 0 0}
+.dsp-tel a{color:#fff}
+.dsp :focus-visible{outline:2px solid #ffb48a;outline-offset:2px}
+.dsp-3d{grid-area:tres;position:relative;min-height:590px}
+.dsp-3d canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;display:block}
+.dsp-3d canvas:active{cursor:grabbing}
+.dsp-puntos{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.dsp-punto{position:absolute;left:0;top:0;width:16px;height:16px;margin:-20px 0 0 -8px;border-radius:50%;background:#cd5b1c;border:2px solid #fff;box-shadow:0 0 0 4px rgba(205,91,28,.3);pointer-events:auto;cursor:pointer;padding:0;transition:opacity .3s,background .15s;opacity:0}
+.dsp-punto span{position:absolute;left:22px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#fff;color:#172033;font:500 13px/1 var(--f-txt);padding:6px 8px;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .15s}
+.dsp-punto.izq span{left:auto;right:22px}
+.dsp-punto.on{background:#fff;border-color:#cd5b1c;box-shadow:0 0 0 6px rgba(255,255,255,.25)}
+.dsp-punto.on span,.dsp-punto:focus-visible span{opacity:1}
+@media (hover:hover) and (pointer:fine){.dsp-punto:hover span{opacity:1}}
+.dsp-bajo{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+.dsp-ayuda{font-size:13px;color:#9fb3d1}
+.dsp-montar{pointer-events:auto;font:500 13px var(--f-txt);color:#fff;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:6px;height:34px;padding:0 12px;cursor:pointer;white-space:nowrap;flex:none}
+@media (hover:hover) and (pointer:fine){.dsp-montar:hover{border-color:#fff}}
+.dsp-res{background:#fff;color:var(--texto);padding:34px 0 42px;border-bottom:1px solid var(--borde)}
+.dsp-res .sec-cab h2{font-size:24px}
+.dsp-res .sec-cab a{font-weight:500}
+.sin-3d .dsp-3d{display:none}
+.sin-3d .dsp-in{grid-template-columns:1fr;grid-template-areas:"cab" "form"}
+@media (max-width:999px){
+  .dsp-in{grid-template-columns:1fr;grid-template-areas:"cab" "tres" "form";grid-template-rows:auto;padding-top:28px}
+  .dsp-cab h1{font-size:32px}
+  .dsp-cab p{margin-bottom:6px}
+  .dsp-3d{min-height:0;aspect-ratio:1/.92;max-height:520px;margin:0 -14px 18px}
+  .dsp-bajo{padding:0 14px}
+}
+@media (max-width:600px){
+  .dsp-cab h1{font-size:27px}
+  .dsp-cab p{font-size:15.5px}
+  .dsp-ayuda{font-size:12px}
+  .dsp-res .sec-cab h2{font-size:20px}
+}
+@media (max-width:999px){.dsp-res{scroll-margin-top:118px}}
