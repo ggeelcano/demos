@@ -353,15 +353,9 @@ window.TIENDA={
    "verTodoT": "Ver las 19"
   },
   {
-   "tipo": "banda",
-   "clase": "expo",
-   "img": "img/banda.jpg",
-   "titulo": "Exposición permanente",
-   "texto": "Ven a vernos a la Carretera Nacional 340, km 1053, en Vinaròs (Castellón), junto al Restaurante Duc de Vendome. Teléfono <a href=\"tel:+34964633019\">964 63 30 19</a>.",
-   "boton": {
-    "t": "Cómo llegar",
-    "href": "info.html?p=contacto"
-   }
+   "tipo": "texto",
+   "gris": true,
+   "html": "<div class=\"expo-mapa\"><div class=\"expo-txt\"><h2>Exposición permanente</h2><p>Ven a vernos a la Carretera Nacional 340, km 1053, en Vinaròs (Castellón), junto al Restaurante Duc de Vendome.</p><p>Teléfono <a href=\"tel:+34964633019\">964 63 30 19</a></p><p><a class=\"btn\" href=\"https://www.google.com/maps/dir/?api=1&destination=Chimeneas%20Belloren%2C%20N-340%20km%201053%2C%2012500%20Vinar%C3%B2s%2C%20Castell%C3%B3n\" target=\"_blank\" rel=\"noopener\">Cómo llegar</a></p></div><iframe class=\"mapa-g\" title=\"Mapa: Chimeneas Belloren en Vinaròs\" src=\"https://maps.google.com/maps?q=Chimeneas%20Belloren%2C%20N-340%20km%201053%2C%2012500%20Vinar%C3%B2s%2C%20Castell%C3%B3n&hl=es&z=15&output=embed\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\" allowfullscreen></iframe></div>"
   },
   {
    "tipo": "productos",
@@ -417,7 +411,7 @@ window.TIENDA={
   },
   "contacto": {
    "t": "Contacto",
-   "html": "\n        <p>Llámanos, escríbenos por WhatsApp o ven a la tienda. Te ayudamos con el estado de tu pedido, con dudas sobre un producto o con un cambio o devolución.</p>\n        <h3>Teléfono</h3><p><a href=\"tel:+34964633019\">(+34) 964 63 30 19</a></p>\n        <h3>WhatsApp</h3><p><a href=\"https://wa.me/34662677577\" target=\"_blank\" rel=\"noopener\">(+34) 662 677 577</a></p>\n        <h3>Correo</h3><p><a href=\"mailto:pedidos@chimeneasbelloren.com\">pedidos@chimeneasbelloren.com</a></p>\n        <h3>Tienda y exposición</h3><p>Carretera Nacional 340, km 1053<br>12500 Vinaròs (Castellón)<br>Junto al Restaurante Duc de Vendome</p>\n        <p>En agosto cerramos por vacaciones del 1 al 31.</p>"
+   "html": "\n        <p>Llámanos, escríbenos por WhatsApp o ven a la tienda. Te ayudamos con el estado de tu pedido, con dudas sobre un producto o con un cambio o devolución.</p>\n        <h3>Teléfono</h3><p><a href=\"tel:+34964633019\">(+34) 964 63 30 19</a></p>\n        <h3>WhatsApp</h3><p><a href=\"https://wa.me/34662677577\" target=\"_blank\" rel=\"noopener\">(+34) 662 677 577</a></p>\n        <h3>Correo</h3><p><a href=\"mailto:pedidos@chimeneasbelloren.com\">pedidos@chimeneasbelloren.com</a></p>\n        <h3>Tienda y exposición</h3><p>Carretera Nacional 340, km 1053<br>12500 Vinaròs (Castellón)<br>Junto al Restaurante Duc de Vendome</p>\n        <p>En agosto cerramos por vacaciones del 1 al 31.</p>\n        <iframe class=\"mapa-g\" title=\"Mapa: Chimeneas Belloren en Vinaròs\" src=\"https://maps.google.com/maps?q=Chimeneas%20Belloren%2C%20N-340%20km%201053%2C%2012500%20Vinar%C3%B2s%2C%20Castell%C3%B3n&hl=es&z=15&output=embed\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\" allowfullscreen></iframe>\n        <p><a href=\"https://www.google.com/maps/dir/?api=1&destination=Chimeneas%20Belloren%2C%20N-340%20km%201053%2C%2012500%20Vinar%C3%B2s%2C%20Castell%C3%B3n\" target=\"_blank\" rel=\"noopener\">Cómo llegar con Google Maps</a></p>"
   },
   "envios": {
    "t": "Envío",
