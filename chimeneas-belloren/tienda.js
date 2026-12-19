@@ -23,7 +23,7 @@ window.TIENDA={
  "envioGratis": 90,
  "textoEnvio": "Gratis a partir de 90 € (Península)",
  "textoTienda": "Tienda",
- "textoDesc": "Descripción",
+ "textoDesc": "Ficha técnica",
  "textoAnadir": "Añadir al carrito",
  "textoElegir": "Seleccionar opciones",
  "textoRel": "Productos relacionados",
@@ -167,8 +167,8 @@ window.TIENDA={
    "cat": "accesorios"
   },
   {
-   "t": "Contacto",
-   "info": "contacto"
+   "t": "¿Qué estufa necesito?",
+   "info": "calculadora"
   }
  ],
  "fichaPuntos": [
@@ -190,16 +190,16 @@ window.TIENDA={
    "tipo": "hero",
    "clase": "fuego",
    "img": "img/og.jpg",
-   "titulo": "Chimeneas y estufas, a domicilio",
-   "texto": "Más de 400 productos en stock. Estufas de leña y de pellet, chimeneas metálicas, insertables, hornos y barbacoas, con envío gratuito a partir de 90 € en Península.",
+   "titulo": "Chimeneas y estufas de leña y pellet",
+   "texto": "Más de 30 años de experiencia y exposición permanente en Vinaròs (Castellón). Envío gratuito a la Península en pedidos desde 90 €.",
    "botones": [
     {
-     "t": "Tienda",
+     "t": "Ver catálogo",
      "href": "tienda.html"
     },
     {
-     "t": "Más vendidas",
-     "href": "#mas-vendidas"
+     "t": "Visitar la exposición",
+     "href": "info.html?p=contacto"
     }
    ],
    "tresD": {
@@ -289,6 +289,10 @@ window.TIENDA={
      "img": "img/c-barbacoas.jpg"
     }
    ]
+  },
+  {
+   "tipo": "texto",
+   "html": "<div class=\"calc\" data-calc><div class=\"calc-cab\"><h2>¿Qué estufa necesito?</h2><p>Dinos los metros de la zona que quieres calentar y te enseñamos las estufas y chimeneas cuya ficha cubre ese volumen.</p></div>\n<form class=\"calc-form\" novalidate><div class=\"campo\"><label for=\"c-m2\">Superficie a calentar (m²)</label><input id=\"c-m2\" name=\"m2\" type=\"number\" inputmode=\"decimal\" min=\"10\" max=\"1000\" step=\"1\" value=\"100\" required></div>\n<div class=\"campo\"><label for=\"c-alto\">Altura del techo (m)</label><input id=\"c-alto\" name=\"alto\" type=\"number\" inputmode=\"decimal\" min=\"2\" max=\"6\" step=\"0.1\" value=\"2.5\" required></div>\n<fieldset class=\"campo\"><legend>Combustible</legend><div class=\"radios\"><label><input type=\"radio\" name=\"tipo\" value=\"todas\" checked> Todas</label><label><input type=\"radio\" name=\"tipo\" value=\"lena\"> Leña</label><label><input type=\"radio\" name=\"tipo\" value=\"pellet\"> Pellet</label></div></fieldset>\n<button class=\"btn\" type=\"submit\">Ver estufas</button></form>\n<div class=\"calc-res\" aria-live=\"polite\"></div>\n<p class=\"calc-nota\">Es una orientación hecha con el volumen calefactable que indica cada ficha. El aislamiento, la orientación y la distribución de la casa cambian mucho el resultado. Si dudas, llámanos al <a href=\"tel:+34964633019\">964 63 30 19</a> y te aconsejamos.</p></div>"
   },
   {
    "tipo": "productos",
@@ -383,6 +387,24 @@ window.TIENDA={
       401,
       383,
       392
+     ],
+     "max": 4,
+     "gris": true
+    }
+   ]
+  },
+  "calculadora": {
+   "t": "¿Qué estufa necesito?",
+   "html": "<div class=\"calc\" data-calc><div class=\"calc-cab\"><h2>¿Qué estufa necesito?</h2><p>Dinos los metros de la zona que quieres calentar y te enseñamos las estufas y chimeneas cuya ficha cubre ese volumen.</p></div>\n<form class=\"calc-form\" novalidate><div class=\"campo\"><label for=\"c-m2\">Superficie a calentar (m²)</label><input id=\"c-m2\" name=\"m2\" type=\"number\" inputmode=\"decimal\" min=\"10\" max=\"1000\" step=\"1\" value=\"100\" required></div>\n<div class=\"campo\"><label for=\"c-alto\">Altura del techo (m)</label><input id=\"c-alto\" name=\"alto\" type=\"number\" inputmode=\"decimal\" min=\"2\" max=\"6\" step=\"0.1\" value=\"2.5\" required></div>\n<fieldset class=\"campo\"><legend>Combustible</legend><div class=\"radios\"><label><input type=\"radio\" name=\"tipo\" value=\"todas\" checked> Todas</label><label><input type=\"radio\" name=\"tipo\" value=\"lena\"> Leña</label><label><input type=\"radio\" name=\"tipo\" value=\"pellet\"> Pellet</label></div></fieldset>\n<button class=\"btn\" type=\"submit\">Ver estufas</button></form>\n<div class=\"calc-res\" aria-live=\"polite\"></div>\n<p class=\"calc-nota\">Es una orientación hecha con el volumen calefactable que indica cada ficha. El aislamiento, la orientación y la distribución de la casa cambian mucho el resultado. Si dudas, llámanos al <a href=\"tel:+34964633019\">964 63 30 19</a> y te aconsejamos.</p></div>",
+   "despues": [
+    {
+     "tipo": "productos",
+     "titulo": "Más vendidas",
+     "ids": [
+      400,
+      401,
+      383,
+      746
      ],
      "max": 4,
      "gris": true

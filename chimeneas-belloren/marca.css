@@ -1,5 +1,5 @@
 
-:root{--ac:#2ae08e;--ac-2:#1fd281;--ac-t:#132520;--ac-fuerte:#007a4d;--osc:#132520;--osc-t:#fff;--tope:#132520;--tope-t:#e8f3ee;
+:root{--ac:#1d4535;--ac-2:#132f25;--ac-t:#fff;--ac-fuerte:#007a4d;--osc:#132520;--osc-t:#fff;--tope:#132520;--tope-t:#e8f3ee;
 --fondo:#fff;--fondo-2:#f5f5f5;--borde:#e4e4e4;--texto:#132520;--gris:#5d6461;--img-fondo:#fff;
 --f-tit:'DM Sans',system-ui,sans-serif;--f-txt:'DM Sans',system-ui,sans-serif;--tit-peso:600;--radio:6px;
 --cab-alto:84px;--logo-alto:40px;--logo-alto-movil:30px;--menu-tam:14.5px;--menu-peso:500;--menu-hover:#007a4d;
@@ -8,7 +8,7 @@
 .btn:hover{color:#132520}
 .hero.con-3d{background:#0f0b09!important;background-image:radial-gradient(ellipse 60% 70% at 72% 62%,#3a1d0c 0%,#1c110b 45%,#0d0a08 80%)!important;overflow:hidden}
 .hero.con-3d::before{background:none}
-.hero.con-3d h1{font-weight:600;letter-spacing:-.01em;line-height:1.05;max-width:520px}
+.hero.con-3d h1{font-weight:500;letter-spacing:0;line-height:1.05;max-width:520px}
 .hero.con-3d p{color:#e9dfd6;max-width:470px;font-size:17.5px;line-height:1.55}
 .hero.con-3d .btn.linea-clara{border-color:rgba(255,255,255,.6);color:#fff;background:transparent}
 .hero.con-3d .btn.linea-clara:hover{background:rgba(255,255,255,.1);border-color:#fff}
@@ -26,3 +26,69 @@
 .pie .pie-logo{filter:brightness(0) invert(1)}
 @media (max-width:900px){.hero-3d canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 86%,transparent)}.hero.con-3d{background-image:radial-gradient(ellipse 90% 45% at 50% 78%,#3a1d0c 0%,#1c110b 50%,#0d0a08 85%)!important}.hero.con-3d p{font-size:16px}}
 @media (max-width:700px){.expo{padding:80px 0}.expo h2{font-size:32px}}
+/* cabecera con el 3D: banner de tienda dentro del ancho de la web, no a sangre */
+.hero.con-3d{max-width:calc(var(--ancho) - 0px);margin:24px auto 0;border-radius:6px;min-height:540px;--hero-alto:540px;--h3d-alto:520px;--h3d-ancho:520px}
+.hero.con-3d .cont{padding-left:56px;padding-right:40px}
+.hero.con-3d h1{font-size:42px;line-height:1.12}
+.hero.con-3d .btn:not(.linea-clara){background:#fff;color:#132520;border-color:#fff}
+.hero.con-3d .btn:not(.linea-clara):hover{background:#ece6df;border-color:#ece6df}
+@media (max-width:1290px){.hero.con-3d{margin:16px 16px 0}}
+@media (max-width:900px){.hero.con-3d{margin:0;border-radius:0;min-height:0}.hero.con-3d .cont{padding-left:20px;padding-right:20px}.hero.con-3d h1{font-size:34px}}
+/* ficha técnica como en las webs de fabricante */
+.f-desc .cuerpo table{display:table;width:100%!important;max-width:760px;border-collapse:collapse;margin:4px 0 28px;font-size:15px}
+.f-desc th,.f-desc td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--borde);vertical-align:top}
+.f-desc tr:nth-child(odd) th,.f-desc tr:nth-child(odd) td{background:#f7f7f7}
+.f-desc th{font-weight:500;color:var(--gris);width:46%}
+.f-desc td{font-weight:600;color:var(--texto)}
+.f-desc h3{font-size:19px;margin:8px 0 10px}
+.f-desc ul{columns:2;column-gap:40px;max-width:900px}
+.f-desc li{break-inside:avoid;margin-bottom:6px}
+@media (max-width:700px){.f-desc ul{columns:1}.f-desc th,.f-desc td{padding:10px 10px;font-size:14.5px}}
+/* «¿Qué estufa necesito?» */
+.sec:has(.calc){background:#f5f5f5;border-top:1px solid var(--borde);border-bottom:1px solid var(--borde)}
+.texto-largo:has(.calc){max-width:var(--ancho)}
+.calc{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px 48px;align-items:start}
+.calc-cab{grid-column:1}
+.calc-cab h2{font-size:30px;margin:0 0 10px}
+.texto-largo .calc-cab p{font-size:16px;line-height:1.55;color:var(--gris);margin:0}
+.calc-form{grid-column:1;display:grid;gap:16px;background:#fff;border:1px solid var(--borde);border-radius:6px;padding:22px}
+.calc .campo{border:0;margin:0;padding:0;display:grid;gap:6px}
+.calc label,.calc legend{font-weight:600;font-size:14.5px;padding:0}
+.calc input[type=number]{height:48px;border:1px solid #bdbdbd;border-radius:6px;padding:0 12px;font-size:17px;width:100%;background:#fff;color:var(--texto)}
+.calc .radios{display:flex;gap:8px;flex-wrap:wrap}
+.calc .radios label{font-weight:500;display:inline-flex;align-items:center;gap:7px;border:1px solid #cfcfcf;border-radius:6px;padding:9px 14px;cursor:pointer;background:#fff}
+.calc .radios label:has(input:checked){border-color:var(--osc);box-shadow:inset 0 0 0 1px var(--osc)}
+.calc .radios input{accent-color:#132520;margin:0}
+.calc-form .btn{width:100%;min-height:50px;font-size:16px}
+.calc-res{grid-column:2;grid-row:1 / span 3;min-width:0}
+
+.texto-largo .calc-total{font-size:16px;line-height:1.55;margin:0 0 14px}
+.calc-lista{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--borde);border-radius:6px}
+.texto-largo .calc-lista li{margin:0}
+.calc-fila{display:grid;grid-template-columns:76px minmax(0,1fr) 170px 110px 160px;align-items:center;gap:16px;padding:12px 16px;border-bottom:1px solid var(--borde)}
+.calc-fila:last-child{border-bottom:0}
+.texto-largo .calc-img img{width:76px;height:76px;object-fit:contain;margin:0;border-radius:0;background:#fff}
+.calc-nom a{font-weight:600;color:var(--texto);text-decoration:none;font-size:15px;line-height:1.3}
+.calc-nom a:hover{text-decoration:underline}
+.calc-fam{display:block;font-size:13px;color:var(--gris);margin-bottom:2px}
+.calc-dat{margin:0;display:grid;gap:2px;font-size:14px}
+.calc-dat div{display:flex;gap:6px;white-space:nowrap}
+.calc-dat dt{color:var(--gris)}
+.calc-dat dd{margin:0;font-weight:600}
+.calc-pre{font-weight:700;font-size:16px;text-align:right;white-space:nowrap}
+.calc-pre span{font-weight:400;font-size:13px;color:var(--gris)}
+.calc-fila .btn{min-height:42px;font-size:14px;padding:0 12px;width:100%}
+.calc-mas{margin-top:14px}
+.texto-largo .calc-nota{grid-column:1 / -1;font-size:14px;color:var(--gris);margin:0}
+.calc-msg{color:var(--ago)}
+@media (max-width:1000px){.calc{grid-template-columns:1fr}.calc-res{grid-column:1;grid-row:auto}.calc-res:empty::before{display:none}
+ .calc-fila{grid-template-columns:64px minmax(0,1fr);grid-template-areas:"img nom" "img dat" "img pre" "btn btn";gap:6px 12px}.calc-pre{text-align:left}
+ .calc-img{grid-area:img}.calc-nom{grid-area:nom}.calc-dat{grid-area:dat}.calc-pre{grid-area:pre;align-self:end}.calc-fila .btn{grid-area:btn}
+ .texto-largo .calc-img img{width:64px;height:64px}}
+/* datos clave en la ficha, como el bloque de los fabricantes */
+.clave{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:18px 0 22px;padding:6px 20px;background:#f5f5f5;border-radius:6px}
+.clave div{padding:12px 0;border-bottom:1px solid #e2e2e2}
+.clave div:nth-last-child(-n+2){border-bottom:0}
+.clave dt{font-size:13px;color:var(--gris);margin-bottom:2px}
+.clave dd{margin:0;font-size:18px;font-weight:600;color:var(--texto)}
+body[data-pag=info] .calc-cab h2{display:none}
