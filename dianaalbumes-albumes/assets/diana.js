@@ -6,7 +6,12 @@
    - Copias y fotoacabados: aparte, con subida de muchas fotos a la vez y número de copias por foto.
    - Taller en móvil: opciones plegadas una a una, modelos en tira horizontal y barra fija con precio y botón.
    - Se mantiene: el Taller, el mosaico limitado de materiales con «ver todos», el registro básico (facturación en la
-     primera compra) y el envío de archivos por FTP o WeTransfer. */
+     primera compra) y el envío de archivos por FTP o WeTransfer.
+   v3 (15-dic-2026), con lo hablado con Raúl (gerente) el 15-dic:
+   - Materiales de cerca: al pinchar un material se ve en grande justo debajo (como el zoom de su web) y, tocándolo, a pantalla
+     completa con lupa (la foto de «Ver detalle» de su web). También con la lupa de cada material.
+   - Imagen y texto para la tapa en los mismos álbumes que hoy lo piden en dianaalbumes.es (JPG, PNG, PDF o PSD).
+   - Fotoacabados: plantilla para descargar junto a la subida, y PSD admitido con sus capas. */
 (function () {
   'use strict';
   var D = document, CLAVE = 'cesta-dianaalbumes-v2', K_NIVEL = 'dn-nivel', K_CUENTA = 'dn-cuenta', K_FACT = 'dn-facturacion';
@@ -226,6 +231,11 @@
       panel.addEventListener('click', function (e) {
         if (e.target === panel || e.target.closest('[data-cerrar]')) return cerrarPanel();
         var f = e.target.closest('[data-f]'); if (f) { $$('[data-f]', panel).forEach(function (b) { b.setAttribute('aria-pressed', b === f ? 'true' : 'false'); }); filtrar(); return; }
+        var z = e.target.closest('[data-zoom]');
+        if (z) {
+          var vis = $$('[data-swi]:not([hidden]) [data-m]', panel).map(function (b) { return +b.dataset.m; }), ya = $('[data-m][aria-pressed="true"]', panel);
+          return abrirZoom(vis, +z.dataset.zoom, function (i) { var b = $('[data-m="' + i + '"]', panel); if (b) b.click(); }, ya ? +ya.dataset.m : null);
+        }
         var m = e.target.closest('[data-m]'); if (m) { $$('[data-m]', panel).forEach(function (b) { b.setAttribute('aria-pressed', b === m ? 'true' : 'false'); }); if (panelCb) panelCb(+m.dataset.m); }
       });
       $('.dn-buscar', panel).addEventListener('input', filtrar);
@@ -233,7 +243,7 @@
     $('#dnPanTit', panel).textContent = titulo;
     var fams = []; ids.forEach(function (i) { var f = familia(MAT[i].n); if (fams.indexOf(f) < 0) fams.push(f); });
     $('[data-fam]', panel).innerHTML = '<button type="button" data-f="" aria-pressed="true">Todos</button>' + fams.map(function (f) { return '<button type="button" data-f="' + esc(f) + '" aria-pressed="false">' + esc(f) + '</button>'; }).join('');
-    $('[data-lista]', panel).innerHTML = ids.map(function (i) { return '<button type="button" data-m="' + i + '" data-nom="' + esc(MAT[i].n.toLowerCase()) + '" data-fa="' + esc(familia(MAT[i].n)) + '" aria-pressed="' + (i === elegido) + '"><img src="' + RAIZ + MAT[i].i + '" alt="" loading="lazy" width="140" height="140"><span>' + esc(MAT[i].n) + '</span></button>'; }).join('');
+    $('[data-lista]', panel).innerHTML = ids.map(function (i) { return '<div class="dn-swi" data-swi data-nom="' + esc(MAT[i].n.toLowerCase()) + '" data-fa="' + esc(familia(MAT[i].n)) + '"><button type="button" data-m="' + i + '" aria-pressed="' + (i === elegido) + '"><img src="' + RAIZ + MAT[i].i + '" alt="" loading="lazy" width="140" height="140"><span>' + esc(MAT[i].n) + '</span></button>' + lupaHtml(i) + '</div>'; }).join('');
     $('.dn-buscar', panel).value = '';
     panelCb = cb; filtrar();
     panel.hidden = false; D.body.style.overflow = 'hidden';
@@ -241,10 +251,72 @@
   }
   function filtrar() {
     var q = $('.dn-buscar', panel).value.toLowerCase().trim(), f = ($('[data-f][aria-pressed="true"]', panel) || {}).dataset || {}, n = 0;
-    $$('[data-m]', panel).forEach(function (b) { var ok = (!q || b.dataset.nom.indexOf(q) >= 0) && (!f.f || b.dataset.fa === f.f); b.hidden = !ok; if (ok) n++; });
+    $$('[data-swi]', panel).forEach(function (b) { var ok = (!q || b.dataset.nom.indexOf(q) >= 0) && (!f.f || b.dataset.fa === f.f); b.hidden = !ok; if (ok) n++; });
     $('[data-n]', panel).textContent = n + (n === 1 ? ' material' : ' materiales');
   }
   function cerrarPanel() { panel.hidden = true; D.body.style.overflow = ''; }
+
+  /* ── Materiales de cerca (15-dic, Raúl): la foto grande del material, como su «Ver detalle», con lupa ── */
+  var LUPA = '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.6"/><path d="M12.7 12.7L17.5 17.5M8.5 6.2v4.6M6.2 8.5h4.6"/></svg>';
+  var MATPOS = {}; MAT.forEach(function (m, i) { MATPOS[m.i] = i; });
+  function grande(i) { return RAIZ + MAT[i].i.replace('assets/m/', 'assets/mz/'); }
+  function lupaHtml(i) { return '<button type="button" class="dn-lupa" data-zoom="' + i + '" aria-label="Ver ' + esc(MAT[i].n) + ' de cerca" title="Ver de cerca">' + LUPA + '</button>'; }
+  var zoomC = null, zst = { ids: [], pos: 0, cb: null, elegido: null }, zoomFoco = null;
+  function cerrarZoom() { zoomC.hidden = true; if (!$$('.dn-capa').some(function (x) { return !x.hidden; })) D.body.style.overflow = ''; if (zoomFoco && zoomFoco.focus) zoomFoco.focus(); }
+  function pintaZoom() {
+    var i = zst.ids[zst.pos], img = $('[data-zi]', zoomC), f = $('[data-zf]', zoomC), b = $('[data-zelegir]', zoomC);
+    f.classList.remove('dn-cerca'); img.style.transformOrigin = '50% 50%';
+    $('#dnZoomTit', zoomC).textContent = MAT[i].n;
+    $('[data-zn]', zoomC).textContent = zst.ids.length > 1 ? 'Material ' + (zst.pos + 1) + ' de ' + zst.ids.length : 'Material';
+    $$('[data-zp]', zoomC).forEach(function (x) { x.hidden = zst.ids.length < 2; });
+    img.src = RAIZ + MAT[i].i; img.alt = MAT[i].n;
+    var pre = new Image(); pre.onload = function () { if (zst.ids[zst.pos] === i) img.src = pre.src; }; pre.src = grande(i);
+    if (zst.ids.length > 1) { var sig = new Image(); sig.src = grande(zst.ids[(zst.pos + 1) % zst.ids.length]); }
+    b.hidden = !zst.cb; var ya = i === zst.elegido; b.textContent = ya ? 'Elegido' : 'Elegir este material'; b.disabled = ya;
+  }
+  function abrirZoom(ids, i, cb, elegido) {
+    if (!zoomC) {
+      zoomC = D.createElement('div'); zoomC.className = 'dn-capa dn-capa--centro dn-capa--zoom'; zoomC.hidden = true;
+      zoomC.innerHTML = '<div class="dn-zoom" role="dialog" aria-modal="true" aria-labelledby="dnZoomTit">' +
+        '<div class="dn-zoom__cab"><div><span class="dn-eti" data-zn></span><h3 id="dnZoomTit"></h3></div><button type="button" class="dn-x" data-zcerrar aria-label="Cerrar">&times;</button></div>' +
+        '<div class="dn-zoom__foto" data-zf><img alt="" data-zi draggable="false">' +
+        '<button type="button" class="dn-zoom__flecha dn-zoom__flecha--ant" data-zp="-1" aria-label="Material anterior">&#8249;</button><button type="button" class="dn-zoom__flecha dn-zoom__flecha--sig" data-zp="1" aria-label="Material siguiente">&#8250;</button></div>' +
+        '<div class="dn-zoom__pie"><span class="dn-nota">Toca la foto para acercarla y muévete por ella.</span><button type="button" class="dn-btn dn-btn--cobre" data-zelegir>Elegir este material</button></div></div>';
+      D.body.appendChild(zoomC);
+      var f = $('[data-zf]', zoomC), img = $('[data-zi]', zoomC), toque = null;
+      var origen = function (e) { var r = f.getBoundingClientRect(); img.style.transformOrigin = Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100)) + '% ' + Math.min(100, Math.max(0, (e.clientY - r.top) / r.height * 100)) + '%'; };
+      var paso = function (d) { zst.pos = (zst.pos + d + zst.ids.length) % zst.ids.length; pintaZoom(); };
+      zoomC.addEventListener('click', function (e) {
+        if (e.target === zoomC || e.target.closest('[data-zcerrar]')) return cerrarZoom();
+        var p = e.target.closest('[data-zp]'); if (p) return paso(+p.dataset.zp);
+        if (e.target.closest('[data-zelegir]') && zst.cb) { var i = zst.ids[zst.pos]; zst.cb(i); zst.elegido = i; return cerrarZoom(); }
+      });
+      f.addEventListener('pointerdown', function (e) { if (e.target.closest('[data-zp]')) return; toque = { x: e.clientX, y: e.clientY, mov: false }; });
+      f.addEventListener('pointermove', function (e) {
+        if (!f.classList.contains('dn-cerca') || (e.pointerType !== 'mouse' && !toque)) return;
+        if (toque && Math.abs(e.clientX - toque.x) + Math.abs(e.clientY - toque.y) > 8) toque.mov = true;
+        origen(e);
+      });
+      f.addEventListener('pointerup', function (e) { var t = toque; toque = null; if (!t || e.target.closest('[data-zp]') || (t.mov && f.classList.contains('dn-cerca'))) return; origen(e); f.classList.toggle('dn-cerca'); });
+      f.addEventListener('pointercancel', function () { toque = null; });
+      D.addEventListener('keydown', function (e) {
+        if (!zoomC || zoomC.hidden) return;
+        if (e.key === 'Escape') { e.stopPropagation(); return cerrarZoom(); }
+        if (zst.ids.length > 1 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); paso(e.key === 'ArrowLeft' ? -1 : 1); }
+      }, true);
+    }
+    zst = { ids: ids.length ? ids : [i], pos: 0, cb: cb || null, elegido: elegido == null ? null : elegido };
+    zst.pos = Math.max(0, zst.ids.indexOf(i));
+    zoomFoco = D.activeElement; pintaZoom();
+    zoomC.hidden = false; D.body.style.overflow = 'hidden';
+    setTimeout(function () { $('[data-zcerrar]', zoomC).focus(); }, 60);
+  }
+  /* el mosaico de materiales de la portada también se puede mirar de cerca */
+  $$('.dn-mat__pista').forEach(function (pista) {
+    var ids = []; $$('.dn-mat__m img', pista).forEach(function (im) { var i = MATPOS[im.getAttribute('src')]; if (i != null && ids.indexOf(i) < 0) ids.push(i); });
+    pista.addEventListener('click', function (e) { var m = e.target.closest('.dn-mat__m'); if (!m) return; var i = MATPOS[$('img', m).getAttribute('src')]; if (i != null) abrirZoom(ids, i); });
+    $$('.dn-mat__m', pista).forEach(function (m) { m.classList.add('dn-mat__m--zoom'); });
+  });
 
   /* ── Configurador (ficha y Taller). En móvil, cada opción es una fila plegable ── */
   function Config(cont, P, alCambiar) {
@@ -255,6 +327,7 @@
     var h = '';
     P.mats.forEach(function (g, k) {
       h += '<div class="dn-grupo" data-g="' + k + '">' + cab(g.t, 'data-sel', 'Elige un material') + '<div class="dn-grupo__cuerpo"><div class="dn-sw" data-dest></div>' +
+        '<button type="button" class="dn-matg" data-mg hidden><img alt="" data-mg-img><span class="dn-matg__txt"><b data-mg-nom></b><small>Tócalo para verlo aún más de cerca</small></span><span class="dn-matg__lupa" aria-hidden="true">' + LUPA + '</span></button>' +
         (g.ids.length > 12 ? '<button type="button" class="dn-todos" data-todos>Ver los ' + g.ids.length + ' materiales posibles</button>' : '') + '</div></div>';
     });
     P.ops.forEach(function (g, k) {
@@ -263,6 +336,12 @@
     });
     if (P.orientaciones.length > 1) h += '<div class="dn-grupo">' + cab('Orientación', 'data-ori-sel', 'Elige una') + '<div class="dn-grupo__cuerpo"><div class="dn-op" data-ori>' + P.orientaciones.map(function (t) { return '<button type="button" aria-pressed="false" data-v="' + esc(t) + '">' + esc(t.charAt(0).toUpperCase() + t.slice(1)) + '</button>'; }).join('') + '</div><p class="dn-nota">Para tamaños diferentes, contacta con Diana Álbumes.</p></div></div>';
     if (P.lienzos) h += '<div class="dn-grupo" data-hecho>' + cab('Lienzos', 'data-lz-sel', String(P.lienzos[0])) + '<div class="dn-grupo__cuerpo"><div class="dn-lienzos"><input type="range" min="' + P.lienzos[0] + '" max="' + P.lienzos[1] + '" step="1" value="' + P.lienzos[0] + '" aria-label="Número de lienzos" data-lz><output data-lz-v>' + P.lienzos[0] + '</output></div><p class="dn-nota">De ' + P.lienzos[0] + ' a ' + P.lienzos[1] + ' lienzos.</p></div></div>';
+    var TP = (window.DN_TAPA || {})[P.slug] || 0;
+    if (TP & 1) h += '<div class="dn-grupo" data-hecho>' + cab('Imagen para la tapa', 'data-ti-sel', 'Opcional') + '<div class="dn-grupo__cuerpo"><div class="dn-tapa">' +
+      '<label class="dn-tapa__sube" data-ti-sube><input type="file" accept="image/jpeg,image/png,image/gif,image/tiff,application/pdf,.jpg,.jpeg,.png,.gif,.tif,.tiff,.pdf,.psd" data-ti hidden><span class="dn-btn dn-btn--claro">Subir la imagen</span></label>' +
+      '<div class="dn-tapa__ver" data-ti-ver hidden><span class="dn-tapa__mini"><img alt="" data-ti-img hidden><span class="dn-foto__ext" data-ti-ext></span></span><b data-ti-nom></b><button type="button" class="dn-quitar" data-ti-x>Quitar</button></div></div>' +
+      '<p class="dn-nota">La foto que va en la tapa. JPG, PNG, PDF o PSD. Si aún no la tienes, la mandas después con los archivos del pedido.</p></div></div>';
+    if (TP & 2) h += '<div class="dn-grupo" data-hecho>' + cab('Texto para la tapa', 'data-tt-sel', 'Opcional') + '<div class="dn-grupo__cuerpo"><input class="dn-tapa__txt" type="text" maxlength="60" placeholder="Por ejemplo: Ana y Jon · 12.09.2026" aria-label="Texto para la tapa" data-tt><p class="dn-nota">El texto que llevará la tapa, tal cual lo escribas.</p></div></div>';
     if (P.papeles.length) h += '<div class="dn-grupo">' + cab('Papel', 'data-pap-sel', 'Elige el papel') + '<div class="dn-grupo__cuerpo"><div class="dn-op" data-pap>' + P.papeles.map(function (t) { return '<button type="button" aria-pressed="false" data-v="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div></div></div>';
     cont.innerHTML = h;
     var gs = $$('.dn-grupo', cont);
@@ -280,14 +359,25 @@
     function pintaSw(k) {
       var g = P.mats[k], box = $('[data-g="' + k + '"]', cont), sel = st.mat[k];
       var vis = g.ids.slice(0, 12); if (sel != null && vis.indexOf(sel) < 0) vis = [sel].concat(vis.slice(0, 11));
-      $('[data-dest]', box).innerHTML = vis.map(function (i) { return '<button type="button" data-m="' + i + '" aria-pressed="' + (i === sel) + '" title="' + esc(MAT[i].n) + '" aria-label="' + esc(MAT[i].n) + '"><img src="' + RAIZ + MAT[i].i + '" alt="" loading="lazy" width="120" height="120"></button>'; }).join('');
+      $('[data-dest]', box).innerHTML = vis.map(function (i) { return '<div class="dn-swi"><button type="button" data-m="' + i + '" aria-pressed="' + (i === sel) + '" title="' + esc(MAT[i].n) + '" aria-label="' + esc(MAT[i].n) + '"><img src="' + RAIZ + MAT[i].i + '" alt="" loading="lazy" width="120" height="120"></button>' + lupaHtml(i) + '</div>'; }).join('');
       $('[data-sel]', box).textContent = sel != null ? MAT[sel].n : 'Elige un material';
+      var mg = $('[data-mg]', box); mg.hidden = sel == null;
+      if (sel != null && mg.dataset.m !== String(sel)) {
+        var mi = $('[data-mg-img]', box), ch = new Image(); mg.dataset.m = sel; mi.src = RAIZ + MAT[sel].i;
+        ch.onload = function () { if (mg.dataset.m === String(sel)) mi.src = ch.src; }; ch.src = grande(sel);
+        $('[data-mg-nom]', box).textContent = MAT[sel].n; mg.setAttribute('aria-label', 'Ver ' + MAT[sel].n + ' de cerca');
+      }
       if (sel != null) box.setAttribute('data-hecho', '');
     }
     P.mats.forEach(function (g, k) { pintaSw(k); });
     cont.addEventListener('click', function (e) {
       var c = e.target.closest('.dn-grupo__cab'), b, g;
       if (c) { g = c.parentNode; return abre(c.getAttribute('aria-expanded') === 'true' ? null : g, true); }
+      var mgb = e.target.closest('[data-mg]');
+      if (mgb) { var kg = +mgb.closest('[data-g]').dataset.g; return abrirZoom(P.mats[kg].ids, st.mat[kg], function (i) { st.mat[kg] = i; pintaSw(kg); cambio(); }, st.mat[kg]); }
+      var z = e.target.closest('[data-zoom]');
+      if (z) { var kz = +z.closest('[data-g]').dataset.g; return abrirZoom(P.mats[kz].ids, +z.dataset.zoom, function (i) { st.mat[kz] = i; pintaSw(kz); cambio(); }, st.mat[kz]); }
+      if (e.target.closest('[data-ti-x]')) { st.tapaImg = null; var ti = $('[data-ti]', cont); ti.value = ''; pintaTapa(null); return cambio(); }
       var m = e.target.closest('[data-m]');
       if (m) { var k = +m.closest('[data-g]').dataset.g; st.mat[k] = +m.dataset.m; pintaSw(k); return cambio(); }
       var t = e.target.closest('[data-todos]');
@@ -296,6 +386,20 @@
       if ((b = e.target.closest('[data-ori] button'))) { st.ori = b.dataset.v; marca(b); $('[data-ori-sel]', cont).textContent = b.textContent; return hecho(b); }
       if ((b = e.target.closest('[data-pap] button'))) { st.papel = b.dataset.v; marca(b); $('[data-pap-sel]', cont).textContent = st.papel; return hecho(b); }
     });
+    function pintaTapa(file) {
+      var ver = $('[data-ti-ver]', cont), im = $('[data-ti-img]', cont), ex = $('[data-ti-ext]', cont), sel = $('[data-ti-sel]', cont);
+      if (im.dataset.url) { URL.revokeObjectURL(im.dataset.url); im.dataset.url = ''; }
+      $('[data-ti-sube]', cont).hidden = !!file; ver.hidden = !file; sel.textContent = file ? file.name : 'Opcional';
+      if (!file) return;
+      $('[data-ti-nom]', cont).textContent = file.name;
+      var foto = /^image\/(jpeg|png|gif|webp)$/.test(file.type);
+      im.hidden = !foto; ex.hidden = foto; ex.textContent = (file.name.split('.').pop() || '').toUpperCase().slice(0, 4);
+      if (foto) { im.dataset.url = URL.createObjectURL(file); im.src = im.dataset.url; }
+    }
+    var ti = $('[data-ti]', cont);
+    if (ti) ti.addEventListener('change', function () { var file = ti.files && ti.files[0]; if (!file) return; st.tapaImg = file.name; pintaTapa(file); cambio(); });
+    var tt = $('[data-tt]', cont);
+    if (tt) tt.addEventListener('input', function () { st.tapaTxt = tt.value.trim(); $('[data-tt-sel]', cont).textContent = st.tapaTxt ? '«' + st.tapaTxt + '»' : 'Opcional'; cambio(); });
     var lz = $('[data-lz]', cont);
     if (lz) lz.addEventListener('input', function () { st.lienzos = +lz.value; $('[data-lz-v]', cont).textContent = lz.value; $('[data-lz-sel]', cont).textContent = lz.value; cambio(); });
     function marca(b) { $$('button', b.parentNode).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }
@@ -310,6 +414,7 @@
         P.ops.forEach(function (g, k) { if (st.op[k] != null) p.push(g.t.replace(' (cm)', '') + ': ' + st.op[k]); });
         if (st.ori) p.push(st.ori);
         if (P.lienzos) p.push(st.lienzos + ' lienzos'); if (st.papel) p.push('papel ' + st.papel.toLowerCase());
+        if (st.tapaImg) p.push('imagen para la tapa: ' + st.tapaImg); if (st.tapaTxt) p.push('texto para la tapa: «' + st.tapaTxt + '»');
         return p;
       },
       falta: function () {
@@ -327,6 +432,8 @@
         if (P.orientaciones.length > 1) r.push(['Orientación', st.ori || '·']);
         if (P.lienzos) r.push(['Lienzos', String(st.lienzos)]);
         if (P.papeles.length) r.push(['Papel', st.papel || '·']);
+        if (TP & 1) r.push(['Imagen tapa', st.tapaImg || 'Sin subir']);
+        if (TP & 2) r.push(['Texto tapa', st.tapaTxt ? '«' + st.tapaTxt + '»' : '·']);
         return r;
       }
     };
@@ -348,7 +455,7 @@
       '<div class="dn-lab__ops" data-ops></div></div>' +
       '<div class="dn-lab__zona" data-zona><svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="9" width="30" height="24" rx="2"/><circle cx="14" cy="17" r="3"/><path d="M5 29l9-8 7 6 5-4 9 7"/></svg>' +
       '<b>Arrastra aquí tus fotos</b><span>o</span><button type="button" class="dn-btn dn-btn--claro" data-examinar>Examinar…</button>' +
-      '<small>Puedes elegir todas las fotos del pedido de una vez (100, 150 o las que sean). JPG a 254 ppp, perfil Adobe RGB.</small>' +
+      '<small data-zona-txt></small>' +
       '<input type="file" multiple accept="image/jpeg,image/png,image/tiff,image/webp,.psd" hidden data-input></div>' +
       '<div class="dn-lab__barra" data-barra hidden><span class="dn-lab__n" data-cuenta></span>' +
       '<div class="dn-lab__todas"><span data-apl-txt><span class="dn-largo">Copias de cada foto</span><span class="dn-corto">Copias</span></span><div class="dn-cant-c"><button type="button" data-d="-1" aria-label="Menos">−</button><span data-def>1</span><button type="button" data-d="1" aria-label="Más">+</button></div><button type="button" class="dn-lab__apl" data-aplicar>Aplicar a todas</button></div>' +
@@ -380,8 +487,10 @@
         h += '<div class="dn-grupo dn-grupo--abierto"><div class="dn-lab__cab"><b>Tamaño</b><span>' + (st.tam ? esc(st.tam) + ' cm' : 'Elige el tamaño') + '</span></div><div class="dn-op dn-op--precio">' + st.prod.tamanos.map(function (t) {
           var p = precioDe(st.prod.slug, { 0: t });
           return '<button type="button" data-tam="' + esc(t) + '" aria-pressed="' + (st.tam === t) + '">' + esc(t) + (p ? '<small>' + eur(neto(p.v)) + '</small>' : '') + '</button>';
-        }).join('') + '</div><p class="dn-nota">Si el modelo tiene plantilla, súbelo ya montado en ella (PSD o JPG).</p></div>';
+        }).join('') + '</div></div>';
+        h += '<div class="dn-lab__plantilla">' + (st.prod.plantilla ? '<a class="dn-btn dn-btn--claro" href="' + esc(st.prod.plantilla) + '" download>Descargar la plantilla</a><p class="dn-nota">Monta la foto en la plantilla y súbela aquí en <b>PSD, con sus capas</b>, o en JPG.</p>' : '<p class="dn-nota">Se admiten <b>PSD con sus capas</b>, TIFF y JPG.</p>') + '</div>';
       }
+      $('[data-zona-txt]', cont).textContent = st.prod.k === 'copias' ? 'Puedes elegir todas las fotos del pedido de una vez (100, 150 o las que sean). JPG a 254 ppp, perfil Adobe RGB.' : 'JPG, TIFF o PSD. Los PSD se suben tal cual, con sus capas, sin pasar por WeTransfer.';
       $('[data-ops]', cont).innerHTML = h;
       if (!enFicha) { var tit = $('[data-lab-tit]'); if (tit) tit.textContent = st.prod.k === 'copias' ? 'Copias' : st.prod.nombre; }
       totales();

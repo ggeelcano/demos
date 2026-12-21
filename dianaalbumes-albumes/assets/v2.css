@@ -272,3 +272,72 @@
   .dn-barra .dn-btn{padding:13px 16px}
 }
 .gg-ficha-precio .dn-pr small,.dn-resumen__precio .dn-pr small{margin-left:0}
+
+/* ── v3 (15-dic-2026, llamada con Raúl) ── */
+/* Materiales de cerca: lupa en cada material y foto grande con zoom */
+.dn-swi{position:relative;min-width:0}
+.dn-swi > button[data-m]{width:100%;display:block}
+.dn-sw .dn-swi .dn-lupa{position:absolute;right:3px;bottom:3px;left:auto;top:auto;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.95);color:var(--cafe);box-shadow:0 1px 5px rgba(0,0,0,.28);display:grid;place-items:center;cursor:zoom-in;aspect-ratio:auto;transform:none;visibility:hidden;z-index:1}
+/* con dedo, la lupa taparía el centro de las muestras pequeñas: ahí el zoom se abre desde el material en grande de debajo */
+@media (hover:hover) and (pointer:fine){.dn-sw .dn-swi:hover .dn-lupa,.dn-sw .dn-swi:has(> [aria-pressed="true"]) .dn-lupa{visibility:visible}}
+.dn-sw .dn-swi .dn-lupa:focus-visible{visibility:visible}
+.dn-sw .dn-swi .dn-lupa svg{width:13px;height:13px}
+.dn-sw .dn-swi .dn-lupa:hover{background:#fff;color:var(--cobre);transform:none}
+.dn-panel__cuerpo .dn-sw .dn-swi .dn-lupa{visibility:visible;left:6px;top:6px;right:auto;bottom:auto;width:30px;height:30px}
+.dn-mat__m--zoom{cursor:zoom-in;position:relative}
+.dn-mat__m--zoom::after{content:"";position:absolute;right:14px;top:14px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.95) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%233a2e26' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='5.6'/%3E%3Cpath d='M12.7 12.7L17.5 17.5M8.5 6.2v4.6M6.2 8.5h4.6'/%3E%3C/svg%3E") center/15px no-repeat;box-shadow:0 1px 5px rgba(0,0,0,.28);opacity:0;transition:opacity .2s}
+.dn-mat__m--zoom:hover::after{opacity:1}
+.dn-capa--zoom{z-index:9100}
+.dn-zoom{position:relative;width:min(720px,100%);max-height:calc(100dvh - 32px);background:var(--papel);display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:dn-sube .3s cubic-bezier(.2,.7,.2,1)}
+.dn-zoom__cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 14px}
+.dn-zoom__cab h3{font-size:30px;line-height:1.05;margin-top:4px}
+.dn-zoom__foto{position:relative;overflow:hidden;background:#1d1815;aspect-ratio:1;max-height:calc(100dvh - 220px);cursor:zoom-in;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.dn-zoom__foto img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .25s ease;-webkit-user-drag:none;pointer-events:none}
+.dn-zoom__foto.dn-cerca{cursor:zoom-out;touch-action:none}
+.dn-zoom__foto.dn-cerca img{transform:scale(2.6)}
+.dn-zoom__flecha{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--cafe);font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:0 0 3px;transition:opacity .2s}
+.dn-zoom__flecha--ant{left:10px}.dn-zoom__flecha--sig{right:10px}
+.dn-zoom__flecha[hidden]{display:none}
+.dn-zoom__foto.dn-cerca .dn-zoom__flecha{opacity:0;pointer-events:none}
+.dn-zoom__pie{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;padding:14px 20px 16px;flex-wrap:wrap}
+.dn-zoom__pie .dn-nota{margin:0;flex:1 1 220px}
+.dn-zoom__pie .dn-btn{flex:none}
+.dn-zoom__pie .dn-btn[hidden]{display:none}
+.dn-zoom__pie .dn-btn:disabled{opacity:.55;cursor:default}
+@media(max-width:640px){
+  .dn-capa--zoom{padding:0;align-items:stretch}
+  .dn-zoom{width:100%;height:100%;max-height:none}
+  .dn-zoom__cab{padding:14px 16px 10px}
+  .dn-zoom__cab h3{font-size:24px}
+  .dn-zoom__foto{aspect-ratio:auto;flex:1;min-height:0;max-height:none}
+  .dn-zoom__pie{padding:12px 16px calc(14px + env(safe-area-inset-bottom))}
+  .dn-zoom__pie .dn-btn{width:100%}
+}
+/* Imagen y texto para la tapa */
+.dn-tapa{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+.dn-tapa__sube{cursor:pointer;display:inline-flex}
+.dn-tapa__sube[hidden],.dn-tapa__ver[hidden]{display:none}
+.dn-tapa__ver{display:flex;align-items:center;gap:12px;min-width:0;max-width:100%}
+.dn-tapa__mini{position:relative;width:56px;height:56px;flex:0 0 56px;background:var(--lamina);box-shadow:0 0 0 1px var(--hilo);overflow:hidden}
+.dn-tapa__mini img{width:100%;height:100%;object-fit:cover;display:block}
+.dn-tapa__mini img[hidden],.dn-tapa__mini .dn-foto__ext[hidden]{display:none}
+.dn-tapa__ver b{font-weight:500;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dn-tapa__ver .dn-quitar{flex:none}
+.dn-tapa__txt{width:100%;font:16px var(--f-texto);padding:12px 14px;border:1px solid var(--hilo);background:var(--lamina);color:var(--cafe);border-radius:2px}
+.dn-tapa__txt:focus{outline:2px solid var(--cobre);outline-offset:1px}
+/* Fotoacabados: plantilla junto a la subida */
+.dn-lab__plantilla{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:14px}
+.dn-lab__plantilla .dn-btn{flex:none}
+.dn-lab__plantilla .dn-nota{margin:0;flex:1 1 220px}
+/* Material elegido en grande, justo debajo de las muestras (lo que en su web es «le pinchas y te hace un zoom») */
+.dn-matg{position:relative;display:block;width:100%;height:170px;margin-top:12px;padding:0;border:0;overflow:hidden;cursor:zoom-in;background:#1d1815;box-shadow:0 0 0 1px var(--hilo);text-align:left;animation:dn-matg .35s ease}
+.dn-matg[hidden]{display:none}
+.dn-matg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.dn-matg:hover img{transform:scale(1.06)}
+.dn-matg__txt{position:absolute;left:0;right:0;bottom:0;padding:30px 60px 12px 16px;background:linear-gradient(rgba(29,24,21,0),rgba(29,24,21,.72));color:#fff;display:flex;flex-direction:column;gap:2px}
+.dn-matg__txt b{font:400 22px/1.1 var(--f-titulo);letter-spacing:.01em}
+.dn-matg__txt small{font:12px var(--f-texto);opacity:.88}
+.dn-matg__lupa{position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--cafe);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.dn-matg__lupa svg{width:18px;height:18px}
+@keyframes dn-matg{from{opacity:0}}
+@media(max-width:640px){.dn-matg{height:140px}.dn-matg__txt b{font-size:19px}}
