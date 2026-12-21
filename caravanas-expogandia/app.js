@@ -133,7 +133,7 @@
       $('.cabe-n', cab).textContent = r.length === 0 ? 'Ahora mismo no hay ninguno tan pequeño' : r.length === 1 ? 'Cabe 1 vehículo' : `Caben ${r.length} de ${con.length} vehículos`;
       if (!act || !tocado || (r.length && !dentro(act))) act = r[0] || [...con].sort((a, b) => Math.max(0, a.L - L) + Math.max(0, a.H - H) - Math.max(0, b.L - L) - Math.max(0, b.H - H))[0];
       const foco = document.activeElement && document.activeElement.closest('.cabe-l') ? act.id : 0;
-      ul.innerHTML = r.map(v => `<li><button type="button" data-id="${v.id}" aria-pressed="${v === act}"><img src="${RAIZ}img/v/${v.id}-1.webp" alt="" loading="lazy" width="76" height="57"><span><b>${nom(v)}</b><small>${m(v.L)} de largo${v.precio ? ', ' + eur(v.precio) : ''}</small></span></button></li>`).join('');
+      ul.innerHTML = r.map(v => `<li><button type="button" data-id="${v.id}" aria-pressed="${v === act}"><img src="${RAIZ}img/e/${v.id}.webp" alt="" loading="lazy" width="96" height="64"><span><b>${nom(v)}</b><small>${m(v.L)} de largo${v.precio ? ', ' + eur(v.precio) : ''}</small></span></button></li>`).join('');
       ul.hidden = !r.length;
       const at = $('#ver-caben'); at.hidden = !r.length; at.href = `${RAIZ}vehiculos.html?largo=${L}&alto=${H}&orden=largo`; at.textContent = r.length === 1 ? 'Ver el que cabe' : `Ver los ${r.length} que caben`;
       if (foco) { const b = $(`[data-id="${foco}"]`, ul); if (b) b.focus({ preventScroll: true }); }
@@ -157,7 +157,7 @@
     let x0 = null; luz.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
     luz.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 45) pon(i + (d < 0 ? 1 : -1)); });
     const mas = $('#mas-fotos'); if (mas) mas.addEventListener('click', () => { bs.forEach(b => b.hidden = false); mas.hidden = true; });
-    const n = $('.gal-n'); if (n) gal.addEventListener('scroll', () => { n.textContent = `Foto ${Math.round(gal.scrollLeft / gal.clientWidth) + 1} de ${bs.length}`; }, { passive: true });
+    const n = $('.gal-n'); if (n) gal.addEventListener('scroll', () => { n.textContent = `Foto ${(gal.scrollLeft + gal.clientWidth >= gal.scrollWidth - 4 ? bs.length : Math.max(1, 1 + bs.findIndex(b => b.offsetLeft - gal.offsetLeft + b.offsetWidth / 2 > gal.scrollLeft)))} de ${bs.length}`; }, { passive: true });
   }
 
   /* ¿la llevas con tu coche? */
@@ -203,7 +203,7 @@
       const L = sel.map(i => V.find(v => v.id === i));
       if (L.length < 1) { tc.innerHTML = `<div class="vacio"><h2 style="font-size:24px;margin-bottom:8px">No has elegido ningún vehículo</h2><p>Marca «Comparar» en dos o tres del listado y los verás aquí uno al lado del otro.</p><a class="b b-ama" href="vehiculos.html">Ver los vehículos</a></div>`; return; }
       const fil = (n, g, mejor) => { const vals = L.map(g); let ix = []; if (mejor && L.length > 1) { const nu = L.map(mejor); const ok = nu.filter(x => x > 0); if (ok.length > 1) { const mi = Math.min(...ok); if (nu.some(x => x > 0 && x !== mi)) ix = nu.map(x => x === mi); } } return vals.some(x => x) ? `<tr><th scope="row">${n}</th>${vals.map((x, k) => `<td class="${ix[k] ? 'mej' : ''}">${x || '-'}</td>`).join('')}</tr>` : ''; };
-      tc.innerHTML = `<div class="tcw" tabindex="0" role="region" aria-label="Tabla comparativa"><table class="tc"><thead><tr><th style="width:200px"><span class="oculto">Dato</span></th>${L.map(v => `<td><img src="img/v/${v.id}-1.webp" alt="${v.marca} ${v.modelo}"><a href="v/${v.slug}.html" style="font-size:20px">${v.marca} ${v.modelo}</a><br><span class="nota">${v.variante}</span></td>`).join('')}</tr></thead><tbody>` +
+      tc.innerHTML = `<div class="tcw" tabindex="0" role="region" aria-label="Tabla comparativa"><table class="tc"><thead><tr><th style="width:200px"><span class="oculto">Dato</span></th>${L.map(v => `<td><img src="img/e/${v.id}.webp" width="1200" height="900" alt="${v.marca} ${v.modelo}"><a href="v/${v.slug}.html" style="font-size:20px">${v.marca} ${v.modelo}</a><br><span class="nota">${v.variante}</span></td>`).join('')}</tr></thead><tbody>` +
         fil('Precio', v => v.precio ? eur(v.precio) : 'A consultar', v => v.precio) + fil('Estado', v => ({ nueva: 'Nueva', km0: 'Km 0', ocasion: 'Ocasión', proxima: 'Próximamente', vendida: 'Vendida' })[v.estado]) +
         fil('Año', v => v.ano || '') + fil('Kilómetros', v => v.km ? v.km.toLocaleString('es-ES', { useGrouping: 'always' }) + ' km' : '', v => v.km) +
         fil('Largo', v => v.L ? m(v.L) : '', v => v.L) + fil('Ancho', v => v.A ? m(v.A) : '', v => v.A) + fil('Alto', v => v.H ? m(v.H) : '', v => v.H) +
