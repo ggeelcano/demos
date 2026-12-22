@@ -14,6 +14,7 @@ window.TIENDA={
  "whatsapp": "34635073354",
  "buscaTexto": "Busca panel, batería, inversor Deye…",
  "iva": "IVA incl.",
+ "kitInicial": 4554,
  "verMarca": true,
  "verDisp": true,
  "verSku": true,
@@ -24,8 +25,8 @@ window.TIENDA={
  },
  "avisos": [
   "Cierra el 2026 reduciendo tu factura eléctrica",
-  "Envíos a toda España",
-  "Financiación",
+  "Envío en 24/72 h desde España",
+  "Financiación disponible",
   "Precios con IVA"
  ],
  "textoEnvio": "Se calcula al pagar",
@@ -162,87 +163,45 @@ window.TIENDA={
   }
  ],
  "textosCat": {
-  "kits-solares": "Kits con inversor híbrido y batería de litio para autoconsumo y vivienda aislada, de 5 a 12 kW, con respaldo antiapagones.",
+  "kits-solares": "Kits con inversor híbrido y batería de litio para autoconsumo y vivienda aislada, de 5 a 16 kW, con respaldo antiapagones.",
   "baterias": "Baterías de litio, AGM, gel y plomo-ácido para instalaciones aisladas y de autoconsumo.",
   "inversores": "Inversores híbridos, cargadores, de onda pura y de conexión a red de las marcas líderes."
  },
  "fichaPuntos": [
   {
    "i": "camion",
-   "t": "Envíos a toda España desde stock nacional."
+   "t": "Envío en 24/72 h desde España"
   },
   {
    "i": "tarjeta",
-   "t": "Pago con tarjeta o PayPal, y opción de financiación."
+   "t": "Pago seguro con tarjeta o PayPal, y financiación disponible"
   },
   {
    "i": "persona",
-   "t": "Asesoramiento técnico sin compromiso antes de comprar."
+   "t": "Soporte técnico preventa y postventa"
   }
  ],
  "portada": [
   {
-   "tipo": "hero",
-   "img": "img/hero.jpg",
-   "titulo": "Revoluciona la energía solar con precios que sorprenden",
-   "texto": "Reduce tu factura eléctrica, protégete frente a apagones y lleva energía donde no llega la red.",
-   "botones": [
-    {
-     "t": "Ver kits solares",
-     "href": "tienda.html?c=kits-solares"
-    },
-    {
-     "t": "Todo el catálogo",
-     "href": "tienda.html"
-    }
-   ]
-  },
-  {
-   "tipo": "ventajas",
-   "col": 6,
-   "items": [
-    {
-     "i": "camion",
-     "t": "Envíos a toda España"
-    },
-    {
-     "i": "escudo",
-     "t": "Primeras marcas"
-    },
-    {
-     "i": "tarjeta",
-     "t": "Financiación"
-    },
-    {
-     "i": "persona",
-     "t": "Asesoramiento"
-    },
-    {
-     "i": "caja",
-     "t": "Stock nacional"
-    },
-    {
-     "i": "euro",
-     "t": "Precios con IVA"
-    }
-   ]
+   "tipo": "montador",
+   "titulo": "Tu instalación solar lista, fácil y segura",
+   "texto": "Elige el inversor, la batería y las placas, y verás qué kit es, lo que produce y lo que cuesta.",
+   "ayuda": "¿No sabes cuánto necesitas? <a href=\"https://generasolar.es/#calculadora\" target=\"_blank\" rel=\"noopener\">Haz el estudio en 2 minutos</a> o llámanos al <a href=\"tel:+34635073354\">635 07 33 54</a>."
   },
   {
    "tipo": "cats",
-   "titulo": "Tienda online de material fotovoltaico",
-   "sub": "Todo para tu instalación solar con las marcas líderes del sector.",
-   "centro": true,
+   "titulo": "Material fotovoltaico",
    "col": 6,
    "items": [
+    {
+     "t": "Kits solares",
+     "cat": "kits-solares",
+     "img": "img/cat-kits.jpg"
+    },
     {
      "t": "Paneles",
      "cat": "paneles-solares",
      "img": "img/cat-paneles.jpg"
-    },
-    {
-     "t": "Baterías",
-     "cat": "baterias",
-     "img": "img/cat-baterias.jpg"
     },
     {
      "t": "Inversores",
@@ -250,19 +209,19 @@ window.TIENDA={
      "img": "img/cat-inversores.jpg"
     },
     {
-     "t": "Kits solares",
-     "cat": "kits-solares",
-     "img": "img/cat-kits.jpg"
-    },
-    {
-     "t": "Generadores",
-     "cat": "generadores",
-     "img": "img/cat-generadores.jpg"
+     "t": "Baterías",
+     "cat": "baterias",
+     "img": "img/cat-baterias.jpg"
     },
     {
      "t": "Estructuras",
      "cat": "soportes-placas-solares",
      "img": "img/cat-estructuras.jpg"
+    },
+    {
+     "t": "Generadores",
+     "cat": "generadores",
+     "img": "img/cat-generadores.jpg"
     }
    ]
   },
@@ -285,47 +244,13 @@ window.TIENDA={
    "verTodoT": "Ver todo el catálogo"
   },
   {
-   "tipo": "banners",
-   "col": 2,
-   "items": [
-    {
-     "img": "img/ban-kiro-pared.jpg",
-     "alt": "KiroSolar Plus BL48 5 kW: batería de pared ultrafina, 5,12 kWh, 7 años de garantía",
-     "href": "tienda.html?q=kirosolar"
-    },
-    {
-     "img": "img/ban-eurener.jpg",
-     "alt": "Paneles Eurener Terracota TOPCon N-type de 400 W",
-     "href": "tienda.html?q=terracota"
-    }
-   ]
-  },
-  {
-   "tipo": "productos",
-   "titulo": "Kits solares completos",
-   "sub": "Tu instalación solar lista, fácil y segura.",
-   "cat": "kits-solares",
-   "orden": "precio",
-   "max": 10,
-   "fila": true,
-   "gris": true,
-   "verTodo": "tienda.html?c=kits-solares",
-   "verTodoT": "Ver todos los kits"
-  },
-  {
-   "tipo": "historia",
-   "img": "img/casa.jpg",
-   "ratio": "16/10",
-   "ante": "Encuentra tu kit solar ideal",
-   "titulo": "Elegir bien no es solo cuestión de potencia",
-   "textos": [
-    "Antes de comprar hay que saber qué uso le vas a dar a la instalación y cuál es tu consumo real. Así evitas quedarte corto o pagar de más.",
-    "Nuestro equipo técnico te ayuda a elegir los paneles, el inversor y la batería que encajan contigo. Escríbenos por WhatsApp o llámanos y lo vemos juntos."
-   ],
-   "boton": {
-    "t": "Hablar por WhatsApp",
-    "href": "https://wa.me/34635073354?text=Hola%2C%20quiero%20asesoramiento%20para%20mi%20instalaci%C3%B3n%20solar"
-   }
+   "tipo": "potencias",
+   "titulo": "Inversores híbridos Deye por potencia",
+   "sub": "Todos trabajan con baterías de 48 V.",
+   "marca": "Deye",
+   "cat": "inversores-hibridos-inversores",
+   "verTodo": "tienda.html?c=inversores-hibridos-inversores",
+   "verTodoT": "Ver todos los híbridos"
   },
   {
    "tipo": "productos",
@@ -334,17 +259,64 @@ window.TIENDA={
    "max": 10,
    "fila": true,
    "verTodo": "tienda.html?c=litio",
-   "verTodoT": "Ver todas las baterías"
+   "verTodoT": "Ver todas las baterías de litio"
   },
   {
-   "tipo": "productos",
-   "titulo": "Inversores híbridos",
-   "cat": "inversores-hibridos-inversores",
-   "max": 10,
-   "fila": true,
-   "gris": true,
-   "verTodo": "tienda.html?c=inversores-hibridos-inversores",
-   "verTodoT": "Ver todos los híbridos"
+   "tipo": "ayuda",
+   "img": "img/hero.jpg",
+   "titulo": "Elegir bien no es solo cuestión de potencia",
+   "textos": [
+    "Antes de comprar hay que saber qué uso le vas a dar a la instalación y cuál es tu consumo real. Así evitas quedarte corto o pagar de más.",
+    "Nuestro equipo técnico te ayuda a elegir los paneles, el inversor y la batería que encajan contigo."
+   ],
+   "botones": [
+    {
+     "i": "wa",
+     "t": "Escribir por WhatsApp",
+     "href": "https://wa.me/34635073354?text=Hola%2C%20quiero%20asesoramiento%20para%20mi%20instalaci%C3%B3n%20solar"
+    },
+    {
+     "i": "tel",
+     "t": "Llamar al 635 07 33 54",
+     "href": "tel:+34635073354"
+    }
+   ]
+  },
+  {
+   "tipo": "gama",
+   "titulo": "Compra por marca",
+   "items": [
+    {
+     "b": "Deye",
+     "id": 10364,
+     "d": "Inversores, baterías y kits"
+    },
+    {
+     "b": "Victron",
+     "id": 0,
+     "d": "Inversores, reguladores y cargadores"
+    },
+    {
+     "b": "KiroSolar Plus",
+     "id": 5610,
+     "d": "Baterías de litio"
+    },
+    {
+     "b": "Huawei",
+     "id": 10538,
+     "d": "Inversores y baterías LUNA"
+    },
+    {
+     "b": "Genergy",
+     "id": 0,
+     "d": "Generadores y estaciones de energía"
+    },
+    {
+     "b": "Luxpower",
+     "id": 10659,
+     "d": "Inversores y baterías"
+    }
+   ]
   }
  ],
  "info": {},
