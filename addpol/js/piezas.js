@@ -71,7 +71,7 @@ export function entorno(T,pila,E){const r=azar(77),V=T.Matrix4;
  if(E.senal){const [sx,sz,gi]=E.senal,h0=E.alto(sx,sz);const po=new T.CylinderGeometry(.03,.03,2.75,14);pila.add(po,new V().makeTranslation(sx,h0+1.375,sz),[.62,.64,.65],.45,.6);
   const tri=(R,z)=>{const s=new T.Shape(),e=.10;const pt=[0,1,2].map(k=>{const a=-Math.PI/2+k*TAU/3;return[Math.cos(a)*R,Math.sin(a)*R]});for(let k=0;k<3;k++){const A=pt[k],B=pt[(k+1)%3],C=pt[(k+2)%3];const p=[A[0]+(B[0]-A[0])*e,A[1]+(B[1]-A[1])*e],q=[B[0]+(A[0]-B[0])*e,B[1]+(A[1]-B[1])*e],t=[B[0]+(C[0]-B[0])*e,B[1]+(C[1]-B[1])*e];k?s.lineTo(...p):s.moveTo(...p);s.lineTo(...q);s.quadraticCurveTo(...B,...t);}const g=new T.ExtrudeGeometry(s,{depth:z,bevelEnabled:false,curveSegments:6});return g;};
   const m=new V().makeRotationY(gi).setPosition(sx,h0+2.32,sz);const mf=(z)=>new V().makeTranslation(0,0,z).premultiply(m);
-  pila.add(tri(.52,.006),mf(.034),[.68,.06,.07],.4,0);pila.add(tri(.345,.003),mf(.0405),[.86,.87,.87],.4,0);pila.add(tri(.50,.002),mf(.030),[.50,.52,.53],.5,.5);}
+  pila.add(tri(.52,.006),mf(.034),[.68,.06,.07],.4,0);pila.add(tri(.345,.003),mf(.0405),[.86,.87,.87],.4,0);pila.add(tri(.50,.002),mf(.030),[.80,.82,.83],.55,0);}
  // testigos numerados: tejadillo amarillo plegado. El número va aparte, con textura
  for(const t of E.testigos){const w=.27,h=.33,ab=.12;const g=new T.BufferGeometry();const y0=E.alto(t.x,t.z);
   const P=[-w/2,0,ab,w/2,0,ab,w/2,h,0,-w/2,h,0, w/2,0,-ab,-w/2,0,-ab,-w/2,h,0,w/2,h,0];g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex([0,1,2,0,2,3,4,5,6,4,6,7]);g.computeVertexNormals();

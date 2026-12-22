@@ -12,7 +12,7 @@ export async function reconstruccion(caja,op={}){
  const R=new T.WebGLRenderer({canvas:lienzo,antialias:!movil||devicePixelRatio<2,alpha:true,powerPreference:'high-performance'});
  R.setPixelRatio(Math.min(devicePixelRatio||1,movil?1.5:2));R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.NoToneMapping;R.setClearColor(0,0);
  // ---------- datos
- const [dat,...im]=await Promise.all([fetch(base+'escena.dat').then(r=>{if(!r.ok)throw Error('escena');return r.body.pipeThrough(new DecompressionStream('gzip'))}).then(s=>new Response(s).arrayBuffer()),...['a-color','a-orm','b-color','b-orm','suelo'].map(n=>imagen(base+n+'.webp'))]);
+ const [dat,...im]=await Promise.all([fetch(base+'escena.dat').then(r=>{if(!r.ok)throw Error('escena');return r.arrayBuffer()}).then(b=>{const m=new Uint8Array(b,0,2);return m[0]===31&&m[1]===139?new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():b}),...['a-color','a-orm','b-color','b-orm','suelo'].map(n=>imagen(base+n+'.webp'))]);
  const jl=new DataView(dat).getUint32(0,true),D=JSON.parse(new TextDecoder().decode(new Uint8Array(dat,4,jl))),B=new Uint8Array(dat,4+jl),E=D.E;
  E.alto=(x,z)=>z<E.bordillo||(x>E.isla[0]&&z>E.isla[1])?.13:0;const {NU,NV}=D,nV=NU*NV,luz=k=>{const v=k/255;return v*v*D.REF/D.LIB};
  const tex=(i,srgb)=>{const t=new T.Texture(i);t.flipY=false;t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=movil?4:8;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.needsUpdate=true;return t};
