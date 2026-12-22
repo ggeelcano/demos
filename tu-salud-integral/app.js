@@ -120,7 +120,7 @@
   function pintarNum() {
     const n = unidades(leer());
     $$('.ico-cesta .num').forEach(e => { e.textContent = n; e.dataset.n = n; });
-    $$('.ico-cesta').forEach(a => a.setAttribute('aria-label', `Cesta, ${n} ${n === 1 ? 'producto' : 'productos'}`));
+    $$('.ico-cesta').forEach(a => a.setAttribute('aria-label', `Carrito, ${n} ${n === 1 ? 'producto' : 'productos'}`));
   }
 
   // ---------- cabecera, menú y pie ----------
@@ -129,7 +129,7 @@
   function cabecera() {
     const avisos = (T.avisos || []).map((a, i) => `<span${i === 0 ? ' class="ver"' : ''}>${a}</span>`).join('');
     const items = T.menu.map(m => {
-      const actual = (PAG === 'tienda' && m.cat && m.cat === qs.get('c')) || (PAG === 'info' && m.info === qs.get('p')) ? ' aria-current="page"' : '';
+      const actual = (PAG === 'tienda' && m.cat && m.cat === qs.get('c')) || (PAG === 'info' && m.info === qs.get('p')) || (PAG === 'revista' && m.href === 'revista.html') || (['tienda', 'producto', 'cesta'].includes(PAG) && m.href === 'tienda.html') ? ' aria-current="page"' : '';
       if (!m.hijos) return `<li><a href="${hrefMenu(m)}"${actual}>${esc(m.t)}</a></li>`;
       return `<li class="tiene"><a href="${hrefMenu(m)}"${actual}>${esc(m.t)}</a><ul class="sub">${m.hijos.map(h => `<li><a href="${hrefMenu(h)}">${esc(h.t)}</a></li>`).join('')}</ul></li>`;
     }).join('');
@@ -147,21 +147,25 @@
       </div></div>` : '';
     const cajonNav = IX ? `<p class="cajon-tit">${esc(IX.tituloCajon || 'Categorías')}</p><ul class="cajon-fams">${fams.map(f => `<li><details><summary>${icoCat(f.s)}<span>${esc(f.n)}</span></summary><ul><li><a href="${urlCat(f.s)}"><b>Ver todo</b><small>${nCat(f.s)}</small></a></li>${subVis(f.s).map(h => `<li><a href="${urlCat(h.s)}">${esc(h.n)}<small>${nCat(h.s)}</small></a></li>`).join('')}</ul></details></li>`).join('')}</ul>
         <ul class="cajon-mas">${(IX.cajon || T.menu.filter(m => !m.cat)).map(m => `<li><a href="${hrefMenu(m)}">${esc(m.t)}</a></li>`).join('')}</ul>` : `<ul>${itemsCajon}</ul>`;
+    const conBusca = !T.cabUna || ['tienda', 'producto', 'cesta'].includes(PAG);
+    const nav = `<nav class="menu${IX ? ' con-indice' : ''}" aria-label="Principal"><div class="cont"><ul>${todas}${items}</ul></div></nav>`;
+    const forma = `<form class="busca" action="tienda.html" role="search" autocomplete="off">
+            <label class="vh" for="q">Buscar productos</label>
+            <input id="q" name="q" type="search" placeholder="${esc(T.buscaTexto || 'Buscar productos')}" value="${esc(PAG === 'tienda' ? qs.get('q') || '' : '')}" aria-autocomplete="list" aria-controls="sug">
+            <button type="submit" aria-label="Buscar">${I.lupa}</button>
+            <div class="sug" id="sug" hidden></div>
+          </form>`;
+    const boton = T.cabBoton ? `<a class="btn cab-cita" href="${T.cabBoton.href}">${esc(T.cabBoton.t)}</a>` : tel;
     $('#cab').outerHTML = `
       ${avisos ? `<div class="tope"><div class="cont">${avisos}</div></div>` : ''}
       <header class="cab${T.buscaMovil === false ? ' sin-busca-movil' : ''}">
         <div class="cont cab-in">
           <button class="hamb" type="button" aria-label="Abrir menú" aria-controls="cajon" aria-expanded="false">${I.menu}</button>
           <a class="logo" href="./"><img src="${T.logo}" alt="${esc(T.nombre)}" width="${T.logoWH[0]}" height="${T.logoWH[1]}"></a>
-          <form class="busca" action="tienda.html" role="search" autocomplete="off">
-            <label class="vh" for="q">Buscar productos</label>
-            <input id="q" name="q" type="search" placeholder="${esc(T.buscaTexto || 'Buscar productos')}" value="${esc(PAG === 'tienda' ? qs.get('q') || '' : '')}" aria-autocomplete="list" aria-controls="sug">
-            <button type="submit" aria-label="Buscar">${I.lupa}</button>
-            <div class="sug" id="sug" hidden></div>
-          </form>
-          <div class="cab-der">${tel}<a class="ico-cesta" href="cesta.html" aria-label="Cesta">${I.cesta}<span class="num" data-n="0">0</span></a></div>
+          ${T.cabUna ? nav : forma}
+          <div class="cab-der">${boton}<a class="ico-cesta" href="cesta.html" aria-label="Carrito">${I.cesta}<span class="num" data-n="0">0</span></a></div>
         </div>
-        <nav class="menu${IX ? ' con-indice' : ''}" aria-label="Categorías"><div class="cont"><ul>${todas}${items}</ul></div></nav>
+        ${T.cabUna ? (conBusca ? `<div class="fila-busca"><div class="cont">${forma}</div></div>` : '') : nav}
         ${mega}
       </header>
       <div class="velo" hidden></div>
@@ -170,15 +174,15 @@
         <nav>${cajonNav}</nav>
         <div class="cajon-pie">${T.telefono ? `<a href="tel:${T.telefono.replace(/\s/g, '')}">${esc(T.telefono)}</a>` : ''}${T.email ? `<a href="mailto:${T.email}">${esc(T.email)}</a>` : ''}</div>
       </aside>
-      <aside class="mini" id="mini" aria-label="Tu cesta">
-        <div class="mini-cab"><h2>Tu cesta</h2><button class="cerrar" type="button" aria-label="Cerrar cesta">${I.x}</button></div>
+      <aside class="mini" id="mini" aria-label="Tu carrito">
+        <div class="mini-cab"><h2>Tu carrito</h2><button class="cerrar" type="button" aria-label="Cerrar carrito">${I.x}</button></div>
         <div class="mini-lineas"></div><div class="mini-pie"></div>
       </aside>
       <div class="aviso" id="aviso" hidden role="dialog" aria-modal="true" aria-labelledby="aviso-t"><div class="fondo"></div><div class="caja"><h2 id="aviso-t"></h2><div class="aviso-txt"></div><button class="btn" type="button">Entendido</button></div></div>`;
 
     // avisos que van rotando en el móvil
     const spans = $$('.tope span');
-    if (spans.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!T.topeFijo && spans.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       let i = 0; setInterval(() => { spans[i].classList.remove('ver'); i = (i + 1) % spans.length; spans[i].classList.add('ver'); }, 4000);
     }
     // cajón
@@ -188,12 +192,14 @@
     window.__abrirPanel = el => { el.classList.add('abierto'); velo.hidden = false; document.body.style.overflow = 'hidden'; };
     hamb.onclick = () => { window.__abrirPanel(cajon); hamb.setAttribute('aria-expanded', 'true'); $('.cerrar', cajon).focus(); };
     velo.onclick = cerrarTodo;
+    // los enlaces a una parte de la misma página no recargan: hay que cerrar el menú a mano
+    cajon.addEventListener('click', e => { if (e.target.closest('a')) cerrarTodo(); });
     $$('.cerrar', cajon).concat($$('.cerrar', mini)).forEach(b => b.onclick = cerrarTodo);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') { cerrarTodo(); $('#aviso').hidden = true; $$('.sug').forEach(s => s.hidden = true); } });
     $('#aviso .btn').onclick = () => $('#aviso').hidden = true;
     $('#aviso .fondo').onclick = () => $('#aviso').hidden = true;
     if (IX) panelCategorias();
-    buscador($('#q'), $('#sug'));
+    if ($('#q')) buscador($('#q'), $('#sug'));
     pintarNum();
   }
   function panelCategorias() {
@@ -307,10 +313,10 @@
   }
   function pintarMini() {
     const c = leer(), cont = $('.mini-lineas'), pieM = $('.mini-pie');
-    if (!c.length) { cont.innerHTML = '<p class="vacio">Tu cesta está vacía.</p>'; pieM.innerHTML = `<a class="btn" href="tienda.html">${esc(T.textoSeguir || 'Ver la tienda')}</a>`; return; }
+    if (!c.length) { cont.innerHTML = '<p class="vacio">Tu carrito está vacío.</p>'; pieM.innerHTML = `<a class="btn" href="tienda.html">${esc(T.textoSeguir || 'Ver la tienda')}</a>`; return; }
     cont.innerHTML = htmlLineas(c, true);
     const st = subtotal(c);
-    pieM.innerHTML = `${barraEnvio(st)}<div class="fila"><span>Subtotal</span><span>${eur(st)}</span></div><a class="btn" href="cesta.html">Ver la cesta y pagar</a><button class="btn bsec" type="button" data-seguir>Seguir comprando</button>`;
+    pieM.innerHTML = `${barraEnvio(st)}<div class="fila"><span>Subtotal</span><span>${eur(st)}</span></div><a class="btn" href="cesta.html">Ver el carrito y pagar</a><button class="btn bsec" type="button" data-seguir>Seguir comprando</button>`;
     $('[data-seguir]', pieM).onclick = window.__cerrarTodo;
     engancharLineas(cont, () => { pintarMini(); if (PAG === 'cesta') pagCesta(); });
   }
@@ -666,11 +672,11 @@
   // ---------- página de la cesta ----------
   function pagCesta() {
     const c = leer();
-    if (!c.length) { $('#main').innerHTML = `<div class="cont"><div class="cat-cab"><h1>Tu cesta</h1></div><div class="vacio"><p>Tu cesta está vacía.</p><a class="btn" href="tienda.html">${esc(T.textoSeguir || 'Ver la tienda')}</a></div></div>`; return; }
+    if (!c.length) { $('#main').innerHTML = `<div class="cont"><div class="cat-cab"><h1>Tu carrito</h1></div><div class="vacio"><p>Tu carrito está vacío.</p><a class="btn" href="tienda.html">${esc(T.textoSeguir || 'Ver la tienda')}</a></div></div>`; return; }
     const st = subtotal(c);
     const gratis = T.envioGratis && st >= T.envioGratis;
-    $('#main').innerHTML = `<div class="cont"><div class="cat-cab"><h1>Tu cesta</h1></div><div class="cesta-pag">
-      <div>${barraEnvio(st)}<div class="lineas">${htmlLineas(c, false)}</div><p style="margin-top:18px"><a href="tienda.html">← ${esc(T.textoSeguir || 'Seguir comprando')}</a></p></div>
+    $('#main').innerHTML = `<div class="cont"><div class="cat-cab"><h1>Tu carrito</h1></div><div class="cesta-pag">
+      <div>${barraEnvio(st)}<div class="lineas">${htmlLineas(c, false)}</div><p style="margin-top:18px"><a href="tienda.html">${esc(T.textoSeguir || 'Seguir comprando')}</a></p></div>
       <aside class="resumen" aria-label="Resumen del pedido"><h2>Resumen</h2>
         <div class="fila"><span>Subtotal (${unidades(c)} ${unidades(c) === 1 ? 'producto' : 'productos'})</span><span>${eur(st)}</span></div>
         <div class="fila"><span>Envío</span><span>${gratis ? 'Gratis' : esc(T.textoEnvio || 'Se calcula en el siguiente paso')}</span></div>
