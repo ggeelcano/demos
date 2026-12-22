@@ -83,7 +83,7 @@ const enHilo = url => new Promise((ok, no) => { const w = new Worker(new URL('./
 const forma = async url => { try { return await enHilo(url); } catch { return (await import('./ojo-malla.js')).malla(url); } };
 
 export async function crear(lienzo, op) {
-  const gl = lienzo.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' });
+  const gl = lienzo.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power', failIfMajorPerformanceCaveat: !op.fijo });
   if (!gl) return null;
   const ruta = f => new URL(op.base + 'img/ojo/' + f, document.baseURI).href;
   const [{ W, H, caja, N, vs, ns, ix, nRel }, piel] = await Promise.all([forma(ruta('forma.webp')), imagen(ruta('piel.webp'))]);

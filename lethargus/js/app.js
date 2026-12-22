@@ -56,7 +56,7 @@ const abreCesta = si => { caja.classList.toggle('on', si); velo.classList.toggle
 const menu = si => { cuerpo.classList.toggle('abre', si); cuerpo.classList.toggle('quieto', si); const h = $('.ham'); h.setAttribute('aria-expanded', si); h.setAttribute('aria-label', si ? 'Cerrar el menú' : 'Abrir el menú'); h.innerHTML = ico(si ? 'cierra' : 'menu'); };
 
 /* ---------- lo que tiene cada página ---------- */
-let ojo = null;
+let ojo = null, primera = true;
 async function portada() {
   const p = $('.portada'); if (!p) return; const c = $('.ojo', p);
   const reserva = () => { p.classList.remove('duerme'); if (!$('.ojofijo', p)) { const i = new Image(); i.src = 'img/ojo/fijo.webp'; i.alt = ''; i.className = 'ojofijo'; c.replaceWith(i); } };
@@ -95,7 +95,11 @@ function tienda() {
 function inicia() {
   ojo?.fin(); ojo = null; const on = $('main').dataset.pag; cuerpo.classList.toggle('inicio', on === 'inicio'); cab();
   $$('.cab nav a').forEach(a => a.getAttribute('href') === ($('main').dataset.sec || '') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  portada(); discos(); mapa(); tienda(); marca();
+  const resto = () => { discos(); mapa(); tienda(); marca(); };
+  if (!primera) { resto(); return portada(); }
+  primera = false; const im = $('.portada .fondo img');
+  requestAnimationFrame(() => setTimeout(async () => { resto(); if (!im) return; try { await im.decode(); } catch {} await new Promise(r => requestAnimationFrame(() => setTimeout(r, 60))); (window.requestIdleCallback || (f => setTimeout(f, 200)))(portada, { timeout: 900 }); }, 0));
+  setTimeout(() => (window.requestIdleCallback || setTimeout)(() => cuerpo.classList.remove('primera')), 3500);
 }
 const cab = () => { const c = $('.cab').classList; c.toggle('fija', scrollY > (cuerpo.classList.contains('inicio') ? 90 : 20)); c.toggle('lg', scrollY > innerHeight * .55); }; addEventListener('scroll', cab, { passive: true });
 
@@ -129,7 +133,7 @@ document.addEventListener('pointerover', e => { const a = e.target.closest?.('a[
 let vez = 0; async function va(u, nueva, y = 0) {
   const v = ++vez; let h; try { h = await trae(u); } catch { location.href = u; return; } if (v !== vez) return;
   const d = new DOMParser().parseFromString(h, 'text/html'); if (nueva) { history.replaceState({ y: scrollY }, ''); history.pushState({ y: 0 }, '', u); }
-  const cambia = () => { menu(false); document.title = d.title; $('main').replaceWith(document.adoptNode($('main', d))); const id = new URL(u).hash.slice(1); inicia(); const el = id && document.getElementById(id); el ? el.scrollIntoView() : scrollTo(0, y); $('main').focus({ preventScroll: true }); };
+  const cambia = () => { cuerpo.classList.remove('primera'); menu(false); document.title = d.title; $('main').replaceWith(document.adoptNode($('main', d))); const id = new URL(u).hash.slice(1); inicia(); const el = id && document.getElementById(id); el ? el.scrollIntoView() : scrollTo(0, y); $('main').focus({ preventScroll: true }); };
   document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches ? document.startViewTransition(cambia) : cambia();
   const s = $('script[data-demo]'); if (s) { dispatchEvent(new Event('pagehide')); window.__ggvis = 0; const n = document.createElement('script'); n.async = true; n.src = s.src; n.dataset.demo = s.dataset.demo; s.replaceWith(n); }
 }
