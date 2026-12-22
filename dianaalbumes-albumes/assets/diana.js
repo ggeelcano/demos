@@ -119,6 +119,7 @@
     guardar(c);
   }
   contador();
+  window.DN_ANADIR = anadir; // lo usa cuentos.js
 
   /* ── Cuenta: acceder, registrarse, mi cuenta ── */
   var PROV = ['A Coruña', 'Araba/Álava', 'Albacete', 'Alicante', 'Almería', 'Asturias', 'Ávila', 'Badajoz', 'Baleares', 'Barcelona', 'Burgos', 'Cáceres', 'Cádiz', 'Cantabria', 'Castellón', 'Ceuta', 'Ciudad Real', 'Córdoba', 'Cuenca', 'Girona', 'Granada', 'Guadalajara', 'Gipuzkoa', 'Huelva', 'Huesca', 'Jaén', 'La Rioja', 'Las Palmas', 'León', 'Lleida', 'Lugo', 'Madrid', 'Málaga', 'Melilla', 'Murcia', 'Navarra', 'Ourense', 'Palencia', 'Pontevedra', 'Salamanca', 'Santa Cruz de Tenerife', 'Segovia', 'Sevilla', 'Soria', 'Tarragona', 'Teruel', 'Toledo', 'Valencia', 'Valladolid', 'Bizkaia', 'Zamora', 'Zaragoza'];
@@ -709,20 +710,20 @@
       contador();
       if (!c.length) { vacia.hidden = false; lista.innerHTML = ''; lado.hidden = true; return; }
       vacia.hidden = true; lado.hidden = false;
-      var sub = 0, subPvp = 0;
+      var sub = 0, subPvp = 0, sinP = 0; // sinP: lo que aún no tiene precio (los cuentos)
       lista.innerHTML = c.map(function (x, i) {
-        var u = neto(x.pvp), t = u * x.cant; sub += t; subPvp += x.pvp * x.cant;
+        var sp = x.pvp == null, u = sp ? 0 : neto(x.pvp), t = u * x.cant; sub += t; subPvp += (x.pvp || 0) * x.cant; if (sp) sinP += x.cant;
         return '<li class="dn-linea-c"><img src="' + esc(RAIZ + x.img) + '" alt="" width="96" height="96"><div><b>' + esc(x.nombre) + '</b>' + (x.detalle ? '<small>' + esc(x.detalle) + '</small>' : '') +
-          '<span class="dn-linea-c__p">' + (x.fijo ? '' : eur(u) + ' / ud.') + (esPro() ? ' <s>PVP ' + eur(x.pvp) + '</s>' : '') + '</span></div>' +
+          '<span class="dn-linea-c__p">' + (sp ? 'Precio por fijar' : x.fijo ? '' : eur(u) + ' / ud.') + (esPro() && !sp ? ' <s>PVP ' + eur(x.pvp) + '</s>' : '') + '</span></div>' +
           (x.fijo ? '<span class="dn-linea-c__fijo">1 envío</span>' : '<div class="dn-cant-c"><button type="button" data-q="-1" data-i="' + i + '" aria-label="Menos">−</button><span>' + x.cant + '</span><button type="button" data-q="1" data-i="' + i + '" aria-label="Más">+</button></div>') +
-          '<div class="dn-linea-c__t"><b>' + eur(t) + '</b><button type="button" class="dn-quitar" data-quitar="' + i + '">Quitar</button></div></li>';
+          '<div class="dn-linea-c__t"><b>' + (sp ? '' : eur(t)) + '</b><button type="button" class="dn-quitar" data-quitar="' + i + '">Quitar</button></div></li>';
       }).join('');
       var nArt = c.reduce(function (a, x) { return a + x.cant; }, 0); $('[data-dn-n]').textContent = nArt + (nArt === 1 ? ' artículo' : ' artículos');
-      var gratis = sub >= 250;
-      $('[data-dn-tot]').innerHTML = '<dt>Subtotal</dt><dd>' + eur(sub) + '</dd>' + (esPro() ? '<dt>Ahorro profesional</dt><dd>−' + eur(subPvp - sub) + '</dd>' : '') +
+      var gratis = sub >= 250, solo = sinP && !sub, mas = sinP ? (sinP === 1 ? ' + el cuento' : ' + los cuentos') : '';
+      $('[data-dn-tot]').innerHTML = '<dt>Subtotal</dt><dd>' + (solo ? 'Por fijar' : eur(sub) + mas) + '</dd>' + (esPro() ? '<dt>Ahorro profesional</dt><dd>−' + eur(subPvp - sub) + '</dd>' : '') +
         '<dt>Envío</dt><dd>' + (gratis ? 'Gratis' : 'Gratis desde 250 €') + '</dd>' +
-        '<dt class="dn-total">Total</dt><dd class="dn-total">' + eur(sub) + (gratis ? '' : ' <small>+ envío</small>') + '</dd>';
-      $('[data-dn-falta-envio]').textContent = gratis ? '' : 'Te faltan ' + eur(250 - sub) + ' para el envío gratis.';
+        '<dt class="dn-total">Total</dt><dd class="dn-total">' + (solo ? 'Por fijar' : eur(sub) + (gratis ? '' : ' <small>+ envío</small>')) + '</dd>';
+      $('[data-dn-falta-envio]').textContent = gratis || solo ? '' : 'Te faltan ' + eur(250 - sub) + ' para el envío gratis.';
       $('[data-dn-nivel-nota]').innerHTML = esPro() ? 'Precios profesionales aplicados. IVA incluido.' : 'IVA incluido. ¿Eres fotógrafo profesional? <button type="button" class="dn-ver-precio" data-acceder>Accede</button> y verás tu precio.';
       pintaFact();
     };

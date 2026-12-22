@@ -1,0 +1,130 @@
+/* DIANA ÁLBUMES · cuentos personalizados (22-dic-2026)
+   El libro es una pila de tres piezas con grosor: tapa delantera, hojas de en medio y tapa trasera.
+   Todo se mide en --u, que es 1 cm del libro real (abierto mide 41 x 21 cm con las tapas; hojas de 20 x 20). */
+
+.gg-main.cu-main{max-width:none;padding:0}
+.cu-junto{white-space:nowrap}
+.cu{max-width:1360px;margin:0 auto;padding:40px 32px 30px;display:grid;grid-template-columns:minmax(0,1fr) 430px;grid-template-areas:"previa cab" "previa pasos" "previa pedir";grid-template-rows:auto auto 1fr;column-gap:64px}
+.cu-cab{grid-area:cab}
+.cu-cab .dn-tit{font-size:clamp(38px,4vw,58px);margin:14px 0 14px}
+.cu-cab .dn-entrada{margin-bottom:26px}
+.cu-previa{grid-area:previa;position:sticky;top:calc(var(--nav-h,78px) + 18px);align-self:start}
+.cu-pasos{grid-area:pasos}
+.cu-pedir{grid-area:pedir;align-self:start}
+
+/* ── El libro ── */
+.cu-mesa{position:relative;perspective:2400px;perspective-origin:50% 36%;padding:44px 0 70px;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:pointer;outline-offset:-4px}
+.cu-vaiven,.cu-libro,.cu-hoja,.cu-bloque{-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+.cu-vaiven.is-vivo{animation:cuVaiven 7s ease-in-out infinite alternate}
+@keyframes cuVaiven{from{transform:rotateY(-5deg)}to{transform:rotateY(7deg)}}
+.cu-libro{position:relative;width:100%;aspect-ratio:41/21}
+.cu-hoja{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:0 50%}
+.cu-hoja--medio{top:calc(var(--u)*.5);width:calc(var(--u)*20);height:calc(var(--u)*20)}
+.is-arrastrando{cursor:grabbing}
+.cu-cara{position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#8b999e;border-radius:0 calc(var(--u)*.12) calc(var(--u)*.12) 0;transform:translateZ(calc(var(--g)/2))}
+.cu-cara--dorso{border-radius:calc(var(--u)*.12) 0 0 calc(var(--u)*.12);transform:rotateY(180deg) translateZ(calc(var(--g)/2))}
+.cu-hoja--medio .cu-cara{background:#fffdf8;border-radius:0}
+.cu-cara > img,.cu-pag img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+/* hojas pegadas a cada tapa: un bloque que sube o baja para que los dos lados queden a ras */
+.cu-bloque{position:absolute;inset:calc(var(--u)*.5) calc(var(--u)*.5) calc(var(--u)*.5) 0}
+.cu-pag{position:absolute;inset:0;overflow:hidden;background:#e6ecee;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.cu-bcanto{position:absolute;background:repeating-linear-gradient(90deg,#fffdf8 0,#f3ecdf calc(var(--gp)*.13),#b9ad9b calc(var(--gp)*.142),#fffdf8 calc(var(--gp)*.166))}
+.cu-bcanto--lado{top:0;left:100%;width:var(--gp);height:100%;transform-origin:0 50%;transform:rotateY(90deg) scaleX(var(--alto,0))}
+.cu-bloque--dorso .cu-bcanto--lado{left:auto;right:100%;transform-origin:100% 50%;transform:rotateY(-90deg) scaleX(var(--alto,0))}
+.cu-bcanto--abajo{left:0;top:100%;width:100%;height:var(--gp);transform-origin:50% 0;transform:rotateX(-90deg) scaleY(var(--alto,0));background:repeating-linear-gradient(180deg,#fffdf8 0,#efe7d9 calc(var(--gp)*.13),#ab9f8d calc(var(--gp)*.142),#fffdf8 calc(var(--gp)*.166))}
+/* el pliegue: apertura plana, casi no hace canal */
+.cu-pag::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(20,24,28,.3) 0,rgba(20,24,28,.09) 1.6%,rgba(20,24,28,0) 7%)}
+.cu-cara--dorso .cu-pag::after,.cu-bloque--dorso .cu-pag::after{background:linear-gradient(270deg,rgba(20,24,28,.3) 0,rgba(20,24,28,.09) 1.6%,rgba(20,24,28,0) 7%)}
+/* el cajo de la tapa dura, junto al lomo */
+.cu-tapa::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(20,24,28,.34) 0,rgba(255,255,255,.2) 1.4%,rgba(255,255,255,0) 2.6%,rgba(20,24,28,.2) 4.4%,rgba(255,255,255,.22) 5.4%,rgba(255,255,255,0) 7%),linear-gradient(115deg,rgba(255,255,255,.16) 0,rgba(255,255,255,0) 34%)}
+.cu-cara--dorso.cu-tapa::after{background:linear-gradient(270deg,rgba(20,24,28,.34) 0,rgba(255,255,255,.2) 1.4%,rgba(255,255,255,0) 2.6%,rgba(20,24,28,.2) 4.4%,rgba(255,255,255,.22) 5.4%,rgba(255,255,255,0) 7%)}
+/* cantos: el grosor de las tapas y de las hojas rígidas */
+.cu-canto{position:absolute;left:100%;top:0;width:var(--g);height:100%;margin-left:calc(var(--g)/-2);transform:rotateY(90deg);background:linear-gradient(90deg,#66747b,#95a3a8 45%,#6d7b82)}
+.cu-canto--abajo{left:0;top:100%;width:100%;height:var(--g);margin:calc(var(--g)/-2) 0 0;transform:rotateX(90deg);background:linear-gradient(180deg,#5d6a71,#8a989d 45%,#616e75)}
+.cu-hoja--medio .cu-canto{background:repeating-linear-gradient(90deg,#fffdf8 0,#f3ecdf calc(var(--g)*.13),#b9ad9b calc(var(--g)*.142),#fffdf8 calc(var(--g)*.166))}
+.cu-hoja--medio .cu-canto--abajo{background:repeating-linear-gradient(180deg,#fffdf8 0,#efe7d9 calc(var(--g)*.13),#ab9f8d calc(var(--g)*.142),#fffdf8 calc(var(--g)*.166))}
+/* sombra en la mesa, una por cada lado del libro */
+.cu-suelo{position:absolute;top:2%;width:49%;height:97%;box-shadow:0 calc(var(--u)*1.1) calc(var(--u)*2.2) rgba(43,36,32,.36),0 calc(var(--u)*.3) calc(var(--u)*.7) rgba(43,36,32,.24)}
+.cu-suelo--i{left:1%;transform-origin:100% 50%}
+.cu-suelo--d{left:50%;transform-origin:0 50%}
+/* tapa blanda: al ras de las hojas y fina */
+[data-tapa="blanda"] .cu-hoja:not(.cu-hoja--medio){top:calc(var(--u)*.5);width:calc(var(--u)*20);height:calc(var(--u)*20)}
+[data-tapa="blanda"] .cu-bloque{inset:0}
+[data-tapa="blanda"] .cu-tapa::after{background:linear-gradient(90deg,rgba(20,24,28,.26) 0,rgba(255,255,255,.14) 1%,rgba(255,255,255,0) 2.2%,rgba(20,24,28,.12) 3%,rgba(255,255,255,0) 4%)}
+[data-tapa="blanda"] .cu-cara--dorso.cu-tapa::after{background:linear-gradient(270deg,rgba(20,24,28,.26) 0,rgba(255,255,255,.14) 1%,rgba(255,255,255,0) 2.2%,rgba(20,24,28,.12) 3%,rgba(255,255,255,0) 4%)}
+[data-tapa="blanda"] .cu-hoja:not(.cu-hoja--medio) .cu-canto{background:#f3eee4}
+
+/* ── Los textos del cuento, en su sitio y a su tamaño real ── */
+.cu-t{position:absolute;margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-size:calc(var(--u)*.741);line-height:1.36;color:#22303a;text-wrap:balance;letter-spacing:0}
+.cu-t--noche{color:#fdf3dc}
+.cu-titulo{position:absolute;margin:0;left:calc(var(--u)*.8);top:calc(var(--u)*.6);width:calc(var(--u)*15.6);text-align:center;font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;line-height:.98;color:#a8322f;letter-spacing:0}
+.cu-titulo b{display:block;height:calc(var(--u)*2.08);display:flex;align-items:flex-end;justify-content:center;font-weight:700;white-space:nowrap;font-size:calc(var(--u)*2.117*var(--k,1));letter-spacing:-.01em}
+.cu-titulo span{display:block;font-size:calc(var(--u)*1.2);color:#22303a;margin-top:calc(var(--u)*.05)}
+
+/* ── Mando ── */
+.cu-mando{display:flex;align-items:center;justify-content:center;gap:18px}
+.cu-mando p{margin:0;min-width:170px;text-align:center;font-family:var(--f-titulo);font-size:22px;line-height:1.1;color:var(--cafe)}
+.cu-flecha{width:48px;height:48px;border-radius:50%;border:1px solid var(--cafe);background:transparent;color:var(--cafe);display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s,opacity .25s}
+@media(hover:hover){.cu-flecha:not(:disabled):hover{background:var(--cafe);color:var(--papel)}}
+.cu-flecha:disabled{opacity:.25;cursor:default;background:transparent;color:var(--cafe)}
+.cu-pista{text-align:center;margin:14px auto 0;max-width:420px}
+
+/* ── Los pasos ── */
+.cu-quien{display:grid;grid-template-columns:1fr 128px;gap:12px}
+.cu-quien label{display:grid;gap:6px;font-size:13px;color:var(--cafe-2)}
+.cu-quien input,.cu-quien select{width:100%;border:1px solid var(--hilo);background:var(--lamina);padding:13px 14px;font:17px var(--f-texto);color:var(--cafe);border-radius:2px;min-height:50px}
+.cu-quien input:focus,.cu-quien select:focus{outline:2px solid var(--cobre);outline-offset:1px}
+.cu-fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-radius:2px}
+.cu-fotos.is-encima{outline:2px dashed var(--cobre);outline-offset:6px}
+.cu-fotos figure{margin:0}
+.cu-fotos img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#fff;box-shadow:var(--sombra)}
+.cu-fotos figcaption{margin-top:9px;font-size:13.5px;color:var(--cafe-2);text-align:center}
+.cu-subir{display:flex;align-items:center;gap:16px;margin-top:16px;flex-wrap:wrap}
+.cu-subir .dn-btn{position:relative;flex:0 0 auto}
+.cu-subir input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}
+.cu-subir .dn-btn:focus-within{outline:2px solid var(--cobre);outline-offset:3px}
+.cu-subir .dn-nota{flex:1 1 150px;margin:0}
+.cu-aviso{margin:14px 0 0;padding:13px 16px;background:var(--papel-2);font-size:14px;line-height:1.5;color:var(--cafe)}
+.cu-aviso button{background:none;border:0;padding:0;font:inherit;color:var(--cobre-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cu-pasos .dn-op + .dn-nota{margin-top:12px}
+.cu-pedir .dn-resumen{margin-top:14px}
+.cu-pedir .dn-resumen h3{overflow-wrap:anywhere}
+.cu-pedir__d{margin:8px 0 0;font-size:14.5px;color:var(--cafe-2)}
+.cu-pedir__p{margin:14px 0 16px;font-family:var(--f-titulo);font-size:26px;line-height:1.1;color:var(--cafe)}
+.cu-pedir .dn-falta:empty{display:none}
+.cu-pedir .dn-falta a{display:inline-block}
+
+/* ── Cómo va ── */
+.cu-como .dn-tit{max-width:720px}
+.cu-como ol{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 36px;counter-reset:c}
+.cu-como li{counter-increment:c;border-top:1px solid var(--cafe);padding:20px 0 0}
+.cu-como li::before{content:counter(c);display:block;font-family:var(--f-titulo);font-style:italic;font-size:30px;line-height:1;color:var(--cobre);margin-bottom:14px}
+.cu-como b{display:block;font-weight:500;font-size:18px;line-height:1.3;margin-bottom:6px}
+.cu-como span{display:block;font-size:15px;line-height:1.55;color:var(--cafe-2)}
+.cu-taller{margin-top:64px;padding:30px 34px 32px;background:var(--lamina);box-shadow:var(--sombra)}
+.cu-taller h3{font-size:30px;line-height:1.1;margin-bottom:10px}
+.cu-taller p{margin:0;max-width:880px;font-size:16px;line-height:1.6;color:var(--cafe-2)}
+.cu-taller a{color:var(--cobre-2);text-decoration:underline;text-underline-offset:3px}
+.cu-taller .dn-nota{margin-top:12px}
+
+@media(max-width:1180px){.cu{grid-template-columns:minmax(0,1fr) 380px;column-gap:44px}}
+@media(max-width:980px){
+  .cu{grid-template-columns:minmax(0,1fr);grid-template-areas:"cab" "previa" "pasos" "pedir";grid-template-rows:none;padding-top:28px;max-width:760px}
+  .cu-previa{position:static;margin-bottom:34px}
+  .cu-cab .dn-entrada{margin-bottom:6px}
+  .cu-como ol{grid-template-columns:1fr 1fr;gap:34px 30px}
+}
+@media(max-width:640px){
+  .cu{padding:22px 16px 10px}
+  .cu-cab .dn-tit{font-size:40px;margin:10px 0 10px}
+  .cu-cab .dn-entrada{font-size:16px;line-height:1.55}
+  .cu-mesa{margin:0 -16px;padding:40px 16px 48px;overflow:hidden;perspective:1700px}
+  .cu-libro{width:calc(200% - 48px);left:50%;margin-left:calc(-100% + 24px)}
+  .cu-previa{margin-bottom:26px}
+  .cu-mando p{font-size:20px;min-width:150px}
+  .cu-quien{grid-template-columns:1fr 112px}
+  .cu-como ol{grid-template-columns:1fr;gap:26px;margin-top:28px}
+  .cu-taller{margin-top:44px;padding:24px 20px 26px}
+}
+html.quieto .cu-vaiven{animation:none!important}
+@media(prefers-reduced-motion:reduce){.cu-vaiven.is-vivo{animation:none}}
