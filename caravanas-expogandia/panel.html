@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" data-raiz="">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel | Caravanas Expo-Gandia</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/icono.png">
+<link rel="preload" href="fonts/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=ef88afa2">
+<script async src="https://gg-visitas.josugarciandia.workers.dev/v.js" data-demo="caravanas-expogandia"></script>
+</head>
+<body class="pn">
+<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="pn-c"><div class="w"><a class="lo" href="index.html"><img src="img/logo.png" width="534" height="174" alt="Caravanas Expo-Gandia, ir a la web"></a>
+<div class="pn-t" role="tablist" aria-label="Panel"><button type="button" role="tab" data-t="solicitudes" id="t-s" aria-controls="s-s">Solicitudes <span id="n-s"></span></button><button type="button" role="tab" data-t="calendario" id="t-c" aria-controls="s-c">Calendario</button><button type="button" role="tab" data-t="vehiculos" id="t-v" aria-controls="s-v">Vehículos</button></div>
+<a class="ir" href="alquiler.html" target="expogandia-web">Ver la web</a></div></header>
+<p class="dem"><span class="w" style="display:block">Esto es una prueba: lo que cambies aquí se guarda solo en este navegador. En la web definitiva se entra con usuario y contraseña.</span></p>
+<main id="contenido"><div id="aviso" class="av" role="status" hidden></div><div class="w">
+<section data-s="solicitudes" id="s-s" role="tabpanel" aria-labelledby="t-s"><h1>Solicitudes de alquiler</h1><p>Cuando confirmas una, esos días salen ocupados en la web.</p><div id="sol"></div><h2>Reservas confirmadas</h2><div id="conf"></div></section>
+<section data-s="calendario" id="s-c" role="tabpanel" aria-labelledby="t-c" hidden><h1>Calendario</h1><p>Pulsa una reserva para verla o liberarla. Pulsa el primer día y el último para ocuparlos tú, por ejemplo si te llaman por teléfono.</p>
+<div class="gn-n"><button type="button" id="m-a" aria-label="Semanas anteriores"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><strong id="mes" aria-live="polite"></strong><button type="button" id="m-s" aria-label="Semanas siguientes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
+<div class="gnw" id="gan" tabindex="0" role="region" aria-label="Reservas de cada vehículo"></div><p class="ley"><span><i class="co"></i>Confirmada</span><span><i class="pe"></i>Por confirmar</span><span><i class="bl"></i>Taller</span></p><div class="det" id="det" hidden></div>
+<h2>Ocupar unos días</h2><form class="ocu" id="ocupa"><div class="cm"><label for="o-v">Vehículo</label><select id="o-v" name="veh"></select></div><div class="cm"><label for="o-d">Desde</label><input type="date" id="o-d" name="de" required></div><div class="cm"><label for="o-a">Hasta</label><input type="date" id="o-a" name="a" required></div><div class="cm"><label for="o-m">Motivo</label><select id="o-m" name="motivo"><option value="Reserva por teléfono">Por teléfono</option><option>Taller</option></select></div><div class="cm"><label for="o-n">Cliente (opcional)</label><input id="o-n" name="nombre" maxlength="60"></div><button class="b b-ama" type="submit">Ocupar</button></form></section>
+<section data-s="vehiculos" id="s-v" role="tabpanel" aria-labelledby="t-v" hidden><h1>Vehículos</h1><p>Cambia precios y estados, quita los que ya no estén y marca los que se alquilan. Se guarda solo.</p>
+<div class="vh-h"><div class="cm"><label for="v-b">Buscar</label><input id="v-b" type="search" placeholder="Marca o modelo"></div><div class="cm"><label for="v-f">Ver</label><select id="v-f"><option value="">Todos</option><option value="venta">Los que se venden</option><option value="alquiler">Los que se alquilan</option><option value="fuera">Los quitados</option></select></div><p class="nota" id="v-n" aria-live="polite" style="margin:0 0 14px"></p><button type="button" class="b b-ama" id="v-mas">Añadir vehículo</button></div><ul id="vs"></ul></section>
+<p class="cero"><button type="button" class="en" id="cero">Volver al ejemplo del principio</button></p></div></main>
+<dialog class="vent" id="nuevo" aria-label="Añadir vehículo"><div class="vt"><button type="button" class="x" data-cierra aria-label="Cerrar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.600" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2 style="margin-bottom:24px">Añadir vehículo</h2>
+<form class="fo"><div class="cm todo"><label for="n-f">Fotos (la primera es la principal)</label><input id="n-f" name="fotos" type="file" accept="image/*" multiple></div><div class="fts todo" id="n-pv"></div>
+<div class="cm"><label for="n-m">Marca</label><input id="n-m" name="marca" list="n-ml" required maxlength="30"><datalist id="n-ml"><option value="Carado"><option value="Sterckeman"><option value="Etrusco"><option value="Hymer"><option value="Eriba"><option value="Hobby"><option value="Knaus"><option value="Laika"><option value="Pilote"></datalist></div><div class="cm"><label for="n-o">Modelo</label><input id="n-o" name="modelo" required maxlength="40"></div>
+<div class="cm todo"><label for="n-va">Descripción corta</label><input id="n-va" name="variante" maxlength="60" placeholder="Por ejemplo, camas gemelas y garaje grande"></div>
+<div class="cm"><label for="n-t">Tipo</label><select id="n-t" name="tipo"><option value="autocaravana">Autocaravana</option><option value="camper">Camper</option><option value="caravana">Caravana</option></select></div><div class="cm"><label for="n-e">Estado</label><select id="n-e" name="estado"><option value="nueva">Nueva</option><option value="km0">Km 0</option><option value="ocasion">Ocasión</option><option value="proxima">Próximamente</option></select></div>
+<div class="cm"><label for="n-p">Precio, €</label><input id="n-p" name="precio" type="number" inputmode="numeric" min="0" placeholder="Vacío, a consultar"></div><div class="cm"><label for="n-c">Cambio</label><select id="n-c" name="cambio"><option>Manual</option><option>Automático</option></select></div>
+<div class="cm"><label for="n-a">Año</label><input id="n-a" name="ano" type="number" inputmode="numeric" min="1980" max="2030"></div><div class="cm"><label for="n-k">Kilómetros</label><input id="n-k" name="km" type="number" inputmode="numeric" min="0"></div>
+<div class="cm"><label for="n-l">Largo, m</label><input id="n-l" name="largo" inputmode="decimal" placeholder="5,99"></div><div class="cm"><label for="n-h">Alto, m</label><input id="n-h" name="alto" inputmode="decimal" placeholder="2,61"></div>
+<div class="cm"><label for="n-vi">Plazas para viajar</label><input id="n-vi" name="viajar" type="number" inputmode="numeric" min="0" max="9"></div><div class="cm"><label for="n-d">Plazas para dormir</label><input id="n-d" name="dormir" type="number" inputmode="numeric" min="0" max="9"></div>
+<div class="cm todo"><label for="n-tx">Texto de la ficha</label><textarea id="n-tx" name="texto" maxlength="1200"></textarea></div>
+<div class="todo"><label class="chk"><input type="checkbox" name="venta" checked> Se vende</label><label class="chk"><input type="checkbox" name="alquiler"> Se alquila, con su calendario</label></div><div class="cm todo" id="n-dia" hidden><label for="n-di">Alquiler, € al día</label><input id="n-di" name="dia" type="number" inputmode="numeric" min="0"></div>
+<p class="pd-e todo" role="alert"></p><button class="b b-ama todo" type="submit">Publicar en la web</button></form></div></dialog>
+<script src="datos.js?v=ef88afa2"></script>
+<script src="gestion.js?v=ef88afa2"></script>
+<script src="panel.js?v=ef88afa2"></script>
+</body>
+</html>

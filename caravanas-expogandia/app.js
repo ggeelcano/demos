@@ -2,6 +2,8 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const V = window.VEH || [], RAIZ = document.documentElement.dataset.raiz || '';
   const TEL = '34637117525';
+  /* si el navegador guarda la página de antes, sin gestion.js, sigue funcionando */
+  const GG = window.GG || { foto: v => `${RAIZ}img/e/${v.id}.webp`, url: v => `${RAIZ}v/${v.slug}.html`, hoy: () => new Date().toISOString().slice(0, 10) };
   const m = cm => (cm / 100).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' m';
   const eur = n => n.toLocaleString('es-ES', { useGrouping: 'always' }) + ' €';
   const wa = t => 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(t);
@@ -124,7 +126,7 @@
       let t;
       if (!no) t = `<span class="si">Cabe.</span> Queda un margen de ${a} cm de largo y ${b} cm de alto.`;
       else t = `<span class="no">No cabe.</span> ${[a < 0 ? `Le faltan ${-a} cm de largo` : '', b < 0 ? `${a < 0 ? 'y' : 'Le faltan'} ${-b} cm de alto` : ''].filter(Boolean).join(' ')}.`;
-      $('#dib-t').innerHTML = `<div><h3>${nom(v)}</h3><p>${m(v.L)} de largo y ${m(v.H)} de alto. ${t}</p></div><a class="b b-lin" href="${RAIZ}v/${v.slug}.html">Ver la ficha</a>`;
+      $('#dib-t').innerHTML = `<div><h3>${nom(v)}</h3><p>${m(v.L)} de largo y ${m(v.H)} de alto. ${t}</p></div><a class="b b-lin" href="${GG.url(v)}">Ver la ficha</a>`;
     }
     function pinta() {
       const L = +iL.value, H = +iH.value;
@@ -133,7 +135,7 @@
       $('.cabe-n', cab).textContent = r.length === 0 ? 'Ahora mismo no hay ninguno tan pequeño' : r.length === 1 ? 'Cabe 1 vehículo' : `Caben ${r.length} de ${con.length} vehículos`;
       if (!act || !tocado || (r.length && !dentro(act))) act = r[0] || [...con].sort((a, b) => Math.max(0, a.L - L) + Math.max(0, a.H - H) - Math.max(0, b.L - L) - Math.max(0, b.H - H))[0];
       const foco = document.activeElement && document.activeElement.closest('.cabe-l') ? act.id : 0;
-      ul.innerHTML = r.map(v => `<li><button type="button" data-id="${v.id}" aria-pressed="${v === act}"><img src="${RAIZ}img/e/${v.id}.webp" alt="" loading="lazy" width="96" height="64"><span><b>${nom(v)}</b><small>${m(v.L)} de largo${v.precio ? ', ' + eur(v.precio) : ''}</small></span></button></li>`).join('');
+      ul.innerHTML = r.map(v => `<li><button type="button" data-id="${v.id}" aria-pressed="${v === act}"><img src="${GG.foto(v)}" alt="" loading="lazy" width="96" height="64"><span><b>${nom(v)}</b><small>${m(v.L)} de largo${v.precio ? ', ' + eur(v.precio) : ''}</small></span></button></li>`).join('');
       ul.hidden = !r.length;
       const at = $('#ver-caben'); at.hidden = !r.length; at.href = `${RAIZ}vehiculos.html?largo=${L}&alto=${H}&orden=largo`; at.textContent = r.length === 1 ? 'Ver el que cabe' : `Ver los ${r.length} que caben`;
       if (foco) { const b = $(`[data-id="${foco}"]`, ul); if (b) b.focus({ preventScroll: true }); }
@@ -180,6 +182,9 @@
     co.addEventListener('input', calc); co.addEventListener('submit', e => e.preventDefault()); calc();
   }
 
+  /* fechas de alquiler en la portada */
+  $$('form[data-fechas]').forEach(f => { const s = f.elements.salida, r = f.elements.regreso; s.min = r.min = GG.hoy(); s.addEventListener('change', () => { r.min = s.value || GG.hoy(); if (r.value && r.value < s.value) r.value = ''; }); });
+
   /* formularios que salen por WhatsApp */
   $$('form[data-wa]').forEach(f => {
     const s = f.elements.salida, r = f.elements.regreso, av = $('.f-av', f);
@@ -203,7 +208,7 @@
       const L = sel.map(i => V.find(v => v.id === i));
       if (L.length < 1) { tc.innerHTML = `<div class="vacio"><h2 style="font-size:24px;margin-bottom:8px">No has elegido ningún vehículo</h2><p>Marca «Comparar» en dos o tres del listado y los verás aquí uno al lado del otro.</p><a class="b b-ama" href="vehiculos.html">Ver los vehículos</a></div>`; return; }
       const fil = (n, g, mejor) => { const vals = L.map(g); let ix = []; if (mejor && L.length > 1) { const nu = L.map(mejor); const ok = nu.filter(x => x > 0); if (ok.length > 1) { const mi = Math.min(...ok); if (nu.some(x => x > 0 && x !== mi)) ix = nu.map(x => x === mi); } } return vals.some(x => x) ? `<tr><th scope="row">${n}</th>${vals.map((x, k) => `<td class="${ix[k] ? 'mej' : ''}">${x || '-'}</td>`).join('')}</tr>` : ''; };
-      tc.innerHTML = `<div class="tcw" tabindex="0" role="region" aria-label="Tabla comparativa"><table class="tc"><thead><tr><th style="width:200px"><span class="oculto">Dato</span></th>${L.map(v => `<td><img src="img/e/${v.id}.webp" width="1200" height="900" alt="${v.marca} ${v.modelo}"><a href="v/${v.slug}.html" style="font-size:20px">${v.marca} ${v.modelo}</a><br><span class="nota">${v.variante}</span></td>`).join('')}</tr></thead><tbody>` +
+      tc.innerHTML = `<div class="tcw" tabindex="0" role="region" aria-label="Tabla comparativa"><table class="tc"><thead><tr><th style="width:200px"><span class="oculto">Dato</span></th>${L.map(v => `<td><img src="${GG.foto(v)}" width="1200" height="900" alt="${v.marca} ${v.modelo}"><a href="${GG.url(v)}" style="font-size:20px">${v.marca} ${v.modelo}</a><br><span class="nota">${v.variante}</span></td>`).join('')}</tr></thead><tbody>` +
         fil('Precio', v => v.precio ? eur(v.precio) : 'A consultar', v => v.precio) + fil('Estado', v => ({ nueva: 'Nueva', km0: 'Km 0', ocasion: 'Ocasión', proxima: 'Próximamente', vendida: 'Vendida' })[v.estado]) +
         fil('Año', v => v.ano || '') + fil('Kilómetros', v => v.km ? v.km.toLocaleString('es-ES', { useGrouping: 'always' }) + ' km' : '', v => v.km) +
         fil('Largo', v => v.L ? m(v.L) : '', v => v.L) + fil('Ancho', v => v.A ? m(v.A) : '', v => v.A) + fil('Alto', v => v.H ? m(v.H) : '', v => v.H) +
