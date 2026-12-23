@@ -76,7 +76,7 @@ const TRAB = [
 
 const CATS = [
   ['4e06fa9c', 'Camisetas', 'per'], ['ecf4e059', 'Polos', 'lab'], ['06308917', 'Sudaderas', 'lab'], ['3c1e7013', 'Chaquetas y softshell', 'lab'],
-  ['67c815e6', 'Reflectantes', 'ref'], ['677b66af', 'Equipos y clubes', 'dep'], ['f1adb63f', 'Gorras', 'gor'], ['ee790a54', 'Ropa laboral', 'lab'],
+  ['67c815e6', 'Reflectantes', 'ref'], ['equipo-ms', 'Equipos y clubes', 'dep'], ['f1adb63f', 'Gorras', 'gor'], ['ee790a54', 'Ropa laboral', 'lab'],
 ];
 
 const FAQ = [
@@ -194,7 +194,7 @@ const html = `<!doctype html>
       </div>
     </article>
     <article class="slide" aria-label="2 de 3">
-      <img src="img/hero-677b66af.webp" alt="Equipo de fútbol con equipación roja personalizada" width="1216" height="896" loading="lazy">
+      <img src="img/hero-equipo-ms.webp" alt="Equipo de fútbol con equipación roja personalizada" width="1216" height="896" loading="lazy">
       <div class="slide-txt wrap">
         <p class="kicker">Clubes · Gimnasios · Eventos</p>
         <h2 class="h1">Equipa a tu club</h2>
