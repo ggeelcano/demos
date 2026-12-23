@@ -1,0 +1,50 @@
+/* Tienda: familias, filtros con recuento, orden, búsqueda y enlaces que se pueden compartir */
+(() => {
+const {$,$$,esc,C,tarjeta,busca,abre,RZ}=INO;const LI=$('[data-lista]'),FI=$('[data-filtros]'),AS=$('.filtros'),MAS=$('.mas'),OR=$('#orden');
+const PASO=24,Z=document.body.dataset.pag==='recambios'?2:0;const E={f:'',c:0,z:0,q:'',o:'',m:[],a:[],g:[],w:[],n:PASO};let abiertos=new Set(['a','m','g']);
+/* el grano viene escrito de muchas maneras: se agrupa en número o en finura */
+const FINO=['Extra grueso','Grueso','Medio','Fino','Muy fino','Súper fino','Ultra fino','Talco'];
+const grano=g=>{let m=g.match(/GR[-.\s]?(\d+)/i)||g.match(/^(\d{2,4})$/);if(m)return m[1];const s=INO.limpio(g);return/extra grueso/.test(s)?FINO[0]:/grueso|basto/.test(s)?FINO[1]:/medio/.test(s)?FINO[2]:/muy fino/.test(s)?FINO[4]:/super fino/.test(s)?FINO[5]:/ultra fino/.test(s)?FINO[6]:/fino/.test(s)?FINO[3]:/talco/.test(s)?FINO[7]:''};
+const P=C.p.map(p=>({p,m:[p.m].filter(Boolean),a:p.a,g:[...new Set(p.g.map(grano).filter(Boolean))],w:p.w.map(x=>x.replace(/(\d)\.(\d)/g,'$1,$2').replace(/ X /g,' x '))}));
+const de=new Map(P.map(x=>[x.p,x]));
+const lee=()=>{const u=new URLSearchParams(location.search);E.f=u.get('f')||'';E.c=+u.get('c')||0;E.z=Z;E.q=(u.get('q')||'').trim();E.o=u.get('orden')||'';for(const k of'magw')E[k]=(u.get(k)||'').split('|').filter(Boolean);E.n=history.state?.n||PASO;if(E.f&&!C.fam.some(f=>f.id===E.f))E.f=''};
+const dir=()=>{const u=new URLSearchParams();if(E.q)u.set('q',E.q);if(E.f)u.set('f',E.f);if(E.c)u.set('c',E.c);for(const k of'magw')if(E[k].length)u.set(k,E[k].join('|'));if(E.o)u.set('orden',E.o);const s=u.toString();return location.pathname+(s?'?'+s:'')};
+const fam=()=>C.fam.find(f=>f.id===E.f);
+let base=[],maq=[];const cargaBase=()=>{if(E.q){const r=busca(E.q);base=r.p.map(p=>de.get(p));maq=r.m}else{maq=[];base=P.filter(x=>E.z===2?x.p.z===2:x.p.f.length)}};
+const pasa=(x,sin)=>{if(sin!=='f'&&E.f&&!x.p.f.includes(E.f))return false;if(sin!=='f'&&sin!=='c'&&E.c&&!x.p.c.includes(E.c))return false;for(const k of'magw')if(k!==sin&&E[k].length&&!E[k].some(v=>x[k].includes(v)))return false;return true};
+const cuenta=(k,L)=>{const m=new Map();for(const x of L)for(const v of x[k])m.set(v,(m.get(v)||0)+1);return m};
+const ordG=(a,b)=>{const x=/^\d/.test(a),y=/^\d/.test(b);return x&&y?a-b:x?-1:y?1:FINO.indexOf(a)-FINO.indexOf(b)};
+const T={a:'Acabado',m:'Marca',g:'Grano',w:'Medida'};
+const filtros=()=>{const sf=base.filter(x=>pasa(x,'f'));let h='';
+ const l=(t,n,at,on)=>`<li><a href="#" ${at}${on?' aria-current="true"':''}>${t}<span>${n}</span></a>`;
+ if(E.z===2)h+=`<section><h2>Recambios y protección láser</h2><ul>${l('Todo',base.filter(x=>pasa(x,'c')).length,'data-c="0"',!E.c)}</li>${C.rec.map(c=>l(esc(C.sub[c]),base.filter(x=>pasa(x,'c')&&x.p.c.includes(c)).length,`data-c="${c}"`,E.c===c)+'</li>').join('')}</ul></section>`;
+ else h+=`<section><h2>Familias</h2><ul>${l('Todos los abrasivos',sf.length,'data-f=""',!E.f)}</li>${C.fam.map(f=>{const n=sf.filter(x=>x.p.f.includes(f.id)).length;if(!n&&E.f!==f.id)return'';const s=E.f===f.id?`<ul>${f.sub.length>1?f.sub.map(c=>{const k=sf.filter(x=>x.p.f.includes(f.id)&&x.p.c.includes(c)).length;return k||E.c===c?l(esc(C.sub[c]),k,`data-c="${c}"`,E.c===c)+'</li>':''}).join(''):''}</ul>`:'';return l(esc(f.n),n,`data-f="${f.id}"`,E.f===f.id&&!E.c)+s+'</li>'}).join('')}</ul></section>`;
+ for(const k of['a','m','g','w']){const m=cuenta(k,base.filter(x=>pasa(x,k)));E[k].forEach(v=>m.has(v)||m.set(v,0));if(!m.size)continue;let V=[...m];
+  if(k==='g')V.sort((a,b)=>ordG(a[0],b[0]));else if(k==='a')V.sort((a,b)=>ORD.indexOf(a[0])-ORD.indexOf(b[0]));else V.sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'es',{numeric:true}));
+  let d='';if(k==='a'||k==='m')d=`<div>${V.map(([v,n],i)=>`<label class="ch"><input type="checkbox" data-k="${k}" value="${esc(v)}"${E[k].includes(v)?' checked':''}>${esc(v)}<span>${n}</span></label>`).join('')}</div>`;
+  else{const tope=k==='g'?40:18,mas=V.length>tope&&!abiertos.has(k+'+');let W=mas?V.filter(([v],i)=>i<tope||E[k].includes(v)):V;if(k==='w')W=[...W].sort((a,b)=>a[0].localeCompare(b[0],'es',{numeric:true}));d=`<div><div class="fich">${W.map(([v,n])=>`<button type="button" data-k="${k}" data-v="${esc(v)}" aria-pressed="${E[k].includes(v)}" title="${n} ${n===1?'producto':'productos'}">${esc(v)}</button>`).join('')}</div>${mas?`<button type="button" class="enl" data-mas="${k}" style="margin-top:10px;min-height:32px">Ver las ${V.length} medidas</button>`:''}</div>`}
+  h+=`<section><details data-d="${k}"${abiertos.has(k)||E[k].length?' open':''}><summary>${T[k]}</summary>${d}</details></section>`}
+ FI.innerHTML=h;$$('details',FI).forEach(d=>d.addEventListener('toggle',()=>d.open?abiertos.add(d.dataset.d):abiertos.delete(d.dataset.d)))};
+const ORD=['Corte','Desbaste','Esmerilado','Lijado','Satinado','Matizado','Vibrado','Pulido','Espejo','Limpieza'];
+const pinta=()=>{let L=base.filter(x=>pasa(x));if(E.o==='pa')L=[...L].sort((a,b)=>a.p.p-b.p.p);else if(E.o==='pd')L=[...L].sort((a,b)=>b.p.p-a.p.p);else if(E.o==='n')L=[...L].sort((a,b)=>a.p.n.localeCompare(b.p.n,'es',{numeric:true}));
+ const n=L.length,f=fam();const titulo=E.q?`Resultados de «${E.q}»`:E.c?C.sub[E.c]:E.z===2?'Recambios TIG y protección láser':f?f.n:'Tienda de abrasivos';$('.tit h1').textContent=titulo;document.title=titulo+'. Inosol';
+ const tp=$('.tit p');tp.innerHTML=E.z===2?'Toberas, tungstenos, antorchas, pantallas y gafas para láser.':maq.length?`También sale en maquinaria: ${maq.slice(0,3).map(m=>`<a href="${RZ}maquinaria/${m.s}.html">${esc(m.n)}</a>`).join(', ')}.`:'Precio por unidad y sin IVA. Baja al subir la cantidad.';
+ $('.miga ol').innerHTML=(E.q||E.f||E.z||E.c?`<li>${Z?'<a href="maquinaria.html">Soldadura y corte láser</a>':'<a href="tienda.html">Abrasivos</a>'}</li>${f&&E.c?`<li><a href="tienda.html?f=${f.id}">${esc(f.n)}</a></li>`:E.z===2&&E.c?'<li><a href="recambios.html">Recambios TIG y protección láser</a></li>':''}<li aria-current="page">${esc(E.q?'Búsqueda':titulo)}</li>`:'<li><a href="index.html">Inicio</a></li><li aria-current="page">Abrasivos</li>');
+ if(!Z)$$('.subnav a').forEach(a=>{const u=new URL(a.href);u.searchParams.get('f')===E.f&&E.f?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ $('[data-cuantos]').textContent=n===1?'1 producto':n+' productos';LI.innerHTML=L.slice(0,E.n).map(x=>tarjeta(x.p)).join('');MAS.hidden=n<=E.n;if(!MAS.hidden)MAS.textContent=`Ver ${Math.min(PASO,n-E.n)} más de ${n}`;
+ let z=$('.nada',LI.parentNode);if(!n){if(!z){z=document.createElement('div');z.className='nada';LI.after(z)}z.innerHTML=(E.q&&!base.length?`<p>No encontramos nada con «${esc(E.q)}». Prueba con la medida, el grano o la marca.</p>`:'<p>No hay productos con esos filtros a la vez.</p>')+'<p style="margin-top:12px">Si no lo ves, pregúntanos al <a href="tel:+34935744588">93 574 45 88</a>. Trabajamos más referencias de las que salen aquí.</p><p style="margin-top:18px"><button class="bot lin" type="button" data-limpia>'+(E.q&&!base.length?'Ver toda la tienda':'Quitar los filtros')+'</button></p>'}else z?.remove();
+ $('.act').innerHTML=['a','m','g','w'].flatMap(k=>E[k].map(v=>`<button type="button" data-quita="${k}" data-v="${esc(v)}" aria-label="Quitar ${T[k].toLowerCase()} ${esc(v)}">${k==='g'?'Grano ':''}${esc(v)}</button>`)).join('');
+ $('.f-ver .bot').textContent=n===1?'Ver 1 producto':`Ver ${n} productos`;const na=E.a.length+E.m.length+E.g.length+E.w.length;$('.b-fil').textContent=na?`Filtrar (${na})`:'Filtrar';OR.value=E.o;const q=$('#q');if(E.q&&document.activeElement!==q)q.value=E.q;
+};
+const todo=()=>{cargaBase();filtros();pinta()};
+const cambia=(sube)=>{E.n=PASO;history.pushState({n:PASO},'',dir());const foco=document.activeElement;const s=foco?.dataset?.k?`[data-k="${foco.dataset.k}"]${foco.value&&foco.type==='checkbox'?`[value="${CSS.escape(foco.value)}"]`:`[data-v="${CSS.escape(foco.dataset.v||'')}"]`}`:foco?.dataset?.f!=null?`[data-f="${foco.dataset.f}"]`:foco?.dataset?.c?`[data-c="${foco.dataset.c}"]`:'';const y=AS.scrollTop;todo();AS.scrollTop=y;if(s)$(s,FI)?.focus({preventScroll:true});if(sube&&!AS.classList.contains('ab')){const t=$('.tit').getBoundingClientRect().top;if(t<0)scrollTo({top:scrollY+t-190})}};
+FI.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();a.focus();if(a.dataset.f!=null){E.f=a.dataset.f;E.c=0}else{const c=+a.dataset.c;E.c=E.c===c?0:c}return cambia(true)}const b=e.target.closest('button[data-k]');if(b){const k=b.dataset.k,v=b.dataset.v;E[k]=E[k].includes(v)?E[k].filter(x=>x!==v):[...E[k],v];return cambia()}const m=e.target.closest('[data-mas]');if(m){abiertos.add(m.dataset.mas+'+');abiertos.add(m.dataset.mas);filtros();$(`[data-d="${m.dataset.mas}"] .fich button`,FI)?.focus()}});
+FI.addEventListener('change',e=>{const c=e.target;if(c.type!=='checkbox')return;const k=c.dataset.k;E[k]=c.checked?[...E[k],c.value]:E[k].filter(x=>x!==c.value);cambia()});
+document.addEventListener('click',e=>{const q=e.target.closest('[data-quita]');if(q){E[q.dataset.quita]=E[q.dataset.quita].filter(x=>x!==q.dataset.v);cambia();($('.act button')||$('.b-fil').offsetParent&&$('.b-fil')||OR).focus({preventScroll:true})}if(e.target.closest('[data-limpia]')){for(const k of'magw')E[k]=[];if(!base.length)E.q='';if(!base.filter(x=>pasa(x)).length){E.f='';E.c=0}$('#q').value=E.q;cambia(true);OR.focus({preventScroll:true})}});
+OR.onchange=()=>{E.o=OR.value;cambia()};MAS.onclick=()=>{const de=E.n;E.n+=PASO;history.replaceState({n:E.n},'');pinta();LI.children[de]?.querySelector('h3 a').focus({preventScroll:true})};
+/* cajón de filtros en móvil y tableta */
+const ancha=matchMedia('(min-width:1001px)');let cierra;const pon=()=>{if(ancha.matches){if(AS.classList.contains('ab'))cierra?.();AS.inert=false}else if(!AS.classList.contains('ab'))AS.inert=true};ancha.addEventListener('change',pon);
+$('.b-fil').onclick=()=>{AS.setAttribute('role','dialog');AS.setAttribute('aria-modal','true');cierra=abre(AS,$('.b-fil'))};
+addEventListener('popstate',()=>{lee();todo()});
+$('[data-cuantos]');lee();if(!ancha.matches)abiertos=new Set(['a','g']);todo();pon();
+})();
