@@ -3,10 +3,10 @@ window.TIENDA={
  "web": "sniperarchery.com",
  "nombre": "Sniperarchery",
  "razon": "Pedro Jesús Galiano Lerma",
- "logo": "img/logo.png",
+ "logo": "img/logo-negro.png",
  "logoWH": [
-  500,
-  94
+  640,
+  72
  ],
  "logoCajon": "img/logo-negro.png",
  "logoPie": "img/logo.png",
@@ -14,11 +14,7 @@ window.TIENDA={
  "telefono": "685 816 960",
  "whatsapp": "34685816960",
  "buscaTexto": "Busca garras, synchro, bípode…",
- "avisos": [
-  "Directo de fábrica, sin intermediarios",
-  "Enviamos a cualquier país",
-  "Más de 20 años en el tiro con arco"
- ],
+ "avisos": [],
  "textoEnvio": "Se calcula con tu dirección",
  "textoTienda": "Tienda",
  "textoRel": "También te puede servir",
@@ -82,6 +78,10 @@ window.TIENDA={
   },
   {
    "tipo": "crudo",
+   "id": "detalle"
+  },
+  {
+   "tipo": "crudo",
    "id": "compara"
   },
   {
@@ -92,12 +92,12 @@ window.TIENDA={
    "ids": [
     18757,
     18680,
-    21775,
-    18681,
     18667,
-    18733,
     29039,
-    18735
+    18735,
+    18733,
+    21775,
+    18681
    ],
    "verTodo": "tienda.html?c=accesorios",
    "verTodoT": "Ver todos los accesorios"

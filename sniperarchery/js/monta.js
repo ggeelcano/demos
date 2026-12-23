@@ -4,6 +4,8 @@
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], qs = new URLSearchParams(location.search);
   $$('[data-crudo]').forEach(d => { d.innerHTML = window.__sec(d.dataset.crudo); });
 
+  $('.menu>.cont')?.insertAdjacentHTML('beforeend', '<p class="menu-nota">Directo de fábrica a cualquier país</p>');
+
   // ---------- configurador ----------
   const f = $('.m-panel');
   if (f) {
