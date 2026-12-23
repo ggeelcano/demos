@@ -63,6 +63,22 @@
     $$('.gal figure').forEach(f => { f.hidden = c !== 'todo' && f.dataset.cat !== c; });
   }));
 
+  /* asistencia: mandar la ubicación por WhatsApp */
+  $$('[data-ubica]').forEach(a => {
+    const nota = a.parentElement.querySelector('.ubica-n'), rot = $('span', a);
+    let lista = false, busca = false;
+    a.addEventListener('click', e => {
+      if (lista || !navigator.geolocation) return;
+      e.preventDefault(); if (busca) return;
+      busca = true; rot.textContent = 'Buscando dónde estás…'; nota.textContent = 'Si el móvil te pide permiso, dale a permitir.';
+      const fin = (texto, aviso) => { busca = false; lista = true; a.href = 'https://wa.me/34608183461?text=' + encodeURIComponent(texto); rot.textContent = 'Abrir WhatsApp y enviar'; nota.textContent = aviso; };
+      navigator.geolocation.getCurrentPosition(p => {
+        const m = Math.max(5, Math.round(p.coords.accuracy / 5) * 5), q = p.coords.latitude.toFixed(5) + ',' + p.coords.longitude.toFixed(5);
+        fin(`Hola, necesito asistencia en carretera. Estoy aquí: https://maps.google.com/?q=${q} (margen de unos ${m} m)`, `Ubicación lista, con un margen de unos ${m}\u00a0m.`);
+      }, () => fin('Hola, necesito asistencia en carretera. Estoy en: ', 'No hemos podido ver dónde estás. Escríbenos la carretera y el kilómetro.'), { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 });
+    });
+  });
+
   /* planificador de maniobra */
   const svg = $('#plano');
   if (!svg) return;
