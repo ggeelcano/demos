@@ -3,7 +3,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], P = window.PRODS, de = id => P.find(p => p.id === id), LS = 'climbskin-muestra';
   const eur = n => n.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d)(?=,))/g, '.') + '\u00a0€', quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   // ---------- cesta: líneas { id, o: opción, q }
-  let C = []; try { C = JSON.parse(localStorage.getItem(LS) || '[]').filter(l => { const p = de(l.id); return p && !p.ag && l.q > 0 && (!p.op || (p.op[1][l.o] && !p.op[1][l.o][2])); }); } catch { }
+  let C = []; const lee = () => { try { C = JSON.parse(localStorage.getItem(LS) || '[]').filter(l => { const p = de(l.id); return p && !p.ag && l.q > 0 && (!p.op || (p.op[1][l.o] && !p.op[1][l.o][2])); }); } catch { } }; lee();
   const precio = l => { const p = de(l.id); return p.op ? p.op[1][l.o][1] : p.p; }, suma = () => C.reduce((a, l) => a + precio(l) * l.q, 0), uds = () => C.reduce((a, l) => a + l.q, 0);
   const envio = () => { if (C.length && C.every(l => de(l.id).dig)) return 0; const v = $('#pc')?.value.trim() || ''; return /^(35|38|51|52)\d{3}$/.test(v) ? 14.95 : 3.95; };
   function guarda() { try { localStorage.setItem(LS, JSON.stringify(C)); } catch { } pinta(); }
@@ -12,23 +12,32 @@
   function pinta() {
     const n = uds(), t = suma(), e = envio(); $$('[data-n]').forEach(x => { x.textContent = n; x.hidden = !n; }); $$('[data-abre-cesta]').forEach(x => x.setAttribute('aria-label', n ? `Tu cesta, ${n} ${n === 1 ? 'producto' : 'productos'}, ${eur(t)}` : 'Tu cesta, vacía'));
     $$('[data-lineas]').forEach(x => x.innerHTML = C.map(linea).join('') || '<li class="vacia" style="display:block;border:0">Todavía no has añadido nada.</li>'); $$('[data-sub]').forEach(x => x.textContent = eur(t)); $$('[data-env]').forEach(x => x.textContent = eur(e)); $$('[data-tot]').forEach(x => x.textContent = eur(t + e)); $$('[data-si=llena]').forEach(x => x.hidden = !n); $$('[data-si=vacia]').forEach(x => x.hidden = !!n); $$('[data-pagar]').forEach(x => x.textContent = 'Pagar ' + eur(t + e));
+    const av = $('#rped'); if (av) av.hidden = true; const dig = C.length > 0 && C.every(l => de(l.id).dig); ['pd', 'pc', 'pl'].forEach(i => { const x = $('#' + i); if (x) x.closest('.campo').hidden = dig; });
     const te = $('#tenv'); if (te) { const v = $('#pc').value.trim(); te.textContent = C.length && !e ? 'La tarjeta regalo va por correo electrónico, sin gastos de envío.' : e > 4 ? 'Envío a Canarias, Ceuta y Melilla.' : /^\d{5}$/.test(v) ? 'Envío a la Península y Baleares.' : 'El envío cambia según el código postal.'; }
   }
-  const cajon = $('#cajon'), abre = () => { if (cajon && !cajon.open) cajon.showModal(); }; cajon?.addEventListener('click', e => { if (e.target === cajon) cajon.close(); });
+  let toque = { t: -1e9 }; const cajon = $('#cajon'), abre = e => { if (cajon && !cajon.open) { cajon.showModal(); toque = { t: performance.now(), x: e.clientX, y: e.clientY }; } };
+  cajon?.addEventListener('click', e => {
+    if (performance.now() - toque.t < 400 && Math.hypot(e.clientX - toque.x, e.clientY - toque.y) < 30) { e.preventDefault(); e.stopPropagation(); } // segundo toque del mismo doble clic
+    else if (e.target === cajon) cajon.close();
+    else if ($('#fped') && e.target.closest('a.b')) { e.preventDefault(); cajon.close(); scrollTo(0, 0); } // ya está en la cesta: no se recarga ni se pierde lo escrito
+  }, true);
   window.CESTA = { ver: () => C.map(l => ({ ...l })), suma, uds, mete: (...a) => { mete(...a); guarda(); }, vacia: () => { C = []; guarda(); }, eur };
   document.addEventListener('click', e => {
     const z = e.target.closest('.zona'); if (z) return elige(z.closest('[data-mapa]'), z.dataset.z);
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-    if (d.add) { const caja = b.closest('.compra'), q = d.conUds !== undefined ? +$('output', caja).textContent : 1, o = +(d.o || 0); mete(d.add, q, o); guarda(); if (caja && $('output', caja)) $('output', caja).textContent = 1; abre(); }
-    else if (d.kit) { window.PIEL.find(x => x.id === d.kit).p.forEach(id => mete(id)); guarda(); abre(); }
+    if (d.add) { const caja = b.closest('.compra'), q = d.conUds !== undefined ? +$('output', caja).textContent : 1, o = +(d.o || 0); mete(d.add, q, o); guarda(); if (caja && $('output', caja)) $('output', caja).textContent = 1; abre(e); }
+    else if (d.kit) { window.PIEL.find(x => x.id === d.kit).p.forEach(id => mete(id)); guarda(); abre(e); }
     else if (d.uds) { const o = $('output', b.parentNode); o.textContent = lim(+o.textContent + +d.uds, 1, 20); }
     else if (d.l !== undefined) { const i = +d.l, m = +d.m, enCajon = !!b.closest('#cajon'); if (!m) C.splice(i, 1); else { C[i].q = Math.min(20, C[i].q + m); if (C[i].q < 1) C.splice(i, 1); } guarda(); const raiz = enCajon ? cajon : document; ($(`[data-l="${i}"][data-m="${m}"]`, raiz) || $('[data-cierra]', raiz) || $('h1'))?.focus?.(); }
-    else if (d.abreCesta !== undefined) abre(); else if (d.cierra !== undefined) cajon.close();
+    else if (d.abreCesta !== undefined) abre(e); else if (d.cierra !== undefined) cajon.close();
     else if (d.elige) elige(b.closest('[data-mapa]'), d.elige);
-    else if (b.classList.contains('menu-b')) b.setAttribute('aria-expanded', $('#menu').classList.toggle('abre-m'));
+    else if (b.classList.contains('menu-b')) { const ab = $('#menu').classList.toggle('abre-m'); b.setAttribute('aria-expanded', ab); if (ab && !e.detail) $('#menu a').focus(); } // con teclado, el foco entra en el menú
   });
+  const cab = $('.cab'), cierraM = () => { $('#menu').classList.remove('abre-m'); $('.menu-b').setAttribute('aria-expanded', false); };
+  cab.addEventListener('focusout', e => { if (e.relatedTarget && !cab.contains(e.relatedTarget)) cierraM(); }); addEventListener('pointerdown', e => { if (!cab.contains(e.target)) cierraM(); }); $('#menu').addEventListener('click', e => { if (e.target.closest('a')) cierraM(); });
   addEventListener('keydown', e => { const m = $('#menu'); if (e.key === 'Escape' && m.classList.contains('abre-m')) { m.classList.remove('abre-m'); const b = $('.menu-b'); b.setAttribute('aria-expanded', false); b.focus(); } });
-  addEventListener('storage', e => { if (e.key === LS) location.reload(); });
+  addEventListener('storage', e => { if (e.key === LS) { lee(); pinta(); } });
+  addEventListener('pageshow', e => { if (e.persisted && cajon?.open) cajon.close(); lee(); pinta(); }); // al volver atrás el navegador enseña la página como estaba
 
   // ---------- mapa de la piel
   function elige(m, id) { if (!m || !window.CONSEJO[id]) return; $$('[data-z]', m).forEach(z => z.toggleAttribute('data-si', z.dataset.z === id)); $$('[data-elige]', m).forEach(b => b.setAttribute('aria-pressed', b.dataset.elige === id)); const c = $('[data-consejo]', m); c.innerHTML = window.CONSEJO[id]; if (!quieto) c.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' }); }
@@ -37,14 +46,14 @@
   const cat = $('#cat'); if (cat) {
     const L = $$('li.pr', cat), ini = [...L]; let c = new URLSearchParams(location.search).get('c') || ''; if (!window.CATS.some(x => x[0] === c)) c = '';
     const ve = () => { const o = $('#orden').value, l = o ? [...ini].sort((a, b) => (de(a.dataset.id).ag || 0) - (de(b.dataset.id).ag || 0) || (de(a.dataset.id).p - de(b.dataset.id).p) * (o === 'sube' ? 1 : -1)) : ini; cat.append(...l); let n = 0; L.forEach(li => { li.hidden = !!c && li.dataset.c !== c; n += !li.hidden; }); $$('[data-c]', $('.filtros')).forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c)); $('#cuantos').textContent = n + (n === 1 ? ' producto' : ' productos'); };
-    $$('.filtros [data-c]').forEach(b => b.onclick = () => { c = b.dataset.c; history.replaceState(null, '', c ? '?c=' + c : location.pathname); ve(); }); $('#orden').onchange = ve; ve();
+    $$('.filtros [data-c]').forEach(b => b.onclick = () => { c = b.dataset.c; history.replaceState(null, '', c ? '?c=' + c : location.pathname); ve(); }); $('#orden').onchange = ve; ve(); addEventListener('pageshow', ve);
   }
 
   // ---------- formularios
-  const revisa = f => { for (const i of $$('input,textarea', f)) { const mal = !i.value.trim() ? 'Rellena este campo.' : i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value) ? 'Revisa el correo, parece incompleto.' : i.id === 'pc' && !/^\d{5}$/.test(i.value.trim()) ? 'El código postal tiene cinco cifras.' : ''; i.setCustomValidity(mal); if (mal) { i.reportValidity(); i.addEventListener('input', () => i.setCustomValidity(''), { once: true }); return false; } } return true; };
-  $('#fcon')?.addEventListener('submit', e => { e.preventDefault(); if (!revisa(e.target)) return; const r = $('#rcon'); r.hidden = false; r.textContent = 'Esto es una muestra, así que el mensaje no se ha enviado. En la web definitiva llegaría al correo de Climbskin.'; });
-  $('#fped')?.addEventListener('submit', e => { e.preventDefault(); if (!revisa(e.target)) return; const r = $('#rped'); r.hidden = false; r.textContent = `Esto es una muestra y no se cobra nada. En la web definitiva aquí se abriría el pago con ${$('[name=pago]:checked').value.replace('Tarjeta', 'tarjeta')} por ${eur(suma() + envio())}.`; });
-  $('#pc')?.addEventListener('input', pinta);
+  const revisa = f => { for (const i of $$('input,textarea', f)) { if (i.closest('[hidden]')) continue; const mal = !i.value.trim() ? 'Rellena este campo.' : i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value) ? 'Revisa el correo, parece incompleto.' : i.id === 'pc' && !/^\d{5}$/.test(i.value.trim()) ? 'El código postal tiene cinco cifras.' : ''; i.setCustomValidity(mal); if (mal) { i.reportValidity(); i.addEventListener('input', () => i.setCustomValidity(''), { once: true }); return false; } } return true; };
+  $('#fcon')?.addEventListener('submit', e => { e.preventDefault(); if (!revisa(e.target)) return; const r = $('#rcon'); r.hidden = false; r.textContent = 'Esto es una muestra, así que el mensaje no se ha enviado. En la web definitiva llegaría al correo de Climbskin.'; r.scrollIntoView({ block: 'nearest' }); });
+  $('#fped')?.addEventListener('submit', e => { e.preventDefault(); if (!revisa(e.target)) return; const r = $('#rped'); r.hidden = false; r.textContent = `Esto es una muestra y no se cobra nada. En la web definitiva aquí se abriría el pago con ${$('[name=pago]:checked').value.replace('Tarjeta', 'tarjeta')} por ${eur(suma() + envio())}.`; r.scrollIntoView({ block: 'nearest' }); });
+  $('#pc')?.addEventListener('input', pinta); $$('[name=pago]').forEach(i => i.onchange = () => { $('#rped').hidden = true; });
 
   // ---------- discos colgados: se balancean solos y con el movimiento de la página
   const pen = $('[data-pendulo]'); if (pen && !quieto) {
@@ -72,7 +81,7 @@
       x.save(); x.beginPath(); x.ellipse(X, top, r, ry, 0, 0, 7); x.fillStyle = '#3a4047'; x.fill(); x.clip(); for (let q = r; q > r * .42; q -= 1.35) { x.beginPath(); x.ellipse(X, top, q, q * .30, 0, 0, 7); x.strokeStyle = (Math.round(q * 3) % 2) ? 'rgba(150,160,170,.55)' : 'rgba(12,14,16,.7)'; x.lineWidth = .7; x.stroke(); } x.beginPath(); x.ellipse(X, top, 15.5, 4.7, 0, 0, 7); x.fillStyle = '#f7f5f2'; x.fill(); x.beginPath(); x.ellipse(X, top, 12.5, 3.6, 0, 0, 7); x.fillStyle = '#f0a07f'; x.fill(); x.beginPath(); x.ellipse(X, top + 1.3, 11, 2.6, 0, 0, 7); x.fillStyle = '#5a3a2e'; x.fill(); x.restore();
     }
     const paso = () => { const t = meta(), d = t - X; if (Math.abs(d) < .3 || !visto) { X = t; dibuja(); corre = false; return; } X += d * .22; dibuja(); requestAnimationFrame(paso); }, arranca = () => { if (!corre && visto && m) { corre = true; requestAnimationFrame(paso); } };
-    im.onload = () => { m = muestra(); X = meta(); dibuja(); }; im.width = im.height = 400; im.src = 'img/espiral.svg'; new ResizeObserver(mide).observe(cv); new IntersectionObserver(([e]) => { visto = e.isIntersecting; arranca(); }, { rootMargin: '80px' }).observe(cv); addEventListener('scroll', arranca, { passive: true }); window.TIRA = () => ({ X, W, meta: meta() });
+    im.onload = () => { m = muestra(); X = meta(); dibuja(); }; im.width = im.height = 400; im.src = 'img/espiral.svg'; new ResizeObserver(mide).observe(cv); cv.addEventListener('contextrestored', mide); new IntersectionObserver(([e]) => { visto = e.isIntersecting; arranca(); }, { rootMargin: '80px' }).observe(cv); addEventListener('scroll', arranca, { passive: true }); window.TIRA = () => ({ X, W, meta: meta() });
   }
   pinta();
 })();
