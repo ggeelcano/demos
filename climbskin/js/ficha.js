@@ -1,6 +1,6 @@
 // Ficha de producto: producto.html?p=<id>
 const $ = s => document.querySelector(s), P = window.PRODS, q = new URLSearchParams(location.search).get('p'), p = P.find(x => x.id === q) || P[0], eur = window.CESTA.eur, cat = window.CATS.find(c => c[0] === p.c);
-document.title = p.n + ', ' + p.s.toLowerCase() + '. Climbskin'; $('#fcat').textContent = cat[1]; $('#fcat').href = 'tienda.html?c=' + cat[0]; $('#fn').textContent = p.n; $('#fs').textContent = p.s; $('#fp').textContent = eur(p.p); $('#fd').textContent = p.d; $('#fk').innerHTML = p.k.map(k => `<li>${k}</li>`).join(''); $('#fk').hidden = !p.k.length;
+document.title = p.n + '. ' + p.s + '. Climbskin'; $('#fcat').textContent = cat[1]; $('#fcat').href = 'tienda.html?c=' + cat[0]; $('#fn').textContent = p.n; $('#fs').textContent = p.s; $('#fp').textContent = eur(p.p); $('#fd').textContent = p.d; $('#fk').innerHTML = p.k.map(k => `<li>${k}</li>`).join(''); $('#fk').hidden = !p.k.length;
 $('#fu').innerHTML = p.u ? '<h2>Cómo se usa</h2>' + p.u.map(u => `<p style="margin-bottom:8px">${u}</p>`).join('') : '';
 const op = window.OPINA.filter(o => o.p === p.id); $('#fr').innerHTML = op.length ? '<h2>Opiniones</h2>' + op.map(o => `<blockquote style="margin-bottom:16px"><p style="margin:0">${o.t}</p><footer class="gr">${o.n}</footer></blockquote>`).join('') : '';
 if (p.dig) $('.envio').innerHTML = '<p>Se manda por correo electrónico, sin gastos de envío.</p>';
