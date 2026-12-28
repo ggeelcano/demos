@@ -3,6 +3,7 @@ const $ = s => document.querySelector(s), P = window.PRODS, q = new URLSearchPar
 document.title = p.n + ', ' + p.s.toLowerCase() + '. Climbskin'; $('#fcat').textContent = cat[1]; $('#fcat').href = 'tienda.html?c=' + cat[0]; $('#fn').textContent = p.n; $('#fs').textContent = p.s; $('#fp').textContent = eur(p.p); $('#fd').textContent = p.d; $('#fk').innerHTML = p.k.map(k => `<li>${k}</li>`).join(''); $('#fk').hidden = !p.k.length;
 $('#fu').innerHTML = p.u ? '<h2>Cómo se usa</h2>' + p.u.map(u => `<p style="margin-bottom:8px">${u}</p>`).join('') : '';
 const op = window.OPINA.filter(o => o.p === p.id); $('#fr').innerHTML = op.length ? '<h2>Opiniones</h2>' + op.map(o => `<blockquote style="margin-bottom:16px"><p style="margin:0">${o.t}</p><footer class="gr">${o.n}</footer></blockquote>`).join('') : '';
+if (p.dig) $('.envio').innerHTML = '<p>Se manda por correo electrónico, sin gastos de envío.</p>';
 const b = $('#fa'); b.dataset.add = p.id; if (p.ag) { b.disabled = true; b.textContent = 'Agotado'; $('.ficha .paso').hidden = true; }
 if (p.op) { const f = $('#fo'), i0 = p.op[1].findIndex(o => !o[2]); f.hidden = false; f.innerHTML = `<legend>${p.op[0]}</legend><div>${p.op[1].map(([t, , no], i) => `<label><input type="radio" name="op" value="${i}"${i === i0 ? ' checked' : ''}${no ? ' disabled' : ''}><span>${t}</span></label>`).join('')}</div>`; const pon = i => { b.dataset.o = i; $('#fp').textContent = eur(p.op[1][i][1]); }; f.addEventListener('change', e => pon(+e.target.value)); pon(i0); }
 // fotos (y el bote en 3D en la crema de manos)
