@@ -35,6 +35,7 @@ const estampar=(base,a,b)=>{
 };
 const grupo=(p,t)=>p.g?Object.keys(p.g).find(k=>p.g[k].includes(t)):null;
 const vale=(p,o,t)=>typeof o.p==='number'?o.p:(t?o.p[grupo(p,t)]:Math.min(...Object.values(o.p)));
+const junto=t=>esc(t).replace(/[^\s<>]+-[^\s<>]+/g,'<span class="nw">$&</span>');
 const desde=p=>p.sinPrecio?0:p.est||Math.min(...p.op.map(o=>vale(p,o)));
 // lo mismo, contando que lleve logo (hay prendas que tambien se venden lisas)
 const conLogo=p=>p.op?p.op.filter(o=>!o.sin):[];
@@ -76,7 +77,7 @@ const vistaDe=(p,t)=>p.x.find(v=>v.t===t);
 // color con el que se ensena cada prenda en las tarjetas y en su ficha
 const inicial=p=>p.c.find(c=>c.id===C.ini[p.s]&&!agotado(p,c.id))||p.c.find(c=>!agotado(p,c.id))||p.c[0];
 const tarjeta=(p,fam)=>{const c=(fam&&p.c.find(x=>x.f===fam&&!agotado(p,x.id)))||inicial(p),m=vistaDe(p,'modelo');
- return`<article class="tar"><a class="ph" href="#/p/${p.s}${c!==inicial(p)?'/'+c.id:''}" tabindex="-1" aria-hidden="true"><img src="${foto(p,c)}" alt="" loading="lazy" width="900" height="1000">${m?`<img class="dos" src="${m.f}" alt="" loading="lazy">`:''}</a><p class="ref">${esc(p.ref)}</p><h3><a href="#/p/${p.s}${c!==inicial(p)?'/'+c.id:''}">${esc(p.n)}</a></h3><p class="pr">${p.sinPrecio?'Precio a consultar':`${varia(p)?'<small>Desde</small> ':''}${eur(desde(p))}`}</p>${puntos(p)}</article>`};
+ return`<article class="tar"><a class="ph" href="#/p/${p.s}${c!==inicial(p)?'/'+c.id:''}" tabindex="-1" aria-hidden="true"><img src="${foto(p,c)}" alt="" loading="lazy" width="900" height="1000">${m?`<img class="dos" src="${m.f}" alt="" loading="lazy">`:''}</a><p class="ref">${esc(p.ref)}</p><h3><a href="#/p/${p.s}${c!==inicial(p)?'/'+c.id:''}">${junto(p.n)}</a></h3><p class="pr">${p.sinPrecio?'Precio a consultar':`${varia(p)?'<small>Desde</small> ':''}${eur(desde(p))}`}</p>${puntos(p)}</article>`};
 const tarjetaDis=()=>`<article class="tar"><a class="ph" href="#/disena" tabindex="-1" aria-hidden="true"><img src="im/camiseta/BK-f.webp" alt="" loading="lazy" width="760" height="900"></a><p class="ref">CAMISETA DTF</p><h3><a href="#/disena">Camiseta que diseñas tú</a></h3><p class="pr"><small>Desde</small> ${eur(C.camiseta.precio)}</p><div class="puntos mini">${C.camiseta.c.filter((_,k)=>k%7===0).slice(0,8).map(c=>`<span class="pt" style="--a:${c.h}"></span>`).join('')}<span class="mas">+${C.camiseta.c.length-8}</span></div></article>`;
 const CLAIMS=[['camion','Envío a toda España','5,50 € por pedido'],['camiseta','Sin pedido mínimo','Desde una sola unidad'],['capas','Personalización DTF','Logos, diseños y nombres'],['papel','Presupuesto a medida','Para empresas, clubes y eventos']];
 const miga=l=>`<nav class="miga" aria-label="Estás en"><a href="#/">Inicio</a> / ${l.map(([t,h])=>h?`<a href="${h}">${esc(t)}</a>`:esc(t)).join(' / ')}</nav>`;
@@ -181,7 +182,7 @@ const ficha=(s,col)=>{
  const comb=[].concat(p.combina||[]);const rel=[...comb.map(s=>P[s]),...C.prendas.filter(x=>x!==p&&!comb.includes(x.s)&&x.dep.includes(dep)&&(x.tipo!==p.tipo||linea(x.s)===linea(p.s)))].slice(0,4);
  cont.innerHTML=`<div class="wrap">${miga([['Tienda','#/tienda'],[D[dep].n,'#/tienda/'+dep],[p.n]])}
  <div class="ficha"><div class="gal"><div class="minis" id="minis"></div><figure class="gr" id="gr"></figure></div>
- <div class="f-inf">${sello(p)}<h1>${esc(p.n)}</h1><p class="des">${esc(p.desc)}</p><p class="f-pr" id="fP"></p>
+ <div class="f-inf">${sello(p)}<h1>${junto(p.n)}</h1><p class="des">${esc(p.desc)}</p><p class="f-pr" id="fP"></p>
   <div class="blq"><div class="et"><div>Color <span id="cN"></span></div></div><div class="cfoto" id="cols">${p.c.map(c=>`<button type="button" data-c="${c.id}" class="${agotado(p,c.id)?'ag':''}" aria-label="${esc(c.n)}${agotado(p,c.id)?', agotado':''}" title="${esc(c.n)}"><img src="${foto(p,c,1)}" alt="" loading="lazy" width="360" height="400"></button>`).join('')}</div>${unica?'<p class="stock" id="stk" role="status"></p>':''}</div>
   ${unica?'':`<div class="blq" id="bT"><div class="et"><div>${p.tipo==='Calzado'?'Número':'Talla'} <span id="tN2"></span></div>${medidas?'<button type="button" id="guia">Guía de tallas</button>':''}</div>${grupos.map(([n,l])=>`<div class="tallas">${n?`<span class="gt">${n}</span>`:''}${l.map(t=>`<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`).join('')}<p class="stock" id="stk" role="status"></p></div>`}
   ${p.sinPrecio?`<div class="blq"><p class="nota" style="margin:0 0 14px">Este modelo tiene el precio a consultar. Dinos tu número y cuántos pares necesitas y te lo pasamos.</p><a class="btn rojo full" id="pide" target="_blank" rel="noopener">Pedir precio por WhatsApp</a></div>`:`<div class="blq"><div class="et"><div>Personalización <span>${lisa?'opcional':'logo incluido en el precio'}</span></div></div>
