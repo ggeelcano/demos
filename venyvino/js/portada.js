@@ -16,8 +16,11 @@ $('#abre').addEventListener('click', () => { const t = barra.offsetHeight - fijo
 pon(0);
 // lo que la portada queda por debajo de la pantalla antes de empezar a bajar
 const sobra = () => $('.txt').style.setProperty('--so', Math.max(0, fijo.getBoundingClientRect().bottom - innerHeight) + 'px'); addEventListener('scroll', sobra, { passive: true }); addEventListener('resize', sobra); sobra(); document.fonts.ready.then(sobra); addEventListener('load', sobra);
+// si el 3D falla, o el móvil se queda sin memoria a mitad, se queda la foto
+function sin(e) { console.warn('Sin 3D:', e.message); if (S) S.op.fijo = true; S = null; barra.classList.add('sin3d'); fijo.classList.remove('va'); pon(0); cu.classList.remove('no'); fase = 2; cuenta(); fase = 0; window.LISTO = 2; }
+$('#c').addEventListener('webglcontextlost', () => { if (window.LISTO === 1) sin(Error('la gráfica se ha parado')); });
 try {
   const [E, { escena }] = await Promise.all([import('./etiquetas.js'), import('./escena.js')]); const [, logo] = await Promise.all([E.fuentes(), E.carga('img/logo.webp')]);
-  S = window.S = await escena($('#c'), { logo, fondo: 'img/fondo.webp', brillo: .85, toque: fijo, guarda: /cartel/.test(location.hash), alMover: p => pon(p < .115 ? 0 : p < .44 ? 1 : p < .9 ? 2 : 3) });
-  S.vinoPrimero(v); const lee = () => { S.progreso(avance()); }; addEventListener('scroll', lee, { passive: true }); addEventListener('resize', lee); S.salta(avance()); await S.arranca(); fijo.classList.add('va'); window.LISTO = 1;
-} catch (e) { console.warn('Sin 3D:', e.message); barra.classList.add('sin3d'); fijo.classList.remove('va'); pon(0); cu.classList.remove('no'); fase = 2; cuenta(); fase = 0; window.LISTO = 2; }
+  S = window.S = await escena($('#c'), { logo, toque: fijo, guarda: /cartel/.test(location.hash), alMover: p => pon(p < .115 ? 0 : p < .44 ? 1 : p < .9 ? 2 : 3) });
+  S.vinoPrimero(v); const lee = () => { S?.progreso(avance()); }; addEventListener('scroll', lee, { passive: true }); addEventListener('resize', lee); S.salta(avance()); await S.arranca(); fijo.classList.add('va'); window.LISTO = 1;
+} catch (e) { sin(e); }

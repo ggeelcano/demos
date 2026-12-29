@@ -31,8 +31,8 @@ export function frontal(v, logo) {
   const m = 46; x.lineWidth = 3; x.strokeRect(m, m, w - 2 * m, h - 2 * m); x.lineWidth = 1; x.strokeRect(m + 9, m + 9, w - 2 * m - 18, h - 2 * m - 18);
   if (logo) { const l = tintado(logo, v.tinta, 236); x.drawImage(l, 0, 0, l.width, Math.round(l.height * .72), (w - 236) / 2, 86, 236, l.height * .72); }
   paisaje(x, m + 10, 286, w - 2 * m - 20, 470, v.sem, v.tinta, v.papel); x.lineWidth = 2; x.beginPath(); x.moveTo(m + 9, 756); x.lineTo(w - m - 9, 756); x.stroke();
-  const z = ajusta(x, v.nombre, '500 $px Bodoni', w - 190, 158); x.textBaseline = 'middle'; x.fillText(v.nombre, w / 2, 874);
-  x.font = '500 41px Figtree'; x.fillText(v.uva, w / 2, 966); x.font = '400 35px Figtree'; x.fillText([v.crianza, v.ano].filter(Boolean).join(', '), w / 2, 1020);
+  const z = ajusta(x, v.nombre, '500 $px Bodoni', w - 190, 158); x.textBaseline = 'middle'; const col = /[gjpqy]/.test(v.nombre) ? 1 : 0; x.fillText(v.nombre, w / 2, 874 - col * 18);
+  x.font = '500 41px Figtree'; x.fillText(v.uva, w / 2, 966 + col * 10); x.font = '400 35px Figtree'; x.fillText([v.crianza, v.ano].filter(Boolean).join(', '), w / 2, 1020 + col * 6);
   x.font = '400 25px Figtree'; x.globalAlpha = .85; x.fillText(`75 cl    ${v.grado} % vol.    Etiqueta de muestra`, w / 2, 1098); x.globalAlpha = 1; return c;
 }
 export function trasera(v, logo) {
@@ -43,8 +43,8 @@ export function trasera(v, logo) {
   const R = azar(v.sem); x.fillStyle = '#fff'; x.fillRect(470, 552, 236, 180); x.fillStyle = '#111'; for (let q = 484; q < 690;) { const g = 2 + (R() * 3 | 0) * 2; x.fillRect(q, 566, g, 150); q += g + 2 + (R() * 3 | 0) * 2; } return c;
 }
 export function colgante(v, precio) { // la etiqueta de estraza que cuelgan en la tienda
-  const w = 360, h = 640, [c, x] = lienzo(w, h), R = azar(v.sem + 9); x.beginPath(); x.moveTo(90, 0); x.lineTo(270, 0); x.lineTo(w, 96); x.lineTo(w, h); x.lineTo(0, h); x.lineTo(0, 96); x.closePath(); x.clip(); x.fillStyle = '#c39a68'; x.fillRect(0, 0, w, h);
+  const w = 360, h = 640, [c, x] = lienzo(w, h), R = azar(v.sem + 9); x.beginPath(); x.moveTo(90, 0); x.lineTo(270, 0); x.lineTo(w, 96); x.lineTo(w, h); x.lineTo(0, h); x.lineTo(0, 96); x.closePath(); x.clip(); x.fillStyle = '#b8966a'; x.fillRect(0, 0, w, h);
   for (let i = 0; i < 1500; i++) { x.fillStyle = R() > .5 ? 'rgba(255,235,200,.16)' : 'rgba(85,52,20,.15)'; x.fillRect(R() * w, R() * h, 2 + R() * 9, 1); }
-  x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(180, 62, 21, 0, 7); x.fill(); x.globalCompositeOperation = 'source-over'; x.strokeStyle = '#8f6738'; x.lineWidth = 9; x.beginPath(); x.arc(180, 62, 26, 0, 7); x.stroke();
+  x.fillStyle = '#1a100a'; x.beginPath(); x.arc(180, 62, 17, 0, 7); x.fill(); x.strokeStyle = '#8a673c'; x.lineWidth = 9; x.beginPath(); x.arc(180, 62, 25, 0, 7); x.stroke();
   x.fillStyle = '#2a1a10'; x.textAlign = 'center'; const z = ajusta(x, v.nombre, '600 $px Caveat', 310, 92); x.fillText(v.nombre, 180, 215); x.font = '500 56px Caveat'; ajusta(x, v.uva, '500 $px Caveat', 310, 56); x.fillText(v.uva, 180, 290); x.font = '700 132px Caveat'; x.fillText(precio.toFixed(2).replace('.', ','), 172, 460); x.font = '600 62px Caveat'; x.fillText('euros', 180, 545); return c;
 }
