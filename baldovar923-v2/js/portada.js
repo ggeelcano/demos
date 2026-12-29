@@ -1,5 +1,6 @@
 // El viaje de la portada: de la noche a la primera etiqueta y de etiqueta en etiqueta. Todo depende del desplazamiento; nada se secuestra.
-import { T, botella, letras, visor, encuadra, circulo, cerca, mira, lim, suave, reducido } from './botella.js';
+import { T, botella, letras, visor, prepara, encuadra, circulo, cerca, mira, lim, suave, reducido } from './botella.js';
+import { dePie } from './util.js';
 import { DIB, TINTA } from './etiquetas.js';
 import { noche } from './noche.js';
 import './franjas.js';
@@ -7,19 +8,19 @@ import './franjas.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], V = window.VINOS, N = V.length;
 const via = $('.viaje'), esc = $('.escena'), cv = $('#bot'), cie = $('#cielo'), cas = $('.casa'), noc = $('.noche'), nom = $$('.nom'), pan = $$('.pan'), lem = $$('.lema'), cub = $('.cubierta'), qui = $('.quieta'), indice = $('.indice'), ind = $$('.indice [data-i]');
 const VIAJE = .74, REPOSO = .32, tinta = V.map(v => new T.Color().setStyle(DIB[v.id].tinta || TINTA, T.LinearSRGBColorSpace));
-let W = 1, H = 1, Hs = 1, C = null, K = 1000, s = 0, meta = 0, salto = null, R = null, mundo = null, cam = null, B = [], act = -2, visto = true, sucio = true, arr = null, quieta = 0, imp = 0, antes = 0, tono = '', vuela = false;
+let W = 1, H = 1, Hs = 1, C = null, K = 1000, s = 0, meta = 0, salto = null, R = null, mundo = null, cam = null, B = [], act = -2, visto = true, sucio = true, arr = null, quieta = 0, imp = 0, antes = 0, tono = '', vuela = false, lejos = false;
 const cielo = noche(cie), DEPIE = matchMedia('(max-width:759px),(max-aspect-ratio:21/20)');
 
 // ---------- medidas ----------
 function encaje() { // dónde descansa la botella
-  return DEPIE.matches ? { alto: Hs * .98, arriba: Hs * .02 - 112, x: W * (W < 760 ? .64 : .7) } : { alto: H * 1.14, arriba: H * -.115, x: W / 2 };
+  return DEPIE.matches ? dePie(W, Hs * .98, Hs - 126) : { alto: H * 1.14, arriba: H * -.115, x: W / 2 };
 }
 function mide() {
   const r = esc.getBoundingClientRect(); W = r.width; H = r.height; Hs = $('.regla').offsetHeight || H; C = encaje();
   const tejado = cas.offsetTop + cas.offsetHeight * (16 / 515);
   // radio de etiqueta con el que el círculo tapa la pantalla entera
   for (K = 200; ; K *= 1.02) { const a = Math.asin(Math.min(1, W / 2 / K)), y = H / 2 / K; if (W / 2 / K < .78 && a * a + y * y < .8) break; }
-  cielo.mide(tejado); if (R) R.setSize(W, H, false); else if (qui && act >= 0) qui.style.left = C.x + paso(V[act]) + 'px'; via.style.height = (1 + (VIAJE + REPOSO) * N) * H + 'px'; sucio = true;
+  cielo.mide(tejado); if (R) R.mide(W, H); if (qui && act >= 0) foto(act); via.style.height = (1 + (VIAJE + REPOSO) * N) * H + 'px'; sucio = true;
 }
 const deY = y => { let p = y / H - .04; if (p < 0) return 0; for (let k = 0; k < N; k++) { if (p < VIAJE) return k + p / VIAJE; p -= VIAJE; if (p < REPOSO) return k + 1; p -= REPOSO; } return N; };
 const aY = k => k ? (.04 + k * VIAJE + (k - 1) * REPOSO + REPOSO * .45) * H : 0;
@@ -29,11 +30,14 @@ const paso = v => DEPIE.matches ? 0 : (v.hueco - v.n.length / 2) * .6 * letra(v)
 
 const tema = $('meta[name=theme-color]'), barra = () => { tema.content = !visto ? '#ffffff' : act < 0 ? '#01205c' : V[act].bg; }; // la barra del navegador del móvil, del color del vino
 
+// la foto de la botella hace de suplente hasta que su 3D está listo (o si no hay 3D), en el mismo sitio y al mismo tamaño
+function foto(i) { qui.hidden = i < 0 || !!B[i]; if (qui.hidden) return; const u = `img/w/bot-${V[i].id}-f.webp`; if (qui.getAttribute('src') !== u) qui.src = u; qui.style.cssText = `left:${C.x + paso(V[i])}px;top:${C.arriba - C.alto / 108}px;height:${C.alto * 2300 / 2160}px`; }
+
 // ---------- pintar un instante ----------
 function pon(i) { // vino i en primer plano (-1: la noche)
   if (i === act) return; act = i; barra();
   nom.forEach((e, k) => e.classList.toggle('on', k === i)); pan.forEach((e, k) => { e.classList.toggle('on', k === i); e.inert = k !== i; }); ind.forEach((e, k) => e.setAttribute('aria-current', k === i));
-  esc.style.backgroundColor = i < 0 ? '#01205c' : V[i].bg; noc.style.visibility = i < 0 ? '' : 'hidden'; cv.style.visibility = i < 0 ? 'hidden' : ''; indice.style.visibility = i < 0 ? 'hidden' : ''; if (qui) { qui.hidden = !!R || i < 0; if (!qui.hidden) { qui.src = `img/w/bot-${V[i].id}-f.webp`; qui.style.left = C.x + paso(V[i]) + 'px'; } }
+  esc.style.backgroundColor = esc.dataset.sube = i < 0 ? '#01205c' : V[i].bg; noc.style.visibility = i < 0 ? '' : 'hidden'; cv.style.visibility = i < 0 ? 'hidden' : ''; indice.style.visibility = i < 0 ? 'hidden' : ''; if (qui) foto(i);
 }
 function tinte(t) { if (t !== tono) { tono = t; esc.dataset.tono = t; document.dispatchEvent(new CustomEvent('tono')); } }
 function cuadro(A, Z1, t, ahora) { // de A a Z1 (índices de vino, -1 = noche)
@@ -46,7 +50,7 @@ function cuadro(A, Z1, t, ahora) { // de A a Z1 (índices de vino, -1 = noche)
   const fuera = suave(.03, .2, z), n = nom[i], p = pan[i];
   p.style.opacity = 1 - fuera; p.style.visibility = fuera > .98 ? 'hidden' : ''; n.style.opacity = 1 - suave(.12, .42, z); n.style.transform = z ? `scale(${1 + (Z - 1) * .3})` : ''; n.style.transformOrigin = `${dx}px ${dy}px`;
   indice.style.opacity = 1 - fuera; indice.style.visibility = fuera > .98 ? 'hidden' : ''; { const k = c.R * C.alto * Z, a = Math.abs(cx - 70) / k, y = (cy - 32) / k; tinte(v.osc || (a < .795 && Math.asin(a) ** 2 + y * y < .846) ? 'osc' : 'cla'); }
-  const b = B[i]; if (!R || !b) return; for (const o of B) if (o) o.m.visible = o === b;
+  const b = B[i]; if (!R || !b) { if (qui) qui.style.opacity = 1 - fuera; return; } for (const o of B) if (o) o.m.visible = o === b;
   const ent = Math.round(b.giro / 6.28318) * 6.28318, fr = suave(0, .16, z); b.m.rotation.y = b.giro + (ent - b.giro) * fr; if (z > .16) b.giro = 0;
   encuadra(cam, W, H, { ...C, x: dx, z: Z, dx, dy, cx, cy }); b.u.uCubre.value = suave(.55, .95, z); b.u.uLin.value = 1 - .62 * lema;
   if (A >= 0 && A !== Z1) b.u.uTinta.value.lerpColors(tinta[A], tinta[Z1], suave(.43, .57, t)); else b.u.uTinta.value.copy(tinta[i]);
@@ -55,7 +59,7 @@ function cuadro(A, Z1, t, ahora) { // de A a Z1 (índices de vino, -1 = noche)
 
 // ---------- bucle ----------
 function vuelta(ahora) {
-  requestAnimationFrame(vuelta); const dt = Math.min(.05, (ahora - antes) / 1000); antes = ahora; if (!visto || document.hidden) return;
+  requestAnimationFrame(vuelta); const dt = Math.min(.05, (ahora - antes) / 1000); antes = ahora; if (document.hidden || (!visto && !sucio)) return; if (R && act >= 0 && R.late(dt)) sucio = true;
   if (salto) { const t = lim((ahora - salto.t0) / 1250), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; cuadro(salto.a, salto.b, e, ahora); if (t >= 1) { s = meta = salto.b + 1; salto = null; sucio = true; } return; }
   meta = deY(Math.max(0, -via.getBoundingClientRect().top)); const d = meta - s;
   if (Math.abs(d) > .0004) { s = reducido ? Math.round(meta) : Math.abs(d) > 1.6 ? meta : s + d * (1 - Math.exp(-dt * 11)); sucio = true; } else s = meta;
@@ -82,11 +86,12 @@ const suelta = e => { if (!arr || e.pointerId !== arr.id) return; if (e.timeStam
 addEventListener('pointerup', suelta); addEventListener('pointercancel', suelta);
 
 new IntersectionObserver(l => { visto = l[0].isIntersecting; barra(); if (visto) sucio = true; else { vuela = false; document.documentElement.removeAttribute('data-vuela'); } }).observe(via); new ResizeObserver(() => mide()).observe(esc);
+new IntersectionObserver(l => { lejos = !l[0].isIntersecting; if (R) { R.duerme(lejos); sucio = true; } }, { rootMargin: '60% 0px' }).observe(via); // lejos de la pantalla, el lienzo suelta su memoria
 (async () => {
   await letras(); mide(); pon(-1); $('.titulo').classList.add('pintado'); requestAnimationFrame(vuelta);
   try {
-    R = visor(cv, 1.75); mundo = new T.Scene(); cam = new T.PerspectiveCamera(16, 1, .1, 400); const an = Math.min(8, R.capabilities.getMaxAnisotropy()); mide();
-    await Promise.all(V.map(async (v, i) => { const b = await botella(v.id, an); b.m.visible = false; mundo.add(b.m); B[i] = b; sucio = true; })); esc.classList.add('con3d');
+    R = visor(cv); R.alVolver = () => { sucio = true; }; R.duerme(lejos); mundo = new T.Scene(); cam = new T.PerspectiveCamera(16, 1, .1, 400); const an = Math.min(8, R.capabilities.getMaxAnisotropy()); mide();
+    await Promise.all(V.map(async (v, i) => { const b = await botella(v.id, an); mundo.add(b.m); await prepara(R, mundo, cam, b); b.m.visible = false; B[i] = b; if (act === i) foto(i); sucio = true; })); esc.classList.add('con3d');
     for (const b of B) { if (act >= 0) break; for (const o of B) o.m.visible = o === b; encuadra(cam, W, H, { ...C }); mira(b, cam); R.render(mundo, cam); await new Promise(requestAnimationFrame); } // cada botella se estrena mientras se ve la noche, para que luego no haya tirones
   } catch (e) { console.warn('Sin 3D:', e.message); R = null; esc.classList.add('sin3d'); act = -2; }
   sucio = true;
