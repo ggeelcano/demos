@@ -1,0 +1,36 @@
+/* Tu talla: lo que rodea al medidor */
+#medidor .anillero[data-paso=inicio] .an-r{min-height:min(calc(100svh - var(--ca) - 36px - var(--av,0px)),780px)}
+#medidor .an-h p{margin-top:12px;max-width:46ch}
+@media (min-width:761px) and (min-height:601px){#medidor .anillero[data-paso=inicio] .an-r{min-height:clamp(560px,calc(100svh - var(--ca) - 38px - var(--av,0px)),800px)}}
+/* anillos de la talla encontrada: cerca del medidor, para que asomen */
+#tuyos{padding-top:clamp(34px,4vw,60px)}
+#tuyos:has(+#papel){padding-bottom:clamp(10px,2vw,30px)}
+#tuyos h2{outline:0}
+/* tira de papel y tabla */
+.pt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(40px,8vw,130px);align-items:start}
+.pt h2+p{margin-top:22px}
+.pt p+p{margin-top:12px}
+.pt p{max-width:52ch}
+.pt .mm{margin-top:28px;max-width:420px}
+.pt table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.pt caption{text-align:left;font:400 26px/1.1 var(--ft);padding-bottom:12px}
+.pt :is(td,th){text-align:left;font-weight:400;padding:11px 14px;border-bottom:1px solid var(--l)}
+.pt thead th{color:var(--g);font-size:16px;vertical-align:bottom;line-height:1.25}
+.pt tbody th{font:400 26px/1.1 var(--ft)}
+.pt tr{transition:background .25s}
+.pt tr.on{background:var(--s)}
+/* consejos */
+.cj{display:grid;grid-template-columns:1fr 1fr}
+.cj .im{position:relative;min-height:560px}
+.cj .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cj .tx{padding:clamp(44px,6vw,92px) clamp(16px,6vw,92px)}
+.cj dl{margin:26px 0 24px}
+.cj dl div{padding:14px 0;border-top:1px solid var(--l)}
+.cj dt{font:400 23px/1.2 var(--ft)}
+.cj dd{margin:4px 0 0;color:var(--g)}
+.cj .b{margin-top:18px}
+@media (max-width:900px){
+  .pt,.cj{grid-template-columns:minmax(0,1fr)}
+  .cj .tx{padding-left:var(--m);padding-right:var(--m)}
+  .cj .im{min-height:0;aspect-ratio:1/1}
+}

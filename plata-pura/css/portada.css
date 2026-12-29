@@ -1,0 +1,51 @@
+/* Portada: el plató en 3D se queda quieto mientras la página avanza por sus tres joyas */
+.plato{height:calc(100svh - var(--ca) + 190vh)}
+.fijo{position:sticky;top:var(--ca);height:calc(100svh - var(--ca));min-height:480px;overflow:hidden;background:#dcd6cd;cursor:grab;outline-offset:-4px;user-select:none;-webkit-user-select:none}
+.fijo.agarra{cursor:grabbing}
+.pos,.fijo canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fijo canvas{opacity:0;transition:opacity .7s}
+.fijo.vivo canvas{opacity:1}
+.pasos{position:absolute;left:var(--m);bottom:calc(clamp(54px,9vh,92px) + var(--av,0px));width:min(540px,43vw);display:grid;pointer-events:none}
+.pa{grid-area:1/1;align-self:end;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .28s,transform .5s var(--curva),visibility 0s .28s}
+.pa.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s .12s,transform .7s .08s var(--curva),visibility 0s}
+.pa a{pointer-events:auto}
+.pa h1,.pa h2{font-size:clamp(36px,min(4.5vw,8.6vh),68px);line-height:1.02}
+.pa p{margin:clamp(10px,1.8vh,18px) 0 clamp(16px,2.8vh,26px);font-size:clamp(17px,1.35vw,20px);line-height:1.45;max-width:27em}
+.pa .b.t{border-color:var(--n)}
+.mando{position:absolute;right:calc(var(--m) - 10px);bottom:calc(clamp(50px,8.4vh,88px) + var(--av,0px));display:flex;align-items:center;gap:10px}
+.gira{font-size:16px;transition:opacity .4s;pointer-events:none}
+.para .pp2,.para[aria-pressed=true] .pp1{display:none}
+.para[aria-pressed=true] .pp2{display:block}
+.fijo.tocado .gira{opacity:0}
+@media (hover:hover) and (pointer:fine){.pa .b.t:hover{background:var(--n);border-color:var(--n);color:#fff}}
+@media (max-aspect-ratio:82/100){.plato{height:calc(100svh - var(--ca) + 170svh)}.fijo{min-height:520px}.pasos{left:16px;right:16px;width:auto;bottom:calc(54px + var(--av,0px))}.pa .bs{flex-wrap:nowrap;gap:8px}.pa .soe{display:none}.pa h1,.pa h2{font-size:clamp(31px,min(9.4vw,5.2svh),54px)}.pa p{margin:8px 0 14px;line-height:1.38;font-size:clamp(16px,2.05svh,19px)}.pa .b{flex:1 1 auto;min-height:50px;padding:10px 14px}.gira{display:none}.mando{right:6px;bottom:auto;top:6px}.pa .som{display:none}}
+@media (max-width:350px){.pa .b{font-size:16px;padding:10px 8px}}
+/* categorías: cuatro fotos a sangre, cada una con su nombre encima */
+.cate{padding-top:0}
+.cate ul{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.cate li{grid-column:span 5;overflow:hidden}
+.cate li:nth-child(1),.cate li:nth-child(4){grid-column:span 7}
+.cate a{display:block;position:relative;height:clamp(300px,42vw,680px);color:#fff}
+.cate img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--curva)}
+.cate a::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgb(20 14 8/.62))}
+.cate span{position:absolute;left:clamp(16px,2.2vw,32px);bottom:clamp(12px,1.8vw,24px);z-index:1;font:400 clamp(30px,3.6vw,54px)/1 var(--ft)}
+@media (hover:hover) and (pointer:fine){.cate a:hover img{transform:scale(1.045)}.cate a:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}}
+@media (max-width:760px){.cate li,.cate li:nth-child(1),.cate li:nth-child(4){grid-column:span 6}.cate ul{gap:4px}.cate a{height:62vw}}
+/* dos joyas que van juntas */
+.junto{display:grid;grid-template-columns:58fr 42fr;align-items:end;padding-top:0}
+.junto .im{display:block;height:clamp(460px,60vw,900px)}
+.junto .im img{width:100%;height:100%;object-fit:cover}
+.tj h2{padding:0 var(--m) clamp(26px,4vw,60px) clamp(20px,3.4vw,56px);max-width:11em}
+.tj .dosj{grid-template-columns:1fr 1fr;padding-left:6px}
+@media (max-width:900px){.junto{grid-template-columns:1fr}.junto .im{height:116vw}.tj h2{padding:28px 16px 22px}.tj .dosj{padding-left:0}}
+/* la casa y la talla */
+.casa{display:grid;grid-template-columns:1.25fr 1fr;gap:40px clamp(40px,8vw,140px);align-items:end;border-top:1px solid var(--l)}
+.casa p{margin-top:16px;max-width:36em;font-size:19px}
+.casa .bs{margin-top:28px}
+.casa dl>div{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:baseline;padding:14px 0;border-top:1px solid var(--n)}
+.casa dt{font:400 clamp(56px,6.6vw,104px)/.9 var(--ft);min-width:1.75em}
+@media (max-width:900px){.casa{grid-template-columns:1fr}}
+.mide{background:var(--s);text-align:center}
+.mide h2{font-size:clamp(34px,5vw,76px);max-width:14em;margin:0 auto}
+.mide p{margin:16px auto 28px;max-width:32em;font-size:19px}
+@media (hover:hover) and (pointer:fine){.mide .b:hover{background:#fff!important;border-color:#fff!important}}

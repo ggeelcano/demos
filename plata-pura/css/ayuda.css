@@ -1,0 +1,80 @@
+/* Ayuda: tres columnas en escritorio, que son el índice siempre a la vista, el texto y las fotos hasta el borde derecho */
+html.ya{scroll-behavior:smooth}
+.ay{--aire:clamp(76px,9.5vw,150px);display:grid;grid-template-columns:clamp(150px,21vw,330px) minmax(0,1fr) 39vw;padding-left:var(--m)}
+.ay>section{grid-column:2/-1;margin-bottom:var(--aire)}
+.ay>h1{grid-area:1/2;padding:clamp(34px,4.8vw,70px) 24px clamp(34px,4vw,58px) 0}
+.ay>#envios{grid-area:2/2}
+.im{position:relative;background:var(--p);overflow:hidden}
+.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.alto{grid-area:1/3/3/4;margin-bottom:var(--aire)}
+.in{grid-area:1/1/9/2;position:sticky;top:calc(var(--ca) + 26px);align-self:start;margin-top:clamp(40px,5.2vw,78px)}
+.in a{display:inline-block;position:relative;padding:9px 0;color:var(--g);text-decoration:none}
+.in a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--curva)}
+.in a[aria-current]{color:var(--n)}
+.in a[aria-current]::after{transform:none}
+@media (hover:hover) and (pointer:fine){.in a:hover{color:var(--n)}.in a:hover::after{transform:none}}
+.tx{padding-right:clamp(26px,3.4vw,56px)}
+.tx p{max-width:36em}
+.ancho{max-width:800px}
+.gr{font:400 clamp(26px,2.3vw,34px)/1.22 var(--ft);margin:16px 0 14px;text-wrap:balance}
+/* filas: lo que se pregunta a la izquierda y la respuesta a la derecha */
+.fi{margin-top:26px;border-bottom:1px solid var(--l)}
+.fi>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:4px 30px;padding:18px 0;border-top:1px solid var(--l)}
+.fi dt{font-weight:500}
+.fi.pre>div{grid-template-columns:1fr auto;align-items:center;padding:12px 0}
+.fi.pre dt{font-weight:400}
+.fi.pre dd{font:400 clamp(28px,2.4vw,36px)/1.15 var(--ft)}
+/* texto y foto */
+.dos{display:grid;grid-template-columns:subgrid;grid-template-rows:auto 1fr}
+.dos h2{padding-right:20px}
+.dos .im{grid-area:1/2/3/3;min-height:min(88vh,46vw)}
+.dos .tx{grid-column:1}
+.dos .tx>p:first-child{margin-top:12px}
+.dos h3{font:500 19px/1.3 Jost,sans-serif;margin:26px 0 4px}
+/* preguntas */
+.pr{margin-top:22px;border-bottom:1px solid var(--l)}
+.pr details{border-top:1px solid var(--l);interpolate-size:allow-keywords}
+.pr summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:60px;padding:14px 0;font-size:19px;line-height:1.3;cursor:pointer;list-style:none}
+.pr summary::-webkit-details-marker{display:none}
+.pr summary::after{content:"";flex:0 0 17px;height:17px;background:linear-gradient(var(--n) 0 0) center/100% 1.5px no-repeat,linear-gradient(var(--n) 0 0) center/1.5px 100% no-repeat;transition:background-size .3s var(--curva)}
+.pr details[open] summary::after{background-size:100% 1.5px,1.5px 0}
+.pr details>div{padding:0 40px 24px 0}
+/* los enlaces de dentro del texto, con zona de toque de 44 px sin separar las líneas */
+.fi dd a,.pr p a{padding:10px 0}
+.pr details p+p{margin-top:10px}
+.pr details::details-content{height:0;overflow:clip;transition:height .34s var(--curva),content-visibility .34s allow-discrete}
+.pr details[open]::details-content{height:auto}
+/* contacto */
+.ay>#contacto{margin-bottom:0}
+#contacto .tx{padding-bottom:clamp(60px,7vw,110px)}
+#escribe{margin-top:22px}
+#escribe textarea{resize:vertical;min-height:140px;display:block}
+.ca label+.error{margin:-8px 0 16px}
+.error:empty{display:none}
+.ca [aria-invalid]{border-color:var(--r)!important;outline-color:var(--r)}
+.ch{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:center;min-height:44px}
+.ca .ch>span{margin:0}
+.ch input{width:20px;height:20px;margin:0;accent-color:var(--n)}
+.mm .g{margin:-8px 0 16px;line-height:1.4;font-size:16px}
+@media (max-width:900px){
+.ay{--aire:76px;grid-template-columns:minmax(0,1fr) 42vw;padding:0}
+.ay>section,.ay>#envios{grid-area:auto/1/auto/-1}
+.ay>h1{grid-area:1/1;align-self:end;padding:24px 10px 4px 16px;font-size:clamp(28px,8.8vw,60px)}
+.alto{grid-area:1/2;aspect-ratio:4/5;margin:0}
+.in{grid-area:2/1/3/-1;position:static;padding:0 16px;margin:26px 0 54px}
+.in ul{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.in a{display:block;padding:10px 0;color:var(--n);border-top:1px solid var(--l)}
+.in a::after{display:none}
+.tx,.dos h2{padding:0 16px;max-width:none}
+.dos{display:block}
+.dos .im{min-height:0;aspect-ratio:1/1;margin:20px 0 26px}
+#contacto .im{aspect-ratio:3/2}
+.dos .tx>h3:first-child{margin-top:0}
+}
+@media (max-width:620px){
+.fi>div{grid-template-columns:1fr}
+.fi.pre>div{grid-template-columns:1fr auto}
+.pr summary{font-size:18px}
+.pr details>div{padding-right:0}
+}
+

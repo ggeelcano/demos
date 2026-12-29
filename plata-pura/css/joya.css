@@ -1,0 +1,162 @@
+/* Ficha de joya. Primero el móvil (carrusel y una columna); desde 900 px, fotos a la izquierda y compra pegada a la derecha */
+#ficha{min-height:100vh}
+.gal{position:relative}
+.fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.fotos::-webkit-scrollbar{display:none}
+/* 60svh: en un iPhone con las barras de Safari caben la foto, el nombre y el precio */
+.ft{position:relative;flex:0 0 100%;height:clamp(300px,125vw,60svh);scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:var(--p)}
+.am{display:block;width:100%;height:100%;-webkit-tap-highlight-color:transparent}
+.am img{width:100%;height:100%;object-fit:cover}
+.am:focus-visible,.ft:focus-visible{outline:0}
+.am:focus-visible::after,.ft:focus-visible::after{content:"";position:absolute;inset:0;z-index:4;border:3px solid var(--n);outline:3px solid #fff;outline-offset:-6px;pointer-events:none}
+/* rótulos sobre la foto: una muesca blanca en la esquina */
+.cu,.tr,.pis{position:absolute;bottom:0;z-index:3;min-height:46px;background:#fff}
+.cu,.pis{right:0;padding:0 var(--m) 0 18px;font-size:16px;line-height:46px;font-variant-numeric:tabular-nums}
+.tr{left:0;padding:0 18px 0 var(--m);font-weight:500;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.tr[aria-busy]{text-decoration:none;color:var(--g)}
+.ft canvas{position:absolute;inset:0;z-index:2;width:100%;height:100%;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s,visibility 0s .6s;cursor:grab}
+.ft.vivo canvas{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .6s}
+.ft.agarra canvas{cursor:grabbing}
+.pis{pointer-events:none;color:var(--g);transition:opacity .4s}
+.ft:not(.vivo) .pis,.vivo.tocado .pis{opacity:0}
+.gal:has(.vivo) .cu{visibility:hidden}
+/* columna de compra */
+.compra{padding:24px var(--m) 0}
+.compra h1{font-size:clamp(35px,9.4vw,46px)}
+.precio{font-size:21px;margin-top:8px}
+.frase{margin-top:12px;color:var(--g);max-width:34em}
+/* .op y .mas también se usan en la cesta y en el menú: aquí, siempre dentro de la compra */
+.elige .op{position:relative;min-width:0;border:0;padding:0;margin-top:26px}
+.elige .op legend{float:left;padding:0;font-weight:500;line-height:44px}
+.medir{position:absolute;right:-6px;top:0;min-height:44px;padding:0 6px}
+.medir:focus-visible{outline-offset:-2px}
+.ra{clear:both;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));padding:0 0 0 1px}
+.ra label{position:relative;margin-left:-1px}
+.ra input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ra span{display:grid;place-items:center;min-height:52px;border:1px solid #8c8a86;font-variant-numeric:tabular-nums;transition:background .18s,color .18s}
+.ra input:checked+span{background:var(--n);border-color:var(--n);color:#fff}
+.ra label:has(:checked),.ra label:has(:focus-visible){z-index:1}
+.ra input:focus-visible+span{outline:2px solid var(--n);outline-offset:3px}
+.mal .ra span{border-color:var(--r)}
+.pi{margin-top:9px;font-size:16px;color:var(--g);line-height:1.4;text-wrap:balance}
+.per .ra{display:flex;gap:10px;padding:0}
+.per label{margin:0;width:88px}
+.per .ra span{display:block;min-height:0;border:0;font-size:16px;line-height:1.3;text-align:center;background:none!important;color:inherit!important}
+/* la muestra se acerca a la perla, que en las seis fotos está casi en el mismo punto */
+.per i{display:block;width:88px;height:88px;overflow:hidden;margin-bottom:7px;outline:1px solid transparent;outline-offset:3px;transition:outline-color .2s}
+.per i img{width:100%;height:100%;object-fit:cover;transform:scale(2.5);transform-origin:54% 34%}
+.per .ra input:checked+span i{outline-color:var(--n)}
+.per .ra input:focus-visible+span{outline-offset:8px}
+.elige .b,.compra>.b{min-height:56px;margin-top:26px}
+.envio{margin-top:12px;font-size:16px;color:var(--g);line-height:1.45}
+.envio span{display:block;text-wrap:balance}
+.avisa{margin-top:26px}
+.avisa h2{font:500 17px/1.3 Jost,sans-serif;margin-bottom:12px}
+.avisa label{margin-bottom:0!important}
+.avisa .b{margin-top:10px}
+.compra .mas{margin-top:30px;border-bottom:1px solid var(--l)}
+.mas details{border-top:1px solid var(--l)}
+.mas summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:58px;font-weight:500;cursor:pointer;list-style:none}
+.mas summary::-webkit-details-marker{display:none}
+.mas summary::after{content:"";flex:none;width:15px;height:15px;background:linear-gradient(currentColor,currentColor) 50%/15px 1px no-repeat,linear-gradient(currentColor,currentColor) 50%/1px 15px no-repeat;transition:background-size .25s}
+.mas [open]>summary::after{background-size:15px 1px,1px 0}
+.mas .tx{padding:2px 0 24px;max-width:36em;font-size:16.5px;line-height:1.5}
+.mas .tx>*+*{margin-top:11px}
+.mas table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums;text-align:center}
+.mas th{font-weight:500;text-align:left}
+.mas td,.mas th{padding:7px 0;border-bottom:1px solid var(--l)}
+@media (prefers-reduced-motion:no-preference){@supports (interpolate-size:allow-keywords){.mas{interpolate-size:allow-keywords}.mas details::details-content{height:0;overflow:clip;transition:height .3s var(--curva),content-visibility .3s allow-discrete}.mas details[open]::details-content{height:auto}}}
+/* lo que significa */
+.fi:not(:has(~.fila)){padding-bottom:clamp(64px,8.5vw,128px)}
+.relato{padding:56px var(--m) 0}
+.relato h2{font-size:clamp(33px,8.8vw,44px);line-height:1.2}
+.relato h2 a{padding:5px 0;text-decoration-thickness:1px;text-underline-offset:.16em}
+.relato p{margin-top:16px;max-width:32em;color:var(--g)}
+/* filas de joyas: el título ocupa el primer hueco si sobran */
+.fila+.fila{padding-top:0}
+.fila .tt{margin-bottom:20px}
+.fila.n1 .fo{aspect-ratio:8/5;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#fff}
+.fila.n1 .fo img{position:static;opacity:1;min-height:0}
+.fila.n1 .jos{grid-template-columns:1fr}
+@media (max-width:899px){.tira{display:flex!important;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}.tira::-webkit-scrollbar{display:none}.tira .jo{flex:0 0 43.5vw;scroll-snap-align:start}}
+/* tableta de pie y móvil tumbado: dos fotos a la vez, y si hay más asoma la siguiente; el nombre a un lado y la compra al otro */
+@media (max-width:899px) and (orientation:landscape),(min-width:600px) and (max-width:899px){
+.fotos{gap:4px}
+.ft{flex-basis:44%;height:clamp(300px,55vw,66svh)}
+.n1f .ft{flex-basis:100%}
+.n2f .ft{flex-basis:calc(50% - 2px)}
+.cu{display:none}
+.compra{display:grid;grid-template-columns:1fr 1fr;column-gap:34px;grid-template-rows:auto auto auto 1fr}
+.compra>*{grid-column:1}
+.compra>.elige,.compra>.envio,.compra>.b,.compra>.avisa{grid-column:2}
+.compra>.elige{grid-row:1/5}
+.compra>.b{grid-row:1/3;align-self:start;margin-top:6px}
+.compra>.avisa{grid-row:3/7;margin-top:10px}
+.elige>:first-child{margin-top:0}
+.compra>.mas{grid-column:1/-1}
+}
+@media (max-width:340px){.ra.lar{--c:4!important}.ra.lar label{margin-top:-1px}}
+/* barra de compra del móvil: sale cuando el botón de la ficha no se ve */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:15;transform:translateY(102%);visibility:hidden;transition:transform .32s var(--curva),visibility 0s .32s}
+.barra.on{transform:none;visibility:visible;transition:transform .32s var(--curva)}
+.barra button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:60px;padding:10px var(--m) max(10px,env(safe-area-inset-bottom));background:var(--n);color:#fff;font-weight:500;font-size:18px}
+.barra button:focus-visible{outline:2px solid #fff;outline-offset:-7px}
+@media (max-height:480px){.barra button{min-height:48px;padding-top:6px;padding-bottom:max(6px,env(safe-area-inset-bottom))}}
+@media (max-width:899px){html:has(.barra.on){scroll-padding-bottom:76px}}
+@media (prefers-reduced-motion:reduce){.ft canvas,.barra{transition:none}}
+/* foto a pantalla completa */
+.visor{position:fixed;inset:0;width:100vw;height:100dvh;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.visor[open]{animation:velo .2s}
+.esc{position:absolute;inset:0;overflow:hidden;cursor:grab}
+.esc:active{cursor:grabbing}
+.esc img{position:absolute;left:0;top:0;width:100%;max-width:none;transform-origin:0 0;-webkit-user-drag:none}
+.visor .ce{position:absolute;right:0;top:0;width:56px;height:56px;background:#fff}
+.vp{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}
+.vp>*{pointer-events:auto;background:#fff;display:flex}
+.vp ul{gap:4px;padding:4px 4px 4px 0}
+.vp ul button{display:block;position:relative;width:56px;height:68px}
+.vp ul img{width:100%;height:100%;object-fit:cover}
+.vp ul [aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--n);border-top:1px solid #fff}
+.zz button{width:56px;height:56px;font-size:26px;line-height:1}
+.zz button[aria-disabled=true]{color:#8c8a86}
+.visor button:focus-visible{outline-offset:-3px}
+@media (min-width:900px){
+.fi{--gw:min(62.5vw,1240px);display:grid;grid-template-columns:calc((var(--gw) - 6px)*5/12) calc((var(--gw) - 6px)*7/12) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:6px}
+.gal,.fotos{display:contents}
+.cu{display:none}
+.ft{flex:none;height:auto;aspect-ratio:4/5;grid-column:2}
+.ft:nth-child(odd){grid-column:1/3;aspect-ratio:1}
+.ft:first-child{grid-row:1;aspect-ratio:auto;height:clamp(calc(var(--gw)/1.2),calc(100svh - var(--ca) - 38px),var(--gw))}
+.tr{padding:0 26px 0 var(--m);min-height:54px}
+.pis{padding:0 24px;line-height:54px}
+.compra{grid-column:3;grid-row:1/5;position:sticky;top:var(--ca);align-self:start;width:100%;max-width:calc(480px + 2*var(--co));margin:0 auto;--co:clamp(24px,4vw,66px);padding:clamp(28px,3.6vw,56px) var(--co) 34px}
+.compra h1{font-size:clamp(38px,3.7vw,58px)}
+.precio{font-size:22px;margin-top:10px}
+.frase{font-size:18px;margin-top:16px}
+.relato{grid-column:1;grid-row:2;align-self:end;padding:30px clamp(18px,2vw,32px) 0 var(--m)}
+.relato h2{font-size:clamp(30px,2.7vw,44px)}
+.n3f .relato,.n4f .relato,.n5f .relato{padding-bottom:clamp(14px,1.6vw,26px)}
+.n1f .relato{grid-column:1/3;padding-top:44px}
+.fila.n1,.fila.n2,.fila.n3{display:grid;grid-template-columns:1fr 3fr}
+.fila.n1 .tt,.fila.n2 .tt,.fila.n3 .tt{flex-direction:column;align-items:flex-start;justify-content:flex-start;margin:0;padding-right:20px}
+.fila.n1 .fo{gap:6px}
+.fila.n2 .jos{grid-template-columns:1fr 1fr}
+.fila.n3 .jos{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fila.n4 .jos{grid-template-columns:repeat(4,minmax(0,1fr))}
+.barra{display:none}
+}
+@media (hover:hover) and (pointer:fine){
+.am{cursor:zoom-in}
+.am img{transition:transform .4s var(--curva)}
+.am.z{cursor:zoom-out}
+.am.z img{transform:scale(var(--z,2))}
+.ra label:hover span{border-color:var(--n)}
+.ra label:hover{z-index:1}
+.per label:hover i{outline-color:#8c8a86}
+.mas summary:hover,.cu:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.tr:hover{text-decoration-thickness:2px}
+}
+/* la foto que viene de la rejilla llena su hueco todo el rato y la nueva aparece encima.
+   El !important hace falta: el navegador suma las dos luces con una animación suya y la foto se quemaba */
+::view-transition-old(joya){animation:none}
+.nada p{margin:16px 0 26px;max-width:34em}

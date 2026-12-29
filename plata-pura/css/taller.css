@@ -1,0 +1,111 @@
+/* El taller. 1: el anillo que crece con el mando. El borde de abajo de la escena es la regla por la que corre */
+.proc{--t:46px}
+.esc{position:relative;overflow:hidden;height:clamp(400px,calc(100svh - var(--ca) - 128px - var(--av,0px)),980px);background:#ded8cf url(../img/w/forma-d.webp) 50%/cover;cursor:grab;user-select:none;-webkit-user-select:none}
+/* el marco del foco va encima del lienzo, que si no lo tapa */
+.esc:focus-visible{outline:0}
+.esc:focus-visible::after{content:"";position:absolute;inset:6px;border:2px solid var(--n);pointer-events:none}
+.esc.agarra{cursor:grabbing}
+.esc canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
+.vivo canvas{opacity:1}
+.fot{display:none}
+.dic{position:absolute;inset:0;padding:clamp(20px,6vh,60px) var(--m) calc(var(--t)/2 + clamp(16px,4vh,38px));display:grid;grid-template:auto 1fr/minmax(0,1fr) auto;pointer-events:none}
+.dic>div{grid-column:1/3}
+.dic h1{font-size:clamp(38px,min(5.6vw,12vh),98px);line-height:.97;max-width:7em}
+.dic label{margin-top:clamp(8px,1.6vh,16px);font-size:clamp(17px,1.4vw,21px)}
+.mom{grid-area:2/1;align-self:end;display:grid;max-width:min(27em,43vw);font-size:clamp(18px,1.55vw,24px);line-height:1.42}
+.mom li{grid-area:1/1;align-self:end;opacity:0;transition:opacity .2s}
+.mom .on{opacity:1;transition:opacity .4s .16s}
+.mom h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* el enlace al anillo solo existe (también para el teclado) cuando su momento está a la vista */
+.mom a{display:inline-block;padding:11px 0;margin-bottom:-11px;visibility:hidden}
+.mom .on a{visibility:visible;pointer-events:auto}
+.para{grid-area:2/2;align-self:end;margin-right:-10px;pointer-events:auto}
+.regla{position:relative;height:calc(var(--t)/2 + 62px)}
+.regla::before,.regla::after{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:#8c8a86}
+.regla::after{top:-2px;height:5px;background:var(--n);width:calc(var(--m) + var(--t)/2 + var(--v,0)*(100% - 2*var(--m) - var(--t)))}
+.mando{position:absolute;z-index:1;top:calc(var(--t)/-2);left:var(--m);width:calc(100% - 2*var(--m));height:var(--t);margin:0;background:none;appearance:none;-webkit-appearance:none;touch-action:pan-y;cursor:pointer}
+.mando::-webkit-slider-runnable-track{height:var(--t);background:none}
+.mando::-webkit-slider-thumb{-webkit-appearance:none;width:var(--t);height:var(--t);border:11px solid var(--n);border-radius:50%;background:#fff;cursor:grab}
+.mando::-moz-range-track{height:var(--t);background:none}
+.mando::-moz-range-thumb{box-sizing:border-box;width:var(--t);height:var(--t);border:11px solid var(--n);border-radius:50%;background:#fff;cursor:grab}
+.mando:focus-visible{outline:none}
+.mando:focus-visible::-webkit-slider-thumb{outline:2px solid var(--n);outline-offset:4px}
+.mando:focus-visible::-moz-range-thumb{outline:2px solid var(--n);outline-offset:4px}
+.hit button{position:absolute;top:calc(var(--t)/2 + 4px);min-width:44px;min-height:44px;color:var(--g);white-space:nowrap;left:calc(var(--m) + var(--t)/2 + var(--k)*(100% - 2*var(--m) - var(--t)));transform:translateX(-50%)}
+.hit button:first-child{left:var(--m);transform:none;text-align:left}
+.hit button:last-child{left:auto;right:var(--m);transform:none;text-align:right}
+.hit [aria-current]{color:var(--n);font-weight:500}
+@media (hover:hover) and (pointer:fine){.hit button:hover{color:var(--n);text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}}
+@media (max-width:760px){.esc{height:max(calc(100svh - var(--ca) - 118px - var(--av,0px)),128vw,440px);background-image:url(../img/w/forma-m.webp)}.dic{grid-template:auto 1fr auto/minmax(0,1fr) auto;padding-top:18px;padding-bottom:calc(var(--t)/2 + clamp(14px,2.6vh,30px))}.dic h1{font-size:clamp(28px,9.2vw,44px);line-height:1;max-width:none}.dic label{margin-top:7px}.mom{grid-area:3/1/4/3;max-width:none;font-size:clamp(16px,4.36vw,20px);line-height:1.38}.hit button{font-size:15px}.hit span{display:none}}
+@media (min-width:561px) and (max-height:500px){.esc{height:max(236px,calc(100svh - var(--ca) - 67px))}.dic{padding-top:16px;padding-bottom:calc(var(--t)/2 + 10px)}.dic h1{font-size:30px;line-height:1;max-width:9.4em}.dic label{margin-top:4px;font-size:16px}.mom{max-width:46vw;font-size:16px;line-height:1.36}}
+/* sin 3D: su foto del anillo y los cuatro textos seguidos */
+html:not(.tres) :is(.esc canvas,.regla,.dic label){display:none}
+html:not(.tres) .esc{height:auto;background:none;cursor:auto;user-select:auto;-webkit-user-select:auto;display:grid;grid-template-columns:1fr 1fr}
+html:not(.tres) .fot{display:block;width:100%;height:100%;object-fit:cover}
+html:not(.tres) .dic{position:static;display:block;padding:clamp(28px,5vw,80px) var(--m);pointer-events:auto}
+html:not(.tres) .mom{display:block;max-width:34em;font-size:18px}
+html:not(.tres) .mom li{opacity:1;transition:none;margin-top:26px}
+html:not(.tres) .mom a{visibility:visible}
+html:not(.tres) .mom h2{position:static;width:auto;height:auto;clip-path:none;font-size:26px;margin-bottom:4px}
+@media (max-width:760px){html:not(.tres) .esc{display:block}html:not(.tres) .fot{height:auto;aspect-ratio:1}}
+/* 2: la casa. El cielo de la foto es transparente y el año queda detrás de ella; al bajar, el año sube un poco */
+.ano{position:relative;overflow:hidden;padding-top:clamp(64px,8vw,128px)}
+.ano h2 span{display:block;padding:0 var(--m);font-size:clamp(30px,3.6vw,56px)}
+.ano h2 b{display:block;font-weight:400;font-size:48vw;line-height:.74;text-align:center;white-space:nowrap}
+.ano img{position:relative;width:100%;aspect-ratio:1440/940;object-fit:cover;object-position:50% 0;margin-top:-13vw}
+@media (max-width:760px){.ano img{aspect-ratio:390/500;object-position:58% 0}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.ano{view-timeline:--ano}.ano b{animation:sube linear both;animation-timeline:--ano;animation-range:entry 20% contain 100%}}}
+@keyframes sube{from{transform:translateY(5vw)}}
+/* fotos que llevan a su joya, con el nombre debajo */
+.fj{display:block;position:relative;text-decoration:none}
+.fj img{width:100%;height:auto;object-fit:cover}
+.fj span{display:block;padding:12px 14px 0;font-size:16px;line-height:1.35}
+@media (hover:hover) and (pointer:fine){.fj:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}}
+.tx p{max-width:32em;margin-top:18px;font-size:19px}
+.tx .en{font:400 clamp(28px,3vw,46px)/1.12 var(--ft);margin-top:0;max-width:13em}
+.hist{display:grid;grid-template-columns:58fr 42fr;margin-top:6px}
+.hist .tx{padding:clamp(44px,6.4vw,104px) clamp(20px,6vw,100px) calc(21vw + 34px + clamp(28px,3vw,48px)) var(--m)}
+.hist .en+p{margin-top:30px}
+.hist .fj{display:flex;flex-direction:column}
+.hist .fj img:first-child{flex:1 0 auto;aspect-ratio:4/5;object-position:46% 40%}
+.hist .fj img+img{position:absolute;right:calc(100% + 6px);bottom:33.6px;width:21vw}
+@media (max-width:760px){.fj span{padding-left:16px}.tx p{font-size:18px}.hist{grid-template-columns:1fr}.hist .tx{padding:36px 16px 44px}.hist .fj{display:grid;grid-template-columns:56fr 44fr;gap:4px;align-items:end}.hist .fj img:first-child{grid-column:1/3}.hist .fj img+img{position:static;width:100%}}
+/* París: solo letra, porque las fotos de los desfiles son de otros */
+.paris{display:grid;grid-template-columns:52fr 48fr;gap:40px clamp(28px,6vw,110px);align-items:end;margin-top:clamp(60px,8vw,128px);padding:clamp(52px,6.6vw,108px) var(--m);background:var(--s)}
+.paris h2{font-size:clamp(36px,5.4vw,88px);line-height:.98;max-width:7.6em;margin-bottom:clamp(20px,2.6vw,38px)}
+.paris p{max-width:30em;font-size:19px}
+.paris p+p{margin-top:14px}
+.paris figure+figure{margin-top:clamp(24px,2.8vw,42px);padding-top:clamp(24px,2.8vw,42px);border-top:1px solid var(--n)}
+.paris blockquote{font:400 clamp(25px,2.35vw,38px)/1.16 var(--ft);text-wrap:pretty}
+.paris figcaption{margin-top:12px}
+.paris figcaption a{display:inline-block;padding:10px 0;margin:-10px 0;font-weight:500}
+@media (max-width:900px){.paris{grid-template-columns:1fr}.paris p{font-size:18px}}
+/* 3: la ley de la plata, dibujada. Cada banda son mil partes y lo negro es lo que no es plata */
+.ley{padding:clamp(72px,9vw,150px) 0 6px}
+.ley h2{font-size:clamp(34px,6.2vw,104px);line-height:.98;max-width:8.6em;margin-bottom:clamp(26px,3.6vw,56px)}
+.ban{position:relative;display:grid;grid-template-columns:minmax(0,41vw) minmax(0,1fr);align-items:center;gap:0 24px;background:#d3d1cd;margin:6px var(--m) 0 0;padding:clamp(28px,3.2vw,52px) calc(7.5% + 24px) clamp(44px,3.8vw,60px) var(--m)}
+.ban::after{content:"";position:absolute;right:0;top:0;bottom:0;width:max(1px,.1%);background:var(--n)}
+.b75::after{width:7.5%}
+.ban b{font:400 clamp(110px,17.6vw,280px)/.74 var(--ft)}
+.ban h3{font-size:clamp(26px,2.4vw,38px)}
+.ban p{margin-top:8px;font-size:18px;max-width:30em}
+.ban small{position:absolute;right:calc(.1% + 12px);bottom:11px;font-size:15px;line-height:1.3}
+.b75 small{right:calc(7.5% + 12px)}
+@media (max-width:760px){.ban{grid-template-columns:1fr;gap:18px}}
+/* 4: el punzón */
+.punz{display:grid;grid-template-columns:46fr 54fr;align-items:end}
+.punz .tx{padding:0 var(--m) 34px clamp(20px,8vw,130px)}
+.punz .tx p:last-child{margin-top:22px}
+@media (max-width:760px){.punz{grid-template-columns:1fr}.punz .tx{padding:30px 16px 0}}
+/* 5: el peso. Una foto enorme de la plata de cerca y otra pequeña puesta */
+.peso{display:grid;grid-template:auto 1fr/34fr 66fr;column-gap:6px;margin-top:clamp(72px,9vw,150px)}
+.peso .tx{padding:0 clamp(16px,2vw,36px) 40px var(--m)}
+.peso h2{font-size:clamp(30px,3.1vw,50px)}
+.peso .gr{grid-area:1/2/3/3}
+.peso .gr img{aspect-ratio:1}
+.peso .ch{display:flex;flex-direction:column;justify-content:flex-end}
+.peso .ch img{flex:1 1 0;min-height:300px;object-position:50% 46%}
+@media (min-width:761px) and (max-width:1100px){.peso .tx{grid-area:1/1/2/3;display:grid;grid-template-columns:1fr 1.15fr;gap:0 34px;padding:0 var(--m) 34px}.peso h2{grid-row:1/3}.peso .tx p{margin-top:0}.peso .tx p+p{margin-top:16px}.peso .gr,.peso .ch{grid-area:2/2}.peso .ch{grid-column:1}}
+@media (max-width:760px){.peso{display:block}.peso .tx{padding:0 16px 32px}.peso .ch{display:grid;grid-template-columns:44fr 56fr;align-items:end;margin-top:26px}.peso .ch img{order:2;aspect-ratio:4/5;min-height:0}.peso .ch span{padding:0 14px 0 16px}}
+@media (min-width:761px){.fin2 .jos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fin2 .b{margin-top:clamp(34px,4vw,56px)}

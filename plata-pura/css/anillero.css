@@ -1,0 +1,126 @@
+/* Medidor de tallas. Se adapta a su caja: una columna en el móvil y en el panel, dos en la página de ordenador */
+.anillero{--listo:1;container-type:inline-size;touch-action:manipulation;visibility:visible!important;scroll-margin-top:-18px}
+.an-r{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(230px,1fr) auto;min-height:min(calc(100svh - var(--ca)),780px)}
+.an-h{grid-row:1;padding:26px var(--m) 18px}
+.an-t{grid-row:2;padding:0 var(--m)}
+.an-t>:not(:empty){padding:18px 0 15px}
+.an-t p{color:var(--g);margin-top:5px}
+.an-t :is(h2,h3){font-size:30px;outline:0}
+.an-av:not(:empty){margin:0;padding-top:0;color:var(--r);font-weight:500}
+.an-p{grid-row:3;position:relative;overflow:hidden;background:var(--p);touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.an-m{grid-row:4;padding:14px var(--m) 10px}
+/* al medir, la página se queda solo con el medidor, para que quepa entero y no haya que mover la pantalla */
+.anillero:not([data-paso=inicio]) .an-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+.anillero[data-paso=hecho] .an-r{min-height:0;grid-template-rows:auto auto 272px auto}
+.anillero[data-paso=hecho] .an-t :is(h2,h3){font-size:38px}
+/* dentro de un panel ocupa todo su ancho y su alto */
+.pm>.anillero,.pm>*>.anillero{margin:-22px -24px -34px}
+.panel .an-r{min-height:calc(100dvh - 69px)}
+.panel :is(.an-t,.an-m){padding-left:24px;padding-right:24px}
+.anillero[data-paso=papel] .an-r{grid-template-rows:auto auto 0 1fr}
+/* dibujo */
+.an-pl,.an-d,.an-asa,.an-n{position:absolute;left:0;top:0;max-width:none}
+.an-pl{transition:opacity .3s;will-change:transform}
+.an-d{width:100%;height:100%;overflow:visible}
+.an-d path{fill:none;stroke:var(--n);stroke-width:1}
+.an-gu path{opacity:.55}
+.an-gu text{font:400 15px Jost,sans-serif;fill:var(--n)}
+.an-gu rect,.an-dis{fill:var(--n)}
+.an-ta rect{fill:var(--s)}
+.an-ta text,.an-mo text{font:400 5.2px var(--ft);fill:var(--n)}
+.an-ta .chip{fill:#e6e5e1;stroke:none}
+.an-ta .chi{stroke:#8f8e89;stroke-width:.2}
+.an-d .an-es{stroke-width:3}
+.an-mo circle{fill:#cbb67f}
+.an-mo circle+circle{fill:#dddcd8}
+.an-mo path{fill:#8d7740!important;stroke:none!important}
+.an-mo text{font:600 12px Jost,sans-serif}
+.an-mo text+text{font:600 3px Jost,sans-serif;letter-spacing:.06em}
+.anillero[data-pie="1"] .tum,.anillero[data-pie="0"] .pie,.anillero[data-ref=tarjeta] .an-mo,.anillero[data-ref=moneda] .an-ta{display:none}
+.an-gu,.an-dis,.an-ta,.an-mo,.an-li,.an-es{transition:opacity .3s}
+.anillero:not([data-paso=anillo]) :is(.an-gu,.an-dis),.anillero:not([data-paso=pantalla]) :is(.an-ta,.an-mo,.an-li,.an-es),.anillero[data-paso=pantalla] :is(.an-pl,.an-n){opacity:0}
+.an-asa{cursor:grab;touch-action:none;border-radius:50%}
+.an-asa:active{cursor:grabbing}
+.anillero:is([data-paso=inicio],[data-paso=hecho]) .an-p{cursor:grab}
+.anillero:is([data-paso=inicio],[data-paso=hecho]) .an-p:active{cursor:grabbing}
+.anillero:not([data-paso=pantalla],[data-paso=anillo]) .an-asa{display:none}
+.anillero[data-paso=pantalla] .an-asa{cursor:ew-resize;border-radius:0}
+.anillero[data-paso=pantalla] .an-asa::before{content:"";position:absolute;inset:12px 19px;background:linear-gradient(90deg,var(--n) 9px,#fff 9px 10.5px,var(--n) 10.5px 15.5px,#fff 15.5px 17px,var(--n) 17px)}
+.an-n{font:400 clamp(84px,30cqi,128px)/.74 var(--ft);pointer-events:none;letter-spacing:-.02em}
+.an-n b{display:block;font-weight:400}
+.an-n :is(span,i){position:absolute;left:4px;font:400 26px/1 var(--ft);letter-spacing:0;transition:opacity .3s;white-space:nowrap}
+.an-n span{bottom:calc(100% + 16px)}
+.an-n i{top:calc(100% + 16px);font:400 16px/1.3 Jost,sans-serif;width:128px;white-space:normal;color:var(--g)}
+.an-n em{font-style:normal}
+.an-n.fuera span{left:auto;right:0}
+.anillero:is([data-paso=inicio],[data-paso=hecho]) .an-n :is(span,i){opacity:0}
+/* deslizador y botones finos */
+.an-z{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px}
+.an-b{width:52px;height:52px;border:1px solid #8c8a86;font-size:26px;line-height:1;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.an-s{touch-action:none;height:66px;padding:0 12px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.an-s>div{position:relative;height:100%}
+.an-s svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.an-s line{stroke:#8c8a86}
+.an-s text{font:400 15px Jost,sans-serif;fill:var(--g)}
+.an-s text.on{fill:var(--n);font-weight:600}
+.an-s i{position:absolute;top:8px;left:0;will-change:transform;width:14px;height:36px;margin-left:-7px;background:var(--n)}
+.an-s input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.an-s:has(:focus-visible){outline:2px solid var(--n);outline-offset:2px}
+.an-a{display:flex;flex-wrap:wrap;align-items:center;gap:2px 24px;margin-top:10px}
+.an-a .b{flex:1 1 100%}
+.an-a .li{min-height:44px;display:inline-flex;align-items:center}
+.an-no{display:none;flex:1 1 100%;font-size:16px;margin-top:8px}
+/* tira de papel sobre la regla */
+.an-fi{position:relative;background:var(--p);padding:58px 22px 0;height:112px;margin-bottom:20px}
+.an-fi svg{width:100%;height:40px;overflow:visible}
+.an-fi line{stroke:var(--n);stroke-width:1}
+.an-fi text{font:400 14px Jost,sans-serif;fill:var(--g)}
+.an-fi i{position:absolute;left:22px;top:18px;height:34px;width:calc((100% - 44px)*var(--mm,56)/70);background:#fff;border-right:2px solid var(--n);box-shadow:0 1px 3px rgb(58 49 40/.22);transition:width .4s var(--curva)}
+.an-fi i::after{content:"";position:absolute;left:calc(100% + 2px);top:0;width:14px;height:100%;background:#fff;box-shadow:1px 1px 3px rgb(58 49 40/.22)}
+.an-f p{margin-bottom:16px}
+.an-f p:empty{display:none}
+.an-f .b{width:100%}
+@container (max-width:409px){.an-n i{width:112px}}
+@container (max-width:349px){.an-n em+em{display:none}}
+@media (forced-colors:active){.an-s i,.an-fi i{forced-color-adjust:none;background:CanvasText}}
+@media (hover:hover) and (pointer:fine){.an-b:hover{background:var(--p)}.an-no{display:block}}
+/* pantallas bajas: menos aire para que quepan el dibujo y el deslizador a la vez */
+@media (max-height:620px){
+  .an-r{grid-template-rows:auto auto minmax(212px,1fr) auto}
+  .an-n em+em{display:none}
+  .an-t>:not(:empty){padding:12px 0 10px}
+  .an-t p{font-size:16px;line-height:1.4}
+  .an-t :is(h2,h3){font-size:26px}
+  .an-m{padding-top:8px;padding-bottom:4px}
+  .an-a{margin-top:4px}
+}
+/* con sitio: dibujo a la izquierda y todo lo demás a la derecha */
+@container (min-width:760px){
+  .an-r,.anillero[data-paso=hecho] .an-r{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:clamp(32px,4.4cqi,72px);min-height:clamp(560px,calc(100svh - var(--ca) - 38px),800px)}
+  .anillero[data-paso=hecho] .an-r{min-height:clamp(460px,calc(100svh - var(--ca) - 270px),600px)} /* asoman los anillos de esa talla */
+  .an-h,.an-t,.an-m{grid-column:2;padding:0 var(--m) 0 0}
+  .an-h,.anillero:not([data-paso=inicio]) .an-h{position:static;width:auto;height:auto;clip-path:none;padding:clamp(40px,5cqi,76px) var(--m) 0 0}
+  .anillero:not([data-paso=inicio]) .an-h p{display:none}
+  .an-t>:not(:empty){padding:34px 0 0}
+  .an-t :is(h2,h3),.anillero[data-paso=hecho] .an-t :is(h2,h3){font-size:34px}
+  .an-av:not(:empty){padding-top:12px}
+  .an-m{padding-top:26px}
+  .an-p{grid-column:1;grid-row:1/-1}
+  .an-n{font-size:clamp(200px,24cqi,330px)}
+  .an-n span,.an-n.fuera span{font-size:40px;bottom:calc(100% + 26px);left:12px;right:auto}
+  .an-n i{font-size:18px;width:auto;white-space:nowrap;top:calc(100% + 28px);left:12px}
+  @media (max-height:600px){
+    .an-r,.anillero[data-paso=hecho] .an-r{min-height:calc(100svh - var(--ca))}
+    .an-h,.anillero:not([data-paso=inicio]) .an-h{padding-top:18px}
+    .an-h h1{font-size:30px}
+    .an-t>:not(:empty){padding-top:12px}
+    .an-m{padding-top:10px}
+    .an-n{font-size:160px}
+  }
+  /* móvil tumbado: al medir se esconde el titular de la página, para que quepan el dibujo y el botón */
+  @media (max-height:480px){
+    .anillero:not([data-paso=inicio]) .an-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+    .an-t>:not(:empty){padding-top:16px}
+    .an-n{font-size:132px}
+  }
+}

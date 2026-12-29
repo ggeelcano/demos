@@ -1,0 +1,45 @@
+/* Limpiar la plata: la foto grande sale por la derecha y el texto va al otro lado; en el móvil, la foto arriba */
+.limpia{display:grid;grid-template-columns:42fr 58fr;grid-template-rows:auto 1fr;padding-top:0}
+.l-a,.l-b{padding:0 clamp(28px,5vw,96px) 0 var(--m)}
+.l-a p{margin-top:clamp(16px,1.6vw,24px);max-width:33em;font-size:19px}
+.l-b{align-self:end;grid-row:2;padding-top:32px}
+.l-b h3{font:500 17px/1.3 Jost,sans-serif}
+.l-b p{margin-top:4px;max-width:31em;color:var(--g)}
+.l-b p+h3{margin-top:20px}
+.l-n{display:flex;flex-wrap:wrap;gap:0 30px;padding-top:14px}
+.l-n a{color:var(--n);padding:9px 0}
+/* la escena es cuadrada y cubre el hueco como una foto de fondo: así los lienzos caen siempre encima de la luna */
+.l-f{position:relative;grid-area:1/2/3/3;align-self:start}
+.l-z{position:relative;height:clamp(600px,calc(100svh - var(--ca) - 40px),max(940px,50vw));overflow:hidden;background:#d9d6d2;container-type:size;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.l-z.va{cursor:none}
+.l-e{position:absolute;left:0;top:0;width:100%;aspect-ratio:1}
+@supports (width:1cqw){.l-e{--e:calc(100cqmax*var(--z,1.05));width:var(--e);left:calc(50cqw - var(--e)*.5);top:clamp(100cqh - var(--e),50cqh - var(--e)*var(--v,.48),0px)}}
+.l-e>*{position:absolute;pointer-events:none}
+.l-e>:first-child{inset:0;width:100%;height:100%}
+.l-e>*+*{left:18%;top:15.375%;width:64%;height:59%}
+/* al oscurecerse sale primero la capa amarilla y luego la oscura; al acabar de limpiar se van las dos a la vez */
+.l-k{transition:opacity 1.1s}
+.l-k+.l-k{transition:opacity 1.7s .45s}
+.ya .l-k{opacity:0;transition:opacity 1s}
+.l-p{position:absolute;left:0;top:0;pointer-events:none;opacity:0;scale:1.08;transition:opacity .22s,scale .18s,rotate .3s;will-change:translate}
+.l-p.ve{opacity:1;scale:1}
+.l-p.ve.ap{scale:.93}
+.l-d{position:absolute;inset:auto 0 0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 var(--m) clamp(20px,2.2vw,32px) clamp(20px,2.2vw,32px);pointer-events:none}
+.l-d .b{pointer-events:auto;flex:none}
+.l-g{font:400 clamp(26px,2.2vw,34px)/1.12 var(--ft)}
+.l-c{margin-top:6px;max-width:25em;line-height:1.4;text-wrap:balance}
+@media (max-width:900px){
+.limpia{display:flex;flex-direction:column}
+.l-f{order:-1;align-self:auto}
+.l-z{--z:1.16;--v:.46;height:min(108vw,660px)}
+.l-d{position:static;display:block;padding:20px var(--m) 0;pointer-events:auto}
+.l-c{min-height:4.2em;max-width:34em}
+.l-d .b{margin-top:16px;width:100%}
+.l-a{padding:52px var(--m) 0}
+.l-a p{font-size:18px}
+.l-b{padding:28px var(--m) 0}
+}
+@media (max-width:359px){.l-c{min-height:5.6em}}
+@media (min-width:480px) and (max-width:900px){.l-d .b{width:auto}}
+@media (min-width:640px) and (max-width:900px){.l-c{min-height:2.8em}}
+@media (prefers-reduced-motion:reduce){.l-k,.l-k+.l-k,.l-p{transition:none}}
