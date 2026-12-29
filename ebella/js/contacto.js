@@ -1,0 +1,2 @@
+import { $, $$ } from './eb.js';
+const r = $$('[name=t]'), s = $('#soc'), pon = () => { const c = r[1].checked; s.hidden = !c; $('#ce').required = c; }; if (new URLSearchParams(location.search).get('centro')) { r[1].checked = true; const a = $('.cab nav a[href*="centro"]'); $$('.cab nav a').forEach(x => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'page'); } r.forEach(x => x.addEventListener('change', pon)); pon();

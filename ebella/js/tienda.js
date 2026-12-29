@@ -1,0 +1,11 @@
+import { TODO, CAT } from './datos.js';
+import { $, $$, tarjeta } from './eb.js';
+const u = new URLSearchParams(location.search), e = { c: CAT[u.get('c')] || u.get('c') === 'ofertas' ? u.get('c') : '', q: u.get('q') || '', o: u.get('o') || '' }, q = $('#q'), o = $('#o'), nor = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); q.value = e.q; o.value = e.o; if (o.value !== e.o) e.o = o.value = '';
+const textos = new Map(TODO.map(p => [p, nor([p.n, p.f, CAT[p.c], p.d, p.i || ''].join(' '))]));
+function pinta() {
+  const W = nor(e.q).split(/\s+/).filter(Boolean); let L = TODO.filter(p => (!e.c || (e.c === 'ofertas' ? p.re : p.c === e.c)) && W.every(w => textos.get(p).includes(w))); if (e.o === 'p') L = [...L].sort((a, b) => a.pr - b.pr); if (e.o === 'c') L = [...L].sort((a, b) => b.pr - a.pr); if (e.o === 'n') L = [...L].sort((a, b) => a.n.localeCompare(b.n, 'es'));
+  $('#rej').innerHTML = L.map(tarjeta).join(''); $('#cu').textContent = L.length ? `${L.length} ${L.length === 1 ? 'producto' : 'productos'}` : 'No hay nada con esa búsqueda.'; $('#limpia').hidden = L.length > 0; $('h1').textContent = e.c === 'ofertas' ? 'Ofertas' : CAT[e.c] || 'Toda la tienda';
+  $$('#cats button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === e.c)); $$('.cab nav a').forEach(a => { const x = new URL(a.href); if (/tienda/.test(x.pathname)) (x.searchParams.get('c') || '') === e.c ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }); const s = new URLSearchParams(); for (const k of ['c', 'q', 'o']) if (e[k]) s.set(k, e[k]); history.replaceState(null, '', location.pathname + (s.size ? '?' + s : '') + location.hash);
+}
+$$('#cats button').forEach(b => b.addEventListener('click', () => { e.c = b.dataset.c; pinta(); })); q.addEventListener('input', () => { e.q = q.value.trim(); pinta(); }); o.addEventListener('change', () => { e.o = o.value; pinta(); }); $('#bus').addEventListener('submit', x => x.preventDefault());
+$('#limpia').addEventListener('click', () => { Object.assign(e, { c: '', q: '', o: '' }); q.value = o.value = ''; pinta(); }); pinta(); const lupa = () => { if (location.hash === '#buscar') q.focus(); }; lupa(); addEventListener('hashchange', lupa); $('.lup').addEventListener('click', () => setTimeout(lupa));
