@@ -1,14 +1,14 @@
 import { VINOS, DESCORCHE, euros } from './datos.js';
-import { $, $$, tarjeta, cesta } from './vv.js';
+import { $, $$, cesta } from './vv.js';
 const V3 = ['toro', 'rueda', 'navarra'].map(i => VINOS.find(v => v.id === i)); let v = V3[0], S = null, fase = -1;
-// vinos
-const rej = $('#vinos'), pinta = t => rej.innerHTML = (t ? VINOS.filter(x => x.tipo === t) : ['toro', 'ribera', 'rioja', 'gredos', 'rueda', 'rias', 'navarra', 'cava'].map(i => VINOS.find(x => x.id === i))).slice(0, 8).map(x => tarjeta(x)).join('');
-$$('#tipos button').forEach(b => b.addEventListener('click', () => { $$('#tipos button').forEach(x => x.setAttribute('aria-pressed', x === b)); pinta(b.dataset.t); })); pinta('');
+// la estantería: los botones encienden la luz de los suyos y apagan el resto
+const est = $('.est'), hue = $$('#vinos li'); $$('#tipos button').forEach(b => b.addEventListener('click', () => { $$('#tipos button').forEach(x => x.setAttribute('aria-pressed', x === b)); hue.forEach(l => { const si = !b.dataset.t || l.dataset.t === b.dataset.t; l.classList.toggle('ap', !si); l.classList.toggle('en', !!b.dataset.t && si); }); }));
+est.addEventListener('pointermove', e => { const r = est.getBoundingClientRect(); est.style.setProperty('--x', e.clientX - r.left + 'px'); est.style.setProperty('--y', e.clientY - r.top + 'px'); }, { passive: true });
 // la cuenta, línea a línea
 const barra = $('.barra'), fijo = $('.fijo'), pasos = $$('.pasos>div'), cu = $('.cuenta'), li = $$('li', cu), nota = $('p', cu);
 function cuenta() { li[0].children[0].textContent = `${v.nombre}, ${v.tipo} ${v.ano}`; li[0].children[1].textContent = euros(v.precio); const con = fase >= 2; li[1].classList.toggle('no', !con); li[2].children[1].textContent = euros(v.precio + (con ? DESCORCHE : 0)); nota.textContent = con ? `Si te la llevas a casa, ${euros(v.precio)}.` : 'Lo que pone la etiqueta.'; cu.classList.toggle('no', fase < 1); $('.txt').classList.toggle('sola', fase < 1); }
 const alta = () => $('.txt').style.setProperty('--hc', cu.offsetHeight + parseFloat(getComputedStyle(cu).marginTop) + 'px'); new ResizeObserver(alta).observe(cu);
-function pon(f) { if (f === fase) return; fase = f; pasos.forEach((p, i) => p.classList.toggle('on', i === f)); cuenta(); }
+function pon(f) { if (f === fase) return; fase = f; fijo.classList.toggle('fin', f === 3); pasos.forEach((p, i) => p.classList.toggle('on', i === f)); cuenta(); }
 $$('.elige button').forEach((b, i) => b.addEventListener('click', () => { if (v === V3[i]) return; v = V3[i]; $$('.elige button').forEach((x, k) => x.setAttribute('aria-pressed', k === i)); cuenta(); S?.vino(v); }));
 $('#compra').addEventListener('click', () => cesta.mete(v.id, 'llevar'));
 const avance = () => { const r = barra.getBoundingClientRect(), t = barra.offsetHeight - fijo.offsetHeight, top = parseFloat(getComputedStyle(fijo).top) || 0; return Math.max(0, Math.min(1, (top - r.top) / Math.max(1, t))); };

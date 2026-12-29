@@ -16,6 +16,8 @@ export function tarjeta(p, modo = 'llevar') {
   const vino = !!p.uva, m = vino ? modo : 'llevar', pr = p.precio + (m === 'mesa' ? DESCORCHE : 0);
   return `<li class="pro"><a class="im" href="producto.html?id=${p.id}" tabindex="-1" aria-hidden="true"><img src="${foto(p)}" alt="" width="600" height="800" loading="lazy"></a><h3><a href="producto.html?id=${p.id}">${p.nombre}</a></h3><p class="u">${detalle(p)}</p><div class="pie1"><span class="pr">${euros(pr)}${m === 'mesa' ? '<small>con descorche</small>' : ''}</span><button class="b c" type="button" data-mete="${p.id}" data-modo="${m}" aria-label="Añadir ${p.nombre} a la cesta">Añadir</button></div></li>`;
 }
+// la botella que se pulsa es la que crece hasta su ficha
+document.addEventListener('click', e => { const a = e.target.closest('.est a, .pro a[href^="producto"]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; $$('[style*=view-transition]').forEach(x => x.style.viewTransitionName = ''); const b = a.closest('.est'), i = b ? $('.fr', a) : $('.im img', a.closest('.pro')); if (i) i.style.viewTransitionName = 'botella'; try { b ? sessionStorage.vuelo = 1 : sessionStorage.removeItem('vuelo'); } catch {} });
 document.addEventListener('click', e => { const b = e.target.closest('[data-mete]'); if (b) cesta.mete(b.dataset.mete, b.dataset.modo); });
 // horario: hora de Madrid, y de madrugada cuenta el día anterior
 export function ahora(d = new Date()) {

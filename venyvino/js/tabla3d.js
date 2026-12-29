@@ -1,0 +1,53 @@
+// La tabla de picar: queso curado en cuñas, jamón y gildas. Medidas en decímetros, como el resto de la barra.
+import * as T from './vendor/three.module.min.js';
+import { lienzo2d } from './botella3d.js';
+import { azar } from './etiquetas.js';
+const tex = (c, rep) => { const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; if (rep) { t.wrapS = t.wrapT = T.RepeatWrapping; } return t; };
+const malla = (g, m, x = 0, y = 0, z = 0) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; return o; };
+
+function madera() {
+  const W = 1024, H = 512, [c, x] = lienzo2d(W, H), R = azar(911); x.fillStyle = '#6a4125'; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 240; i++) { const y = R() * H, a = (R() - .5) * 60, o = R(); x.strokeStyle = o > .45 ? `rgba(38,18,7,${.06 + R() * .2})` : `rgba(196,132,78,${.05 + R() * .12})`; x.lineWidth = .6 + R() * 3.4; x.beginPath(); for (let q = 0; q <= W; q += 32) x.lineTo(q, y + Math.sin(q / W * 3 + i * .05) * a * .5 + Math.exp(-(((q - 640) / 150) ** 2)) * a); x.stroke(); }
+  x.fillStyle = 'rgba(24,10,3,.32)'; for (let i = 0; i < 900; i++) x.fillRect(R() * W, R() * H, 4 + R() * 20, .8); return tex(c, true);
+}
+function tablero() {
+  const s = new T.Shape(), L = 1.02, A = .56, r = .16; s.moveTo(-L + r, -A); s.lineTo(L - r, -A); s.quadraticCurveTo(L, -A, L, -A + r); s.lineTo(L, -.2); s.bezierCurveTo(L, -.12, L + .06, -.105, L + .16, -.105); s.lineTo(L + .42, -.105); s.absarc(L + .42, 0, .105, -Math.PI / 2, Math.PI / 2, false); s.lineTo(L + .16, .105); s.bezierCurveTo(L + .06, .105, L, .12, L, .2); s.lineTo(L, A - r); s.quadraticCurveTo(L, A, L - r, A); s.lineTo(-L + r, A); s.quadraticCurveTo(-L, A, -L, A - r); s.lineTo(-L, -A + r); s.quadraticCurveTo(-L, -A, -L + r, -A);
+  const h = new T.Path(); h.absarc(L + .41, 0, .042, 0, Math.PI * 2, true); s.holes.push(h); const g = new T.ExtrudeGeometry(s, { depth: .075, bevelEnabled: true, bevelThickness: .016, bevelSize: .016, bevelSegments: 4, curveSegments: 24 }); g.rotateX(-Math.PI / 2); g.translate(0, .016, 0);
+  const m = madera(); m.repeat.set(.42, .8); return malla(g, new T.MeshPhysicalMaterial({ map: m, roughness: .5, clearcoat: .22, clearcoatRoughness: .4, envMapIntensity: .8 }));
+}
+// queso: triángulos con la corteza de pleita en la base
+function queso() {
+  const g = new T.Group(), a = .56, b = .36, gr = .07;
+  const [c, x] = lienzo2d(512, 512), R = azar(37), gd = x.createLinearGradient(0, 0, 0, 512); gd.addColorStop(0, '#f3e2ac'); gd.addColorStop(.7, '#efd998'); gd.addColorStop(.9, '#dfba66'); gd.addColorStop(1, '#b98434'); x.fillStyle = gd; x.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 700; i++) { x.fillStyle = R() > .5 ? 'rgba(255,246,214,.22)' : 'rgba(176,126,48,.1)'; x.beginPath(); x.ellipse(R() * 512, R() * 512, 2 + R() * 9, 1 + R() * 4, R() * 3, 0, 7); x.fill(); }
+  for (let i = 0; i < 46; i++) { const X = R() * 512, Y = R() * 440, r = 2 + R() * R() * 9; x.fillStyle = 'rgba(142,96,30,.62)'; x.beginPath(); x.ellipse(X, Y, r * 1.5, r, R() * 3, 0, 7); x.fill(); x.fillStyle = 'rgba(255,248,220,.6)'; x.beginPath(); x.ellipse(X + r * .3, Y + r * .8, r * 1.1, r * .3, 0, 0, 7); x.fill(); }
+  const cara = new T.MeshPhysicalMaterial({ map: tex(c), roughness: .55, clearcoat: .25, clearcoatRoughness: .5, envMapIntensity: .8 });
+  const [d, y] = lienzo2d(256, 64); y.fillStyle = '#8a5a22'; y.fillRect(0, 0, 256, 64); y.lineWidth = 5; for (let i = -4; i < 24; i++) { y.strokeStyle = i % 2 ? 'rgba(52,28,8,.6)' : 'rgba(214,160,84,.55)'; y.beginPath(); y.moveTo(i * 14, 0); y.lineTo(i * 14 + 16, 32); y.lineTo(i * 14, 64); y.stroke(); } const cort = new T.MeshStandardMaterial({ map: tex(d), roughness: .7, side: T.DoubleSide }), canto = new T.MeshPhysicalMaterial({ color: '#f0dda4', roughness: .55, clearcoat: .2, side: T.DoubleSide });
+  const cuna = () => { const p = [[0, 0], [-b / 2, a], [0, a + .035], [b / 2, a]], pos = [], uv = [], n = []; const v = (X, Z, Y) => pos.push(X, Y, Z), t = (X, Z) => uv.push(X / b + .5, 1 - Z / (a + .035)); // tapa y base
+    for (const [Y, o] of [[gr, [0, 1, 2, 0, 2, 3]], [0, [0, 2, 1, 0, 3, 2]]]) for (const i of o) { v(p[i][0], p[i][1], Y); t(p[i][0], p[i][1]); } const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); geo.computeVertexNormals();
+    const lado = (A, B) => { const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute([A[0], 0, A[1], B[0], 0, B[1], B[0], gr, B[1], A[0], 0, A[1], B[0], gr, B[1], A[0], gr, A[1]], 3)); q.setAttribute('uv', new T.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1], 2)); q.computeVertexNormals(); return q; };
+    const o = new T.Group(); o.add(malla(geo, cara), malla(lado(p[1], p[0]), canto), malla(lado(p[0], p[3]), canto), malla(lado(p[3], p[2]), cort), malla(lado(p[2], p[1]), cort)); return o; };
+  for (let i = 0; i < 6; i++) { const q = cuna(); q.position.set(-.76 + i * .15, .012 + (i ? .022 : 0), -.3 + Math.sin(i * 1.7) * .016); q.rotation.set(0, -.2 + i * .05, i ? .3 : .06); g.add(q); } return g;
+}
+// jamón: lonchas finas, dobladas al caer
+function jamon() {
+  const g = new T.Group();
+  const tx = s => { const [c, x] = lienzo2d(512, 256), R = azar(s), gd = x.createLinearGradient(0, 0, 0, 256); gd.addColorStop(0, '#f6dcc6'); gd.addColorStop(.09, '#f0c9b0'); gd.addColorStop(.17, '#b3322c'); gd.addColorStop(.55, '#9c1f22'); gd.addColorStop(1, '#a82a28'); x.fillStyle = gd; x.fillRect(0, 0, 512, 256);
+    for (let i = 0; i < 90; i++) { x.strokeStyle = `rgba(250,214,192,${.12 + R() * .4})`; x.lineWidth = .6 + R() * 3; let X = R() * 512, Y = 50 + R() * 200; x.beginPath(); x.moveTo(X, Y); for (let k = 0; k < 5; k++) { X += 10 + R() * 26; Y += (R() - .5) * 26; x.lineTo(X, Y); } x.stroke(); } for (let i = 0; i < 260; i++) { x.fillStyle = R() > .5 ? 'rgba(80,6,12,.13)' : 'rgba(226,90,78,.13)'; x.beginPath(); x.ellipse(R() * 512, 46 + R() * 210, 5 + R() * 28, 2 + R() * 9, R(), 0, 7); x.fill(); } x.globalCompositeOperation = 'destination-in'; x.fillStyle = '#000'; x.beginPath(); for (let i = 0; i <= 60; i++) { const a = i / 60 * 6.2832, e = 1 + .05 * Math.sin(a * 5 + s) + .03 * Math.sin(a * 11), C = Math.cos(a), S = Math.sin(a), k = 1 / Math.pow(Math.pow(Math.abs(C), 3.2) + Math.pow(Math.abs(S), 3.2), 1 / 3.2); x.lineTo(256 + C * k * 236 * e, 128 + S * k * 118 * e); } x.fill(); return tex(c); };
+  for (let k = 0; k < 5; k++) { const R = azar(71 + k * 13), geo = new T.PlaneGeometry(.62, .34, 60, 18), p = geo.attributes.position, f1 = R() * 6, f2 = R() * 6; for (let i = 0; i < p.count; i++) { const u = p.getX(i) / .62 + .5, v = p.getY(i) / .34 + .5, on = Math.sin(u * 13 + f1 + v * 1.4), h = .05 * (1 + on) * (.35 + .65 * Math.sin(v * 3.1)) + .02 * Math.sin(u * 7 + f2) + .014 * Math.sin(v * 9 + u * 21); p.setXYZ(i, (u - .5) * .37 + Math.cos(u * 15 + f1) * .02, Math.max(.004, h), (v - .5) * .32 * (.88 + .12 * Math.sin(u * 5 + f2)) + Math.sin(u * 4 + f1) * .02); } geo.computeVertexNormals();
+    const o = malla(geo, new T.MeshPhysicalMaterial({ map: tx(5 + k * 7), roughness: .34, clearcoat: .55, clearcoatRoughness: .3, side: T.DoubleSide, alphaTest: .5, emissive: '#5a0d0c', emissiveIntensity: .16, envMapIntensity: .9 })); o.position.set([.3, .5, .4, .24, .46][k], .012 + (k > 2 ? .045 : 0), [-.27, -.2, .02, -.06, -.12][k]); o.rotation.y = [.2, -.5, .75, 1.1, .1][k]; g.add(o); } return g;
+}
+// gilda: aceituna, anchoa, piparra y aceituna en un palillo
+function gilda(s) {
+  const g = new T.Group(), R = azar(s), palo = malla(new T.CylinderGeometry(.008, .0045, .86, 8), new T.MeshStandardMaterial({ color: '#dcb780', roughness: .7 })); palo.rotation.z = Math.PI / 2; g.add(palo);
+  const [c, x] = lienzo2d(128, 128); x.fillStyle = '#857b33'; x.fillRect(0, 0, 128, 128); for (let i = 0; i < 260; i++) { x.fillStyle = R() > .5 ? 'rgba(190,186,86,.22)' : 'rgba(78,80,14,.18)'; x.beginPath(); x.arc(R() * 128, R() * 128, 1 + R() * 4, 0, 7); x.fill(); } const oliva = new T.MeshPhysicalMaterial({ map: tex(c), roughness: .3, clearcoat: 1, clearcoatRoughness: .1, envMapIntensity: 1.1 });
+  for (const X of [-.27, .27]) { const o = malla(new T.SphereGeometry(.098, 32, 24), oliva, X, .004, 0); o.scale.set(1.18, 1, 1); g.add(o); const h = malla(new T.TorusGeometry(.024, .009, 8, 20), new T.MeshStandardMaterial({ color: '#5c5a18', roughness: .6 }), X + Math.sign(X) * .113, .004, 0); h.rotation.y = Math.PI / 2; g.add(h); }
+  const verde = new T.MeshPhysicalMaterial({ color: '#a2983c', roughness: .28, clearcoat: 1, clearcoatRoughness: .14 }); for (const [k, X] of [[1, -.115], [-1, .02], [1, .13]]) { const q = new T.CatmullRomCurve3([[X, -.02, -.16 * k], [X + .02, .055, -.09 * k], [X, .072, 0], [X + .015, .045, .1 * k], [X - .01, -.045, .19 * k]].map(v => new T.Vector3(...v))); const t = new T.TubeGeometry(q, 32, .034, 12), p = t.attributes.position; for (let i = 0; i <= 32; i++) { const cen = q.getPointAt(i / 32), e = Math.pow(Math.sin(Math.min(1, Math.max(0, i / 32)) * Math.PI * .985 + .03), .42); for (let j = 0; j <= 12; j++) { const n = i * 13 + j; p.setXYZ(n, cen.x + (p.getX(n) - cen.x) * e, cen.y + (p.getY(n) - cen.y) * e, cen.z + (p.getZ(n) - cen.z) * e); } } g.add(malla(t, verde)); }
+  const anc = new T.MeshPhysicalMaterial({ color: '#7a3d24', roughness: .3, clearcoat: 1, clearcoatRoughness: .12, side: T.DoubleSide }); const q = new T.CatmullRomCurve3([[-.05, -.03, .2], [-.045, .07, .1], [-.03, .1, 0], [-.045, .06, -.1], [-.03, -.04, -.2]].map(v => new T.Vector3(...v))), t = new T.TubeGeometry(q, 30, .05, 12), p = t.attributes.position; for (let i = 0; i <= 30; i++) { const cen = q.getPointAt(i / 30); for (let j = 0; j <= 12; j++) { const n = i * 13 + j, dy = p.getY(n) - cen.y, dz = p.getZ(n) - cen.z; p.setXYZ(n, cen.x + (p.getX(n) - cen.x) * .95, cen.y + dy * .34, cen.z + dz * .34); } } t.computeVertexNormals(); g.add(malla(t, anc)); return g;
+}
+export function tabla() {
+  const g = new T.Group(), s = .107; g.add(tablero()); const q = queso(), j = jamon(); q.position.y = j.position.y = s; q.position.z = .08; g.add(q, j);
+  [[.76, -.2, 1.36], [.86, .08, 1.18], [.66, .34, .3]].forEach(([x, z, a], i) => { const o = gilda(17 + i * 9); o.position.set(x, s + .1, z); o.rotation.y = a; o.scale.setScalar(.92); g.add(o); });
+  // cuatro picos de pan al borde
+  const mp = new T.MeshStandardMaterial({ color: '#c99556', roughness: .85 }), R = azar(4); for (let i = 0; i < 5; i++) { const o = malla(new T.CapsuleGeometry(.032, .2, 6, 14), mp, -.2 + i * .09, s + .032 + (i === 2 ? .045 : 0), .4 + (R() - .5) * .04); o.rotation.set(Math.PI / 2, 0, (R() - .5) * .7 + .2); g.add(o); } return g;
+}
