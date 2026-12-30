@@ -11,12 +11,18 @@ const opRap=p=>T.conLogo(p)[0];
 const precioRap=(p,t,t2)=>p.est?p.est:T.valeDos(p,opRap(p),t,t2);
 const quePone=p=>p.est?`Delante: pequeño, ${T.TAM[0].d}`:opRap(p).n;
 const rapida=(s,color)=>{
- const p=P[s];let c=p.c.find(x=>x.id===color)||T.inicial(p),t=p.t.tallas.length===1?p.t.tallas[0]:null,t2=null,toca=false,det=false;
+ const p=P[s],sit=p.est?['del']:opRap(p).z;let logo=null,c=p.c.find(x=>x.id===color)||T.inicial(p),t=p.t.tallas.length===1?p.t.tallas[0]:null,t2=null,toca=false,det=false;
  const atras=p.x.find(v=>v.t==='espalda');
  T.abrir(p.n,`<div class="rap"><div><figure class="rap-f" id="rF"></figure>${atras?`<div class="ch rap-v" id="rV"><button type="button" data-v="0">Delante</button><button type="button" data-v="1">Detrás</button></div>`:''}</div>
  <div><p class="rap-r">${esc(p.ref)}</p><p class="rap-p" id="rP"></p><p class="rap-t">Color: <span id="rC"></span></p><div class="puntos" id="rD"></div>
  ${p.t.tallas.length>1?`<p class="rap-t">${p.dos?p.dos[0][0]:'Talla'}</p><div class="tallas" id="rT"></div>${p.dos?`<p class="rap-t">${p.dos[1][0]}</p><div class="tallas" id="rT2"></div>`:''}`:''}<p class="nota" id="rN"></p>
+ <div id="rS"></div>
  <button type="button" class="btn rojo full" id="rA">Añadir a la cesta</button><p class="aviso mal" id="rE" role="alert" hidden></p><p style="margin-top:12px"><a class="enlace" id="rL">Ver la ficha completa y más opciones de logo</a></p></div></div>`);
+ // el logo se sube aqui mismo; quien no lo tenga a mano puede seguir y subirlo en la cesta
+ const pintaLogo=()=>{$('#rS').innerHTML=T.cuadroLogo({g:logo,z:sit[0],b:logo?esc(logo.n):'Sube tu logo',s:logo?'Lo recibimos con tu pedido.':'PNG, JPG, SVG o PDF. Si no lo tienes a mano, puedes subirlo luego en la cesta.'})};
+ pintaLogo();
+ $('#rS').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0],x=$('#rE');if(!f)return;try{const g=await T.logoDe(f);if(!x.isConnected)return;logo=g;x.hidden=true;pintaLogo();$('#rS input').focus({preventScroll:true})}catch(m){x.textContent=m.message;x.hidden=false}});
+ $('#rL').addEventListener('click',()=>T.traer(s,logo));
  const pintar=()=>{
   const u=precioRap(p,t,t2);$('#rP').innerHTML=`${!t&&!t2&&!p.est&&typeof opRap(p).p!=='number'?'<small>Desde</small> ':''}${eur(u)} <small>con ${p.est?'un logo pequeño delante':esc(opRap(p).n[0].toLowerCase()+opRap(p).n.slice(1))}</small>`;
   $('#rF').innerHTML=det?`<img src="${atras.f}" alt="${esc(p.n)} por detrás"><figcaption>La foto de la espalda está en otro color</figcaption>`:`<img src="${T.foto(p,c)}" alt="${esc(p.n)} en ${esc(c.n.toLowerCase())}">`;
@@ -29,7 +35,7 @@ const rapida=(s,color)=>{
  $('#ventana .rap').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.v){det=b.dataset.v==='1';pintar()}else if(b.dataset.c){c=p.c.find(x=>x.id===b.dataset.c);det=false;if(t&&['no','ag'].includes(T.estado(p,c.id,t))&&p.t.tallas.length>1)t=null;if(t2&&['no','ag'].includes(T.estado(p,c.id,t2,1)))t2=null;pintar()}else if(b.dataset.t){t=b.dataset.t;if(p.dos&&!toca)t2=T.estado(p,c.id,t,1)==='ok'?t:null;pintar()}else if(b.dataset.t2){t2=b.dataset.t2;toca=true;pintar()}
   else if(b.id==='rA'){if(!t||(p.dos&&!t2)){const x=$('#rE');x.textContent=p.dos?'Elige la talla de la chaqueta y la del pantalón.':'Elige una talla.';x.hidden=false;return}
-   const per=[quePone(p)],ta=p.t.tallas.length===1?'':T.dosTallas(p,t,t2);T.anadir({clave:[s,c.id,ta,per.join('+'),''].join('|'),s,ref:p.ref,n:p.n,color:c.n,talla:ta,per,logo:'',orig:[],precio:red(precioRap(p,t,t2)),cant:1,img:T.foto(p,c,1),prov:!!p.prov});$('#ventana').close()}});
+   const per=[quePone(p)],ta=p.t.tallas.length===1?'':T.dosTallas(p,t,t2);T.anadir({clave:[s,c.id,ta,per.join('+'),T.huella(logo)].join('|'),s,sit:sit.map(x=>T.SITIO[x][1]),ref:p.ref,n:p.n,color:c.n,talla:ta,per,logo:logo?logo.n:'',logos:null,orig:logo?[{n:logo.n,src:logo.src,z:''}]:[],precio:red(precioRap(p,t,t2)),cant:1,img:T.foto(p,c,1),prov:!!p.prov});$('#ventana').close()}});
  pintar();
 };
 
