@@ -35,6 +35,11 @@ const estampar=(base,a,b)=>{
 };
 const grupo=(p,t)=>p.g?Object.keys(p.g).find(k=>p.g[k].includes(t)):null;
 const vale=(p,o,t)=>typeof o.p==='number'?o.p:(t?o.p[grupo(p,t)]:Math.min(...Object.values(o.p)));
+// prendas de dos piezas con una talla para cada una: manda la mas cara
+const valeDos=(p,o,a,b)=>p.dos&&a&&b?Math.max(vale(p,o,a),vale(p,o,b)):vale(p,o,a||b);
+const dosTallas=(p,a,b)=>p.dos&&a!==b?`${a} ${p.dos[0][1]} y ${b} ${p.dos[1][1]}`:a;
+// el tamano mas grande que cabe en una talla: 5 cm libres a cada lado y 18 entre el cuello y el bajo
+const cabe=(p,t)=>{const f=p.t.filas,i=p.t.tallas.indexOf(t),a=(f.Ancho||[])[i],l=(f.Largo||[])[i];let k=TAM.length-1;while(k>0&&((a&&TAM[k].w>a-10)||(l&&TAM[k].h>l-18)))k--;return k};
 const junto=t=>esc(t).replace(/[^\s<>]+-[^\s<>]+/g,'<span class="nw">$&</span>');
 const desde=p=>p.sinPrecio?0:p.est||Math.min(...p.op.map(o=>vale(p,o)));
 // lo mismo, contando que lleve logo (hay prendas que tambien se venden lisas)
@@ -42,10 +47,10 @@ const conLogo=p=>p.op?p.op.filter(o=>!o.sin):[];
 const desdeLogo=p=>p.est||Math.min(...conLogo(p).map(o=>vale(p,o)));
 const varia=p=>!p.sinPrecio&&(!!p.est||p.op.length>1||typeof p.op[0].p!=='number');
 // situacion de una talla en un color: ok, ag (agotada), no (no se fabrica) o con (a consultar)
-const estado=(p,c,t)=>{
+const estado=(p,c,t,otra)=>{
  if(((p.no||{})[c]||[]).includes(t))return'no';
  if(p.soloNino&&grupo(p,t)==='nino'&&!p.soloNino.includes(c))return'no';
- const a=(p.ago||{})[c];if(a==='*'||(a||[]).includes(t))return'ag';
+ const a=((otra?p.ago2:p.ago)||{})[c];if(a==='*'||(a||[]).includes(t))return'ag';
  return(p.consulta||[]).includes(t)?'con':'ok';
 };
 const agotado=(p,c)=>(p.ago||{})[c]==='*';
@@ -54,8 +59,10 @@ const agotado=(p,c)=>(p.ago||{})[c]==='*';
 const rango=(a,b)=>Array.from({length:b-a+1},(_,k)=>String(a+k).padStart(5,'0'));
 const ZONA=[['Rubí',['08191']],['Terrassa',rango(8221,8229)],['Sabadell',rango(8201,8208)],['Sant Cugat del Vallès',[...rango(8172,8174),'08190',...rango(8195,8198)]],['Sant Quirze del Vallès',['08192']],['Cerdanyola del Vallès',['08290','08193']],['Castellbisbal',['08755']],['Sant Andreu de la Barca',['08740']],['Barberà del Vallès',['08210']],['Badia del Vallès',['08214']]];
 const ENVIO=5.5;
-const mirarCP=v=>{const cp=String(v).trim();if(!/^(0[1-9]|[1-4]\d|5[0-2])\d{3}$/.test(cp))return null;const z=ZONA.find(z=>z[1].includes(cp));return z?{gratis:true,pueblo:z[0],precio:0}:{gratis:false,precio:ENVIO}};
-const textoCP=r=>!r?'Escribe un código postal de cinco cifras.':r.gratis?`Tu envío es gratis: ${r.pueblo} está incluida.`:`El envío a tu zona cuesta ${eur(ENVIO)} por pedido.`;
+// Baleares, Canarias, Ceuta y Melilla: sin tarifa cerrada, se confirma aparte
+const APARTE=/^(07|35|38|51|52)/;
+const mirarCP=v=>{const cp=String(v).trim();if(!/^(0[1-9]|[1-4]\d|5[0-2])\d{3}$/.test(cp))return null;if(APARTE.test(cp))return{gratis:false,precio:null,aparte:true};const z=ZONA.find(z=>z[1].includes(cp));return z?{gratis:true,pueblo:z[0],precio:0}:{gratis:false,precio:ENVIO}};
+const textoCP=r=>!r?'Escribe un código postal de cinco cifras.':r.aparte?'A Baleares, Canarias, Ceuta y Melilla también enviamos. El precio te lo confirmamos antes de que pagues.':r.gratis?`Tu envío es gratis: ${r.pueblo} está incluida.`:`El envío a tu zona cuesta ${eur(ENVIO)} por pedido.`;
 const formCP=id=>`<form class="cp" data-cp><label class="sr" for="${id}">Código postal</label><input id="${id}" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="Código postal"><button class="btn borde">Consultar</button></form><p class="cpres" role="status" hidden></p>`;
 
 /* ---------- cesta ---------- */
@@ -79,7 +86,7 @@ const inicial=p=>p.c.find(c=>c.id===C.ini[p.s]&&!agotado(p,c.id))||p.c.find(c=>!
 const tarjeta=(p,fam)=>{const c=(fam&&p.c.find(x=>x.f===fam&&!agotado(p,x.id)))||inicial(p),m=vistaDe(p,'modelo');
  return`<article class="tar"><a class="ph" href="#/p/${p.s}${c!==inicial(p)?'/'+c.id:''}" tabindex="-1" aria-hidden="true"><img src="${foto(p,c)}" alt="" loading="lazy" width="900" height="1000">${m?`<img class="dos" src="${m.f}" alt="" loading="lazy">`:''}</a><p class="ref">${esc(p.ref)}</p><h3><a href="#/p/${p.s}${c!==inicial(p)?'/'+c.id:''}">${junto(p.n)}</a></h3><p class="pr">${p.sinPrecio?'Precio a consultar':`${varia(p)?'<small>Desde</small> ':''}${eur(desde(p))}`}</p>${puntos(p)}</article>`};
 const tarjetaDis=()=>`<article class="tar"><a class="ph" href="#/disena" tabindex="-1" aria-hidden="true"><img src="im/camiseta/BK-f.webp" alt="" loading="lazy" width="760" height="900"></a><p class="ref">CAMISETA DTF</p><h3><a href="#/disena">Camiseta que diseñas tú</a></h3><p class="pr"><small>Desde</small> ${eur(C.camiseta.precio)}</p><div class="puntos mini">${C.camiseta.c.filter((_,k)=>k%7===0).slice(0,8).map(c=>`<span class="pt" style="--a:${c.h}"></span>`).join('')}<span class="mas">+${C.camiseta.c.length-8}</span></div></article>`;
-const CLAIMS=[['camion','Envío a toda España','5,50 € por pedido'],['camiseta','Sin pedido mínimo','Desde una sola unidad'],['capas','Personalización DTF','Logos, diseños y nombres'],['papel','Presupuesto a medida','Para empresas, clubes y eventos']];
+const CLAIMS=[['camion','Envío a toda España','Península, 5,50 € por pedido'],['camiseta','Sin pedido mínimo','Desde una sola unidad'],['capas','Personalización DTF','Logos, diseños y nombres'],['papel','Presupuesto a medida','Para empresas, clubes y eventos']];
 const miga=l=>`<nav class="miga" aria-label="Estás en"><a href="#/">Inicio</a> / ${l.map(([t,h])=>h?`<a href="${h}">${esc(t)}</a>`:esc(t)).join(' / ')}</nav>`;
 const leer=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});
 const cargar=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});
@@ -90,8 +97,8 @@ const ponCant=(el,fn)=>{const i=$('input',el);const pon=v=>{v=Math.max(1,Math.mi
 const vent=$('#ventana');
 const abrir=(t,h)=>{if(vent.open)vent.close();vent.innerHTML=`<button type="button" class="x" aria-label="Cerrar">${ico('x')}</button><h2>${esc(t)}</h2>${h}`;vent.showModal();vent.scrollTop=0};
 vent.addEventListener('click',e=>{if(e.target===vent||e.target.closest('.x'))vent.close()});
-const verZona=()=>abrir('Envío gratis cerca de Rubí',`<p>En estas localidades el envío es gratis, sin compra mínima:</p><ul class="pobl">${ZONA.map(z=>`<li>${z[0]}</li>`).join('')}</ul>${formCP('cpv')}<p class="nota" style="margin-top:12px">En el resto de España el envío cuesta ${eur(ENVIO)} por pedido.</p>`);
-const tablaTallas=(p,on)=>`<div class="tb-c"><table class="tb"><thead><tr><th>Talla</th>${p.t.tallas.map(t=>`<th>${esc(t)}</th>`).join('')}</tr></thead><tbody>${Object.entries(p.t.filas).map(([k,v])=>`<tr><th>${esc(k)}</th>${v.map((x,i)=>`<td${p.t.tallas[i]===on?' class="on"':''}>${x==null?'Por medir':typeof x==='number'?num(x):esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="nota" style="margin-top:9px">${/litros/.test(Object.keys(p.t.filas).join())?'Medidas en centímetros.':'Medidas de la prenda en centímetros, tomadas en plano. Lo más fácil es compararlas con una prenda que te quede bien.'}</p>`;
+const verZona=()=>abrir('Envío gratis cerca de Rubí',`<p>En estas localidades el envío es gratis, sin compra mínima:</p><ul class="pobl">${ZONA.map(z=>`<li>${z[0]}</li>`).join('')}</ul>${formCP('cpv')}<p class="nota" style="margin-top:12px">En el resto de la península el envío cuesta ${eur(ENVIO)} por pedido. A Baleares, Canarias, Ceuta y Melilla, pregúntanos.</p>`);
+const tablaTallas=(p,on,on2)=>`<div class="tb-c"><table class="tb"><thead><tr><th>Talla</th>${p.t.tallas.map(t=>`<th>${esc(t)}</th>`).join('')}</tr></thead><tbody>${Object.entries(p.t.filas).map(([k,v])=>`<tr><th>${esc(k)}</th>${v.map((x,i)=>`<td${p.t.tallas[i]===(on2&&/pantal/i.test(k)?on2:on)?' class="on"':''}>${x==null?'Por medir':typeof x==='number'?num(x):esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="nota" style="margin-top:9px">${/litros/.test(Object.keys(p.t.filas).join())?'Medidas en centímetros.':'Medidas de la prenda en centímetros, tomadas en plano. Lo más fácil es compararlas con una prenda que te quede bien.'}</p>`;
 
 /* ---------- portada ---------- */
 const TRAB=[['17','Camiseta de cumpleaños con dibujo a todo color','pa'],['05','Camisetas para un centro de entrenamiento','de'],['04','Polos para una empresa de asistencia','em'],['14','Camisetas con número y texto en la espalda','pa'],['02','Ropa de trabajo con el logo del taller','em'],['10','Camiseta de un club, estampada entera','de'],['09','Sudaderas para una empresa de trabajos en altura','em'],['07','Camisetas para el equipo de una óptica','em'],['11','Americana y camiseta para un centro de estética','em'],['15','Camisetas para una campaña solidaria','pa'],['12','Ropa deportiva de varios colores','de'],['06','Polo con el logo en el pecho','em']];
@@ -172,7 +179,7 @@ const cerrarPanel=()=>{if(!panelAb)return;panelAb.classList.remove('abierto');pa
 const PIE={logo:'Ejemplo con logo',logo2:'Ejemplo con logo',modelo:'',vista:'',espalda:'Por detrás',lado:'De lado',detalle:'Detalle'};
 const ficha=(s,col)=>{
  const p=P[s];if(!p)return nada();
- const st={c:p.c.find(x=>x.id===col)||inicial(p),t:p.t.tallas.length===1?p.t.tallas[0]:null,op:p.op?p.op[0].id:null,del:0,det:null,tam:0,ex:[],nom:'',num:'',cant:1,logo:null,v:0};
+ const st={c:p.c.find(x=>x.id===col)||inicial(p),t:p.t.tallas.length===1?p.t.tallas[0]:null,t2:null,toca:false,op:p.op?p.op[0].id:null,del:0,det:null,tam:0,ex:[],nom:'',num:'',cant:1,logo:null,v:0};
  const dep=D[depAct]&&p.dep.includes(depAct)?depAct:p.dep[0];
  const grupos=p.g&&p.g.nino&&!/^Niño/.test(p.g.nino[0])?[['Niño',p.g.nino],['Adulto',p.t.tallas.filter(t=>!p.g.nino.includes(t))]]:[['',p.t.tallas]];
  const unica=p.t.tallas.length===1;
@@ -184,9 +191,9 @@ const ficha=(s,col)=>{
  <div class="ficha"><div class="gal"><div class="minis" id="minis"></div><figure class="gr" id="gr"></figure></div>
  <div class="f-inf">${sello(p)}<h1>${junto(p.n)}</h1><p class="des">${esc(p.desc)}</p><p class="f-pr" id="fP"></p>
   <div class="blq"><div class="et"><div>Color <span id="cN"></span></div></div><div class="cfoto" id="cols">${p.c.map(c=>`<button type="button" data-c="${c.id}" class="${agotado(p,c.id)?'ag':''}" aria-label="${esc(c.n)}${agotado(p,c.id)?', agotado':''}" title="${esc(c.n)}"><img src="${foto(p,c,1)}" alt="" loading="lazy" width="360" height="400"></button>`).join('')}</div>${unica?'<p class="stock" id="stk" role="status"></p>':''}</div>
-  ${unica?'':`<div class="blq" id="bT"><div class="et"><div>${p.tipo==='Calzado'?'Número':'Talla'} <span id="tN2"></span></div>${medidas?'<button type="button" id="guia">Guía de tallas</button>':''}</div>${grupos.map(([n,l])=>`<div class="tallas">${n?`<span class="gt">${n}</span>`:''}${l.map(t=>`<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`).join('')}<p class="stock" id="stk" role="status"></p></div>`}
+  ${unica?'':`<div class="blq" id="bT"><div class="et"><div>${p.dos?p.dos[0][0]:p.tipo==='Calzado'?'Número':'Talla'} <span id="tN2"></span></div>${medidas?'<button type="button" id="guia">Guía de tallas</button>':''}</div>${grupos.map(([n,l])=>`<div class="tallas">${n?`<span class="gt">${n}</span>`:''}${l.map(t=>`<button type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`).join('')}${p.dos?`<div class="et" style="margin-top:16px"><div>${p.dos[1][0]} <span id="tN3"></span></div></div>${grupos.map(([n,l])=>`<div class="tallas">${n?`<span class="gt">${n}</span>`:''}${l.map(t=>`<button type="button" data-t2="${esc(t)}">${esc(t)}</button>`).join('')}</div>`).join('')}`:''}<p class="stock" id="stk" role="status"></p></div>`}
   ${p.sinPrecio?`<div class="blq"><p class="nota" style="margin:0 0 14px">Este modelo tiene el precio a consultar. Dinos tu número y cuántos pares necesitas y te lo pasamos.</p><a class="btn rojo full" id="pide" target="_blank" rel="noopener">Pedir precio por WhatsApp</a></div>`:`<div class="blq"><div class="et"><div>Personalización <span>${lisa?'opcional':'logo incluido en el precio'}</span></div></div>
-   ${p.est?`<div class="dosest"><div><h4>Delante</h4><div class="ops">${opcion('del','',false,'Lisa')}${TAM.slice(0,maxDel+1).map((t,k)=>opcion('del',k,k===0,t.n,t.d,'<span data-pd></span>')).join('')}</div></div><div><h4>Detrás</h4><div class="ops">${opcion('det','',true,'Lisa')}${TAM.map((t,k)=>opcion('det',k,false,t.n,t.d,'<span data-pt></span>')).join('')}</div></div></div>`
+   ${p.est?`<div class="dosest"><div><h4>Delante</h4><div class="ops">${opcion('del','',false,'Lisa')}${TAM.slice(0,maxDel+1).map((t,k)=>opcion('del',k,k===0,t.n,t.d,'<span data-pd></span>')).join('')}</div></div><div><h4>Detrás</h4><div class="ops">${opcion('det','',true,'Lisa')}${TAM.map((t,k)=>opcion('det',k,false,t.n,t.d,'<span data-pt></span>')).join('')}</div></div></div><p class="nota" id="nCabe" style="margin-top:9px" hidden></p>`
    :`<div class="ops" id="ops">${p.op.map((o,k)=>opcion('op',o.id,!k,o.n,o.d,'<span data-pr></span>')).join('')}</div>`}
    ${p.tam?`<div class="et" style="margin:15px 0 9px"><div>${esc(p.tam.n)}</div></div><div class="ops">${p.tam.o.map((o,k)=>opcion('tam',k,!k,o.n,o.d,o.p?'+'+eur(o.p):'Incluido')).join('')}</div>`:''}
    ${p.extra?`<div class="ops" style="margin-top:8px">${p.extra.map(o=>`<label class="op"><input type="checkbox" name="ex" value="${o.id}"><span><b>${esc(o.n)}</b>${o.d?` <small>${esc(o.d)}</small>`:''}</span><em>+${eur(o.p)}</em></label>`).join('')}</div>`:''}
@@ -197,7 +204,7 @@ const ficha=(s,col)=>{
   <p class="aviso mal" id="fErr" role="alert" hidden></p>
   ${lisa?'':`<p class="sinp">¿La quieres sin personalizar? <a id="sinp" target="_blank" rel="noopener">Escríbenos al ${TEL}</a> y te preparamos una propuesta.</p>`}`}
   <div class="caja zona"><h3>¿Eres de Rubí o alrededores? Tu envío puede salirte gratis</h3><p>Escribe tu código postal y te lo decimos.</p>${formCP('cpf')}</div>
-  <div class="caja"><h3>${linea(p.s)==='complementos'?'¿Quieres más cantidad?':'¿Eres una empresa o necesitas varias unidades?'}</h3><p>${linea(p.s)==='complementos'?'Este precio es el de una unidad. Dinos cuántas necesitas y te preparamos un presupuesto.':'Te preparamos un presupuesto según las cantidades, las prendas y la personalización.'}</p><a class="btn borde" href="#/presupuesto/${p.s}">Pedir presupuesto</a></div>
+  <div class="caja"><h3>${p.empresa?esc(p.empresa[0]):linea(p.s)==='complementos'?'¿Quieres más cantidad?':'¿Eres una empresa o necesitas varias unidades?'}</h3><p>${p.empresa?esc(p.empresa[1]):linea(p.s)==='complementos'?'Este precio es el de una unidad. Dinos cuántas necesitas y te preparamos un presupuesto.':'Te preparamos un presupuesto según las cantidades, las prendas y la personalización.'}</p><a class="btn borde" href="#/presupuesto/${p.s}">${p.empresa?'Solicitar presupuesto':'Pedir presupuesto'}</a></div>
  </div>
  <div class="det"><h2>Cómo es</h2><ul style="margin-bottom:28px">${p.det.map(d=>`<li>${esc(d)}</li>`).join('')}</ul><h2>${p.datos?'Ficha técnica':'Tejido y medidas'}</h2><dl class="datos">${(p.datos||[['Composición',p.comp],['Gramaje',p.gr+' g/m²'],['Tallas',unica?'Talla única':/^Niño/.test(p.t.tallas[0])?'Niño y adulto':p.t.tallas[0]+' a '+p.t.tallas[p.t.tallas.length-1]],['Colores',p.c.length],...(p.plancha===false?[['Cuidado','No planchar']]:[])]).map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>
  </div>
@@ -211,58 +218,62 @@ const ficha=(s,col)=>{
   $('#minis').innerHTML=l.map((x,k)=>`<button type="button" data-v="${k}" class="${k===st.v?'on':''}" aria-label="Foto ${k+1}${PIE[x.t]?': '+PIE[x.t].toLowerCase():''}"><img src="${x.t==='color'?foto(p,st.c,1):x.f}" alt="" loading="lazy"></button>`).join('')};
  const precio=()=>{
   let u;if(p.est){const e=estampar(p.est,st.del,st.det);u=e.total}
-  else{const o=p.op.find(x=>x.id===st.op);u=vale(p,o,st.t)+(p.tam?p.tam.o[st.tam].p:0)}
+  else{const o=p.op.find(x=>x.id===st.op);u=valeDos(p,o,st.t,st.t2)+(p.tam?p.tam.o[st.tam].p:0)}
   if(u==null)return null;return red(u+st.ex.reduce((a,k)=>a+p.extra.find(x=>x.id===k).p,0))};
- const total=()=>{const u=precio(),e=$('#fT');e.hidden=u==null||!st.t;if(u!=null)e.innerHTML=`<span>${st.cant} ${st.cant===1?'unidad':'unidades'}, IVA incluido</span><b>${eur(red(u*st.cant))}</b>`};
+ const total=()=>{const u=precio(),e=$('#fT');e.hidden=u==null||!st.t||(!!p.dos&&!st.t2);if(u!=null)e.innerHTML=`<span>${st.cant} ${st.cant===1?'unidad':'unidades'}, IVA incluido</span><b>${eur(red(u*st.cant))}</b>`};
  const pintar=()=>{
-  const u=p.sinPrecio?null:precio(),porTalla=!st.t&&p.op&&typeof p.op[0].p!=='number';
+  // los tamanos que no caben en la talla elegida se quitan, y lo elegido baja al mayor que cabe
+  if(p.est){const k=st.t?cabe(p,st.t):TAM.length-1,mx={del:Math.min(k,maxDel),det:k};for(const n of ['del','det']){if(st[n]!=null&&st[n]>mx[n]){st[n]=mx[n];$(`[name=${n}][value="${mx[n]}"]`,cont).checked=true}$$(`[name=${n}]`,cont).forEach(i=>{i.closest('.op').hidden=i.value!==''&&+i.value>mx[n]})}const a=$('#nCabe');a.hidden=k===TAM.length-1;a.textContent=a.hidden?'':`En la talla ${st.t} caben logos de hasta ${TAM[k].d}.`}
+  const u=p.sinPrecio?null:precio(),porTalla=!(st.t||st.t2)&&p.op&&typeof p.op[0].p!=='number';
   $('#fP').innerHTML=p.sinPrecio?'Precio a consultar':u==null?'<small>Elige al menos una estampación, delante o detrás</small>':`${porTalla?'<small>Desde</small>':''}${eur(u)} <small>IVA incluido</small>${p.prov?`<span class="prov">${esc(p.prov)}</span>`:''}`;
   $('#cN').textContent=st.c.n;$$('#cols button').forEach(b=>{const on=b.dataset.c===st.c.id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $$('[data-t]',cont).forEach(b=>{const e=estado(p,st.c.id,b.dataset.t),on=b.dataset.t===st.t;b.hidden=e==='no';b.classList.toggle('ag',e==='ag');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',`Talla ${b.dataset.t}${e==='ag'?', agotada':''}`)});
-  $$('.tallas',cont).forEach(g=>{g.hidden=!$$('[data-t]',g).some(b=>!b.hidden)});
-  if(!unica)$('#tN2').textContent=st.t||'';
-  const e=st.t?estado(p,st.c.id,st.t):null,k=(p.cuando||{})[st.c.id],a=(p.ago||{})[st.c.id],s2=$('#stk');
+  if(p.dos)$$('[data-t2]',cont).forEach(b=>{const e=estado(p,st.c.id,b.dataset.t2,1),on=b.dataset.t2===st.t2;b.hidden=e==='no';b.classList.toggle('ag',e==='ag');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',`${p.dos[1][0]}, ${b.dataset.t2}${e==='ag'?', agotada':''}`)});
+  $$('.tallas',cont).forEach(g=>{g.hidden=!$$('[data-t],[data-t2]',g).some(b=>!b.hidden)});
+  if(!unica)$('#tN2').textContent=st.t||'';if(p.dos)$('#tN3').textContent=st.t2||'';
+  const e1=st.t?estado(p,st.c.id,st.t):null,e2=p.dos&&st.t2?estado(p,st.c.id,st.t2,1):null,e=e1==='ag'||e2==='ag'?'ag':p.dos&&!(st.t&&st.t2)?null:e1,k=(p.cuando||{})[st.c.id],a=(p.ago||{})[st.c.id],s2=$('#stk');
   s2.className='stock'+(e==='ag'?' no':'');
-  s2.textContent=e==='ag'?`${unica?'Color agotado':'Talla agotada'} por ahora.${k?' '+k+'.':''}`:e==='con'?(p.sinPrecio?`Te confirmamos si tenemos el ${st.t} al darte el precio.`:`La ${st.t} la confirmamos antes de prepararla.`):e==='ok'?'En existencias.':a?(k?k+'.':'Las tallas tachadas están agotadas.'):'';
+  s2.textContent=e==='ag'&&p.dos?`${e1==='ag'?`${p.dos[0][2]} en la ${st.t}`:`${p.dos[1][2]} en la ${st.t2}`} por ahora.`:e==='ag'?`${unica?'Color agotado':'Talla agotada'} por ahora.${k?' '+k+'.':''}`:e==='con'?(p.sinPrecio?`Te confirmamos si tenemos el ${st.t} al darte el precio.`:`La ${st.t} la confirmamos antes de prepararla.`):e==='ok'?'En existencias.':a?(k?k+'.':'Las tallas tachadas están agotadas.'):'';
   if(p.sinPrecio){$('#pide').href=wa(`Hola, quiero saber el precio de ${p.ref} (${p.n})${st.t?`, número ${st.t}`:''}.`);return}
-  if(p.op)$$('#ops .op').forEach((l,i)=>{const o=p.op[i],v=vale(p,o,st.t);$('[data-pr]',l).textContent=lisa&&!o.sin?'+'+eur(red(v-vale(p,p.op.find(x=>x.sin),st.t))):eur(red(v))});
+  if(p.op)$$('#ops .op').forEach((l,i)=>{const o=p.op[i],v=valeDos(p,o,st.t,st.t2);$('[data-pr]',l).textContent=lisa&&!o.sin?'+'+eur(red(v-vale(p,p.op.find(x=>x.sin),st.t))):eur(red(v))});
   if(p.est){const x=v=>v?'+'+eur(v):'Incluido';$$('[data-pd]',cont).forEach((l,i)=>{l.textContent=x(estampar(p.est,i,st.det).sa)});$$('[data-pt]',cont).forEach((l,i)=>{l.textContent=x(estampar(p.est,st.del,i).sb)})}
   total();
   if(p.nombreNumero)$('#nn').hidden=!/e$/.test(st.op);
   $('#add').textContent=e==='ag'?'Agotada':'Añadir a la cesta';$('#add').disabled=e==='ag';
   $('#subir').parentElement.hidden=esLisa();
   if(!lisa)$('#sinp').href=wa(`Hola, me interesa ${p.ref} (${p.n}) sin personalizar.`);
-  if(!unica)$('#tbl').innerHTML=tablaTallas(p,st.t);
+  if(!unica)$('#tbl').innerHTML=tablaTallas(p,st.t,st.t2);
   $('#fErr').hidden=true};
  const fallo=t=>{const e=$('#fErr');e.textContent=t;e.hidden=false};
- $('#cols').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;st.c=p.c.find(x=>x.id===b.dataset.c);st.v=0;if(st.t&&estado(p,st.c.id,st.t)==='no')st.t=null;pintar();ver()});
+ $('#cols').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;st.c=p.c.find(x=>x.id===b.dataset.c);st.v=0;if(st.t&&estado(p,st.c.id,st.t)==='no')st.t=null;if(st.t2&&estado(p,st.c.id,st.t2,1)==='no')st.t2=null;pintar();ver()});
  $('#minis').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){st.v=+b.dataset.v;ver();const n=$(`#minis [data-v="${st.v}"]`);n.focus({preventScroll:true})}});
- if(!unica){$('#bT').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){st.t=b.dataset.t;pintar()}});
- if(medidas)$('#guia').addEventListener('click',()=>abrir('Guía de tallas',tablaTallas(p,st.t)))}
+ if(!unica){$('#bT').addEventListener('click',e=>{const b=e.target.closest('[data-t],[data-t2]');if(!b)return;if(b.dataset.t2){st.t2=b.dataset.t2;st.toca=true}else{st.t=b.dataset.t;if(p.dos&&!st.toca)st.t2=estado(p,st.c.id,st.t,1)==='ok'?st.t:null}pintar()});
+ if(medidas)$('#guia').addEventListener('click',()=>abrir('Guía de tallas',tablaTallas(p,st.t,st.t2)))}
  if(p.sinPrecio){pintar();ver();return}
  $('.f-inf').addEventListener('change',e=>{const x=e.target;if(x.name==='op')st.op=x.value;else if(x.name==='del')st.del=x.value===''?null:+x.value;else if(x.name==='det')st.det=x.value===''?null:+x.value;else if(x.name==='tam')st.tam=+x.value;else if(x.name==='ex')st.ex=$$('[name=ex]:checked',cont).map(i=>i.value);else return;pintar()});
  $('#fl').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(f.size>20*1048576)return fallo('El archivo pesa más de 20 MB. Mándanoslo por WhatsApp o por correo.');
   const src=await leer(f);st.logo={n:f.name,src,img:/^image\//.test(f.type)};$('#subir .lb').innerHTML=`<b>${esc(f.name)}</b><span>Lo recibimos con tu pedido.</span>`;const v=$('#subir>img');if(v)v.remove();if(st.logo.img)$('#subir').insertAdjacentHTML('afterbegin',`<img src="${src}" alt="Tu logo">`);$('#subir label').firstChild.nodeValue='Cambiar'});
  ponCant($('.comprar .cant'),v=>{st.cant=v;total()});
  $('#add').addEventListener('click',()=>{
-  if(!st.t){fallo('Elige una talla para añadirla a la cesta.');$('#bT').scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(!st.t||(p.dos&&!st.t2)){fallo(p.dos?'Elige la talla de la chaqueta y la del pantalón.':'Elige una talla para añadirla a la cesta.');$('#bT').scrollIntoView({block:'center',behavior:'smooth'});return}
   const u=precio();if(u==null)return fallo('Elige al menos una estampación, delante o detrás.');
   const per=p.est?[st.del!=null&&`Delante: ${TAM[st.del].n.toLowerCase()}, ${TAM[st.del].d}`,st.det!=null&&`Detrás: ${TAM[st.det].n.toLowerCase()}, ${TAM[st.det].d}`].filter(Boolean):[(o=>o.n+(p.tam?`, ${p.tam.o[st.tam].n.toLowerCase()} en el pecho`:''))(p.op.find(x=>x.id===st.op)),...st.ex.map(k=>p.extra.find(x=>x.id===k).n)];
   if(p.nombreNumero&&/e$/.test(st.op)){const n=$('#nnN').value.trim(),m=$('#nnU').value.trim();if(n||m)per.push(`Espalda: ${[n,m].filter(Boolean).join(' ')}`)}
-  anadir({clave:[s,st.c.id,st.t,per.join('+'),st.logo?st.logo.n:''].join('|'),s,ref:p.ref,n:p.n,color:st.c.n,talla:unica?'':st.t,per,sin:esLisa(),logo:st.logo&&!esLisa()?st.logo.n:'',orig:st.logo&&!esLisa()?[{n:st.logo.n,src:st.logo.src}]:[],precio:u,cant:st.cant,img:foto(p,st.c,1),prov:!!p.prov})});
+  const ta=unica?'':dosTallas(p,st.t,st.t2);
+  anadir({clave:[s,st.c.id,ta,per.join('+'),st.logo?st.logo.n:''].join('|'),s,ref:p.ref,n:p.n,color:st.c.n,talla:ta,per,sin:esLisa(),logo:st.logo&&!esLisa()?st.logo.n:'',orig:st.logo&&!esLisa()?[{n:st.logo.n,src:st.logo.src}]:[],precio:u,cant:st.cant,img:foto(p,st.c,1),prov:!!p.prov})});
  pintar();ver();
 };
 
 /* ---------- cesta ---------- */
 const lineaCesta=(l,i,fija)=>`<div class="lc"><img src="${l.img}" alt=""><div><h3>${l.s?`<a href="#/p/${l.s}">${esc(l.n)}</a>`:esc(l.n)}</h3><p>${esc([l.ref,l.color,l.talla&&'Talla '+l.talla].filter(Boolean).join(', '))}</p>${l.per.map(x=>`<p>${esc(x)}</p>`).join('')}${l.sin?'':`<p>${l.logo?'Archivo: '+esc(l.logo):fija?'Logo: pendiente, lo manda por WhatsApp':'Logo: lo mandas después por WhatsApp'}</p>`}${fija?`<p><b style="color:#111">${l.cant} ${l.cant===1?'unidad':'unidades'}</b></p>`:cant(l.cant,i)}</div><div class="der"><b>${eur(red(l.precio*l.cant))}</b>${fija?'':`<button type="button" class="enlace" data-q="${i}">Quitar</button>`}</div></div>`;
-const totales=r=>{const s=suma(),e=r?r.precio:null;return`<div class="lin"><span>Prendas</span><b>${eur(s)}</b></div><div class="lin"><span>Envío${r&&r.gratis?` a ${r.pueblo}`:''}</span><b>${e==null?'Según tu código postal':e?eur(e):'Gratis'}</b></div><div class="tot"><span>Total, IVA incluido</span><b>${eur(red(s+(e||0)))}</b></div>`};
+const totales=r=>{const s=suma(),e=r?r.precio:null;return`<div class="lin"><span>Prendas</span><b>${eur(s)}</b></div><div class="lin"><span>Envío${r&&r.gratis?` a ${r.pueblo}`:''}</span><b>${r&&r.aparte?'Te lo confirmamos':e==null?'Según tu código postal':e?eur(e):'Gratis'}</b></div><div class="tot"><span>${r&&r.aparte?'Total sin el envío':'Total, IVA incluido'}</span><b>${eur(red(s+(e||0)))}</b></div>`};
 const verCesta=()=>{
  if(!cesta.length){cont.innerHTML=`<div class="wrap">${miga([['Cesta']])}<div class="tit"><h1>Tu cesta</h1></div><div class="vacio"><p>Todavía no hay nada en la cesta.</p><div class="bts"><a class="btn rojo" href="#/disena">Diseña tu camiseta</a><a class="btn borde" href="#/tienda">Ver la tienda</a></div></div></div>`;return}
  const r=mirarCP(cpCesta);
  cont.innerHTML=`<div class="wrap">${miga([['Cesta']])}<div class="tit"><h1>Tu cesta</h1></div><div class="ces"><div>${cesta.map((l,i)=>lineaCesta(l,i)).join('')}</div>
  <aside class="res"><h2>Resumen</h2>${totales(r)}${formCP('cpc')}<p style="margin-top:14px"><a class="btn rojo full" href="#/finalizar">Finalizar pedido</a></p><p style="margin-top:9px"><a class="btn borde full" id="cWa" target="_blank" rel="noopener">Pedirlo por WhatsApp</a></p><p class="nota" style="margin-top:12px">¿Es un pedido grande? <a class="enlace" href="#/presupuesto">Pide presupuesto</a> y te lo ajustamos.</p></aside></div></div>`;
  $('#cpc').value=cpCesta;
- $('#cWa').href=wa(['Hola, quiero hacer este pedido:',...cesta.map(l=>`- ${l.cant} × ${l.n}${l.ref?` (${l.ref})`:''}, ${l.color.toLowerCase()}${l.talla?`, talla ${l.talla}`:''}. ${l.per.join('. ')}. ${eur(red(l.precio*l.cant))}`),`Prendas: ${eur(suma())}`,r?(r.gratis?`Envío gratis a ${r.pueblo} (${cpCesta})`:`Envío a ${cpCesta}: ${eur(r.precio)}`):'',cesta.some(l=>!l.sin)?'Os mando el logo por aquí.':''].filter(Boolean).join('\n'));
+ $('#cWa').href=wa(['Hola, quiero hacer este pedido:',...cesta.map(l=>`- ${l.cant} × ${l.n}${l.ref?` (${l.ref})`:''}, ${l.color.toLowerCase()}${l.talla?`, talla ${l.talla}`:''}. ${l.per.join('. ')}. ${eur(red(l.precio*l.cant))}`),`Prendas: ${eur(suma())}`,r?(r.gratis?`Envío gratis a ${r.pueblo} (${cpCesta})`:r.aparte?`Envío a ${cpCesta}: por confirmar`:`Envío a ${cpCesta}: ${eur(r.precio)}`):'',cesta.some(l=>!l.sin)?'Os mando el logo por aquí.':''].filter(Boolean).join('\n'));
  $$('.lc .cant',cont).forEach(el=>ponCant(el,v=>{cesta[+el.dataset.l].cant=v;guardar();verCesta()}));
  $$('[data-q]',cont).forEach(b=>b.addEventListener('click',()=>{cesta.splice(+b.dataset.q,1);guardar();verCesta()}));
 };
@@ -276,6 +287,7 @@ const finalizar=()=>{
  const f=$('#ped');f.cp.value=cpCesta;f.cp.addEventListener('input',()=>{const r=mirarCP(f.cp.value);$('#tt').innerHTML=totales(r);if(r&&r.gratis&&!f.pueblo.value)f.pueblo.value=r.pueblo;if(r){cpCesta=f.cp.value.trim();try{localStorage.setItem('ms-cp-29dic',cpCesta)}catch(e){}}});
  f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),fal=CAMPOS.find(([k])=>!String(d[k]).trim()||(k==='correo'&&!/^\S+@\S+\.\S+$/.test(d[k]))||(k==='cp'&&!mirarCP(d[k]))||(k==='tel'&&String(d[k]).replace(/\D/g,'').length<9));
   if(fal){const x=$('#pErr');x.textContent=`Revisa este dato: ${fal[1].toLowerCase()}.`;x.hidden=false;f[fal[0]].focus();return}
+  if(mirarCP(d.cp).aparte){const x=$('#pErr');x.innerHTML='Para Baleares, Canarias, Ceuta y Melilla te confirmamos antes el envío. <a href="#/cesta">Vuelve a la cesta</a> y mándanos el pedido por WhatsApp.';x.hidden=false;return}
   $('#pagar').disabled=true;$('#pagar').textContent='Preparando los archivos…';await recibido(d)});
 };
 const recibido=async d=>{
@@ -340,7 +352,7 @@ const presupuesto=s=>{const p=P[s];
   if(e.submitter&&e.submitter.value==='co')location.href=`mailto:${CORREO}?subject=${encodeURIComponent('Presupuesto de ropa personalizada')}&body=${encodeURIComponent(t)}`;else window.open(wa(t),'_blank','noopener')})};
 const contacto=()=>{cont.innerHTML=`<div class="wrap">${miga([['Contacto']])}<div class="tit"><h1>Contacto</h1></div><div class="dosc"><div class="lat"><p style="font-size:18px;margin-bottom:12px">Escríbenos con tu idea, aunque todavía no tengas el diseño hecho.</p>
  <a class="dato" href="${wa('Hola, quiero hacer una consulta.')}" target="_blank" rel="noopener">${ico('movil')}<div><b>${TEL}</b>WhatsApp</div></a><a class="dato" href="mailto:${CORREO}">${ico('correo')}<div><b>${CORREO}</b>Correo</div></a><a class="dato" href="https://www.instagram.com/${INSTA}/" target="_blank" rel="noopener">${ico('foto')}<div><b>@${INSTA}</b>Instagram</div></a><div class="dato">${ico('sitio')}<div><b>Rubí (Barcelona)</b>Enviamos a toda España</div></div></div>
- <div class="caja zona" style="margin:0"><h3>¿Cuánto cuesta el envío?</h3><p>En Rubí y en nueve localidades de alrededor es gratis. En el resto, ${eur(ENVIO)} por pedido.</p>${formCP('cpk')}<p style="margin:12px 0 0"><button type="button" class="enlace" data-zona>Ver las localidades</button></p></div></div></div>`};
+ <div class="caja zona" style="margin:0"><h3>¿Cuánto cuesta el envío?</h3><p>En Rubí y en nueve localidades de alrededor es gratis. En el resto de la península, ${eur(ENVIO)} por pedido. A Baleares, Canarias, Ceuta y Melilla, pregúntanos.</p>${formCP('cpk')}<p style="margin:12px 0 0"><button type="button" class="enlace" data-zona>Ver las localidades</button></p></div></div></div>`};
 const LEG={aviso:'Aviso legal',privacidad:'Política de privacidad',cookies:'Política de cookies',envios:'Envíos y devoluciones'};
 const legal=k=>{if(!LEG[k])return nada();cont.innerHTML=`<div class="wrap">${miga([[LEG[k]]])}<div class="tit"><h1>${LEG[k]}</h1></div><p style="max-width:44em;padding-bottom:72px">Este texto lo ponéis vosotros o vuestra gestoría. Cuando lo tengáis, va en esta página.</p></div>`};
 const nada=()=>{cont.innerHTML=`<div class="wrap"><div class="vacio"><h1>Esta página no existe</h1><div class="bts"><a class="btn rojo" href="#/tienda">Ver la tienda</a></div></div></div>`};
@@ -377,5 +389,5 @@ const arrancar=()=>{
  addEventListener('hashchange',()=>{if(hAnt!==null)altura[hAnt]=y;atras=!porClic;ir()});
  ir();
 };
-return{conLogo,arrancar,vale,foto,inicial,agotado,C,P,$,$$,eur,num,red,esc,ico,wa,TAM,SUP1,SUP2,estampar,estado,desde,varia,sello,punto,puntos,anadir,avisar,abrir,leer,cargar,cant,ponCant,miga,formCP};
+return{conLogo,arrancar,vale,valeDos,dosTallas,cabe,foto,inicial,agotado,C,P,$,$$,eur,num,red,esc,ico,wa,TAM,SUP1,SUP2,estampar,estado,desde,varia,sello,punto,puntos,anadir,avisar,abrir,leer,cargar,cant,ponCant,miga,formCP};
 })();

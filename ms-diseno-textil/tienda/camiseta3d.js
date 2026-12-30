@@ -149,7 +149,10 @@ export async function crearCamiseta3D(cont, op) {
   return {
     // al cerrar se suelta la tarjeta grafica: los navegadores solo dejan unas pocas escenas a la vez
     quitar() { viva = false; clearTimeout(reanudar); vista.disconnect(); medida.disconnect(); ctl.dispose(); malla.geometry.dispose(); [texF, texB].forEach(t => t.dispose()); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); },
-    vista(lado) { irA(lado === 'b' ? Math.PI : 0); },
+    vista(lado) { irA(lado === 'b' ? Math.PI : lado === 'l' ? 1.01 : 0); },
+    // de lado son 58 grados: a 90 solo se ve la costura
+    // acerca o aleja sin pasar de los topes; devuelve si aun se puede seguir
+    zoom(f) { const r = camera.position.length(), n = Math.min(dist * 1.006, Math.max(dist * 0.42, r / f)); camera.position.multiplyScalar(n / r); ctl.update(); pendiente = true; return { mas: n > dist * 0.43, menos: n < dist * 0.99 }; },
     angulo(grados, subir = 0.11) { anim = null; ctl.autoRotate = false; giroPedido = false; clearTimeout(reanudar); const a = THREE.MathUtils.degToRad(grados); camera.position.set(Math.sin(a) * dist, subir * dist, Math.cos(a) * dist); camera.lookAt(ctl.target); ctl.update(); scene.environmentRotation.y = azimut(); renderer.render(scene, camera); },
   };
 }

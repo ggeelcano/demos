@@ -8,27 +8,28 @@ const puntos=(p,c,max)=>{const l=enLista(p,c),v=l.slice(0,max);if(c&&!v.includes
 
 /* ---------- compra rapida: color, talla, la espalda y a la cesta ---------- */
 const opRap=p=>T.conLogo(p)[0];
-const precioRap=(p,t)=>p.est?p.est:T.vale(p,opRap(p),t);
+const precioRap=(p,t,t2)=>p.est?p.est:T.valeDos(p,opRap(p),t,t2);
 const quePone=p=>p.est?`Delante: pequeño, ${T.TAM[0].d}`:opRap(p).n;
 const rapida=(s,color)=>{
- const p=P[s];let c=p.c.find(x=>x.id===color)||T.inicial(p),t=p.t.tallas.length===1?p.t.tallas[0]:null,det=false;
+ const p=P[s];let c=p.c.find(x=>x.id===color)||T.inicial(p),t=p.t.tallas.length===1?p.t.tallas[0]:null,t2=null,toca=false,det=false;
  const atras=p.x.find(v=>v.t==='espalda');
  T.abrir(p.n,`<div class="rap"><div><figure class="rap-f" id="rF"></figure>${atras?`<div class="ch rap-v" id="rV"><button type="button" data-v="0">Delante</button><button type="button" data-v="1">Detrás</button></div>`:''}</div>
  <div><p class="rap-r">${esc(p.ref)}</p><p class="rap-p" id="rP"></p><p class="rap-t">Color: <span id="rC"></span></p><div class="puntos" id="rD"></div>
- ${p.t.tallas.length>1?'<p class="rap-t">Talla</p><div class="tallas" id="rT"></div>':''}<p class="nota" id="rN"></p>
+ ${p.t.tallas.length>1?`<p class="rap-t">${p.dos?p.dos[0][0]:'Talla'}</p><div class="tallas" id="rT"></div>${p.dos?`<p class="rap-t">${p.dos[1][0]}</p><div class="tallas" id="rT2"></div>`:''}`:''}<p class="nota" id="rN"></p>
  <button type="button" class="btn rojo full" id="rA">Añadir a la cesta</button><p class="aviso mal" id="rE" role="alert" hidden></p><p style="margin-top:12px"><a class="enlace" id="rL">Ver la ficha completa y más opciones de logo</a></p></div></div>`);
  const pintar=()=>{
-  const u=precioRap(p,t);$('#rP').innerHTML=`${!t&&!p.est&&typeof opRap(p).p!=='number'?'<small>Desde</small> ':''}${eur(u)} <small>con ${p.est?'un logo pequeño delante':esc(opRap(p).n[0].toLowerCase()+opRap(p).n.slice(1))}</small>`;
+  const u=precioRap(p,t,t2);$('#rP').innerHTML=`${!t&&!t2&&!p.est&&typeof opRap(p).p!=='number'?'<small>Desde</small> ':''}${eur(u)} <small>con ${p.est?'un logo pequeño delante':esc(opRap(p).n[0].toLowerCase()+opRap(p).n.slice(1))}</small>`;
   $('#rF').innerHTML=det?`<img src="${atras.f}" alt="${esc(p.n)} por detrás"><figcaption>La foto de la espalda está en otro color</figcaption>`:`<img src="${T.foto(p,c)}" alt="${esc(p.n)} en ${esc(c.n.toLowerCase())}">`;
   if(atras)$$('#rV button').forEach((b,k)=>{b.classList.toggle('on',!!k===det);b.setAttribute('aria-pressed',!!k===det)});
   $('#rC').textContent=c.n;$('#rD').innerHTML=puntos(p,c,40);
-  const el=$('#rT');if(el)el.innerHTML=p.t.tallas.filter(x=>T.estado(p,c.id,x)!=='no').map(x=>{const e=T.estado(p,c.id,x);return`<button type="button" data-t="${esc(x)}" class="${x===t?'on ':''}${e==='ag'?'ag':''}"${e==='ag'?' disabled':''} aria-pressed="${x===t}">${esc(x)}</button>`}).join('');
+  const fila=(el,k,v,otra)=>{if(el)el.innerHTML=p.t.tallas.filter(x=>T.estado(p,c.id,x,otra)!=='no').map(x=>{const e=T.estado(p,c.id,x,otra);return`<button type="button" data-${k}="${esc(x)}" class="${x===v?'on ':''}${e==='ag'?'ag':''}"${e==='ag'?' disabled':''} aria-pressed="${x===v}">${esc(x)}</button>`}).join('')};
+  fila($('#rT'),'t',t);fila($('#rT2'),'t2',t2,1);
   $('#rN').textContent=(p.cuando||{})[c.id]&&(p.ago||{})[c.id]?p.cuando[c.id]+'.':'';
   $('#rL').href=`#/p/${s}/${c.id}`;$('#rE').hidden=true};
  $('#ventana .rap').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.v){det=b.dataset.v==='1';pintar()}else if(b.dataset.c){c=p.c.find(x=>x.id===b.dataset.c);det=false;if(t&&T.estado(p,c.id,t)!=='ok'&&p.t.tallas.length>1)t=null;pintar()}else if(b.dataset.t){t=b.dataset.t;pintar()}
-  else if(b.id==='rA'){if(!t){const x=$('#rE');x.textContent='Elige una talla.';x.hidden=false;return}
-   const per=[quePone(p)];T.anadir({clave:[s,c.id,t,per.join('+'),''].join('|'),s,ref:p.ref,n:p.n,color:c.n,talla:p.t.tallas.length===1?'':t,per,logo:'',orig:[],precio:red(precioRap(p,t)),cant:1,img:T.foto(p,c,1),prov:!!p.prov});$('#ventana').close()}});
+  if(b.dataset.v){det=b.dataset.v==='1';pintar()}else if(b.dataset.c){c=p.c.find(x=>x.id===b.dataset.c);det=false;if(t&&['no','ag'].includes(T.estado(p,c.id,t))&&p.t.tallas.length>1)t=null;if(t2&&['no','ag'].includes(T.estado(p,c.id,t2,1)))t2=null;pintar()}else if(b.dataset.t){t=b.dataset.t;if(p.dos&&!toca)t2=T.estado(p,c.id,t,1)==='ok'?t:null;pintar()}else if(b.dataset.t2){t2=b.dataset.t2;toca=true;pintar()}
+  else if(b.id==='rA'){if(!t||(p.dos&&!t2)){const x=$('#rE');x.textContent=p.dos?'Elige la talla de la chaqueta y la del pantalón.':'Elige una talla.';x.hidden=false;return}
+   const per=[quePone(p)],ta=p.t.tallas.length===1?'':T.dosTallas(p,t,t2);T.anadir({clave:[s,c.id,ta,per.join('+'),''].join('|'),s,ref:p.ref,n:p.n,color:c.n,talla:ta,per,logo:'',orig:[],precio:red(precioRap(p,t,t2)),cant:1,img:T.foto(p,c,1),prov:!!p.prov});$('#ventana').close()}});
  pintar();
 };
 
