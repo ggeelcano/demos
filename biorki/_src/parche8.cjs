@@ -1,0 +1,13 @@
+const fs=require('fs');let s=fs.readFileSync('probar.cjs','utf8');const cambia=(a,b)=>{if(s.split(a).length!==2)throw new Error('no único: '+a.slice(0,60));s=s.replace(a,()=>b)};
+cambia(" await p.$eval('.marc', e => e.scrollIntoView({ behavior: 'instant', block: 'center' })); await p.hover('.marc li:nth-child(12) a'); await esp(400); ok(await p.ver('.marc-f.ve img'), 'la foto de la marca sale');","");
+cambia("    async quieto() {",`    async marcas() {
+      const p = await abre(1440, 900, 'index.html'), va = async () => { await p.$eval('.marc', e => e.scrollIntoView({ behavior: 'instant', block: 'center' })); await esp(300); }, sale = (t, ms = 2500) => p.waitForFunction(t => { const f = document.querySelector('.marc-f'), i = f.querySelector('img'); return f.querySelector('b').textContent === t && i && i.complete && i.naturalWidth > 0; }, { timeout: ms }, t).then(() => true, () => false);
+      await va(); ok(await sale('Matarrania', 4000), 'las marcas empiezan con una foto'); const n = await p.$$eval('.marc li a', l => l.map(a => a.textContent)); ok(n.length === 41, 'salen las 41 marcas', n.length);
+      const no = []; for (let i = 0; i < n.length; i += 3) { await p.hover(\`.marc li:nth-child(\${i + 1}) a\`); if (!(await sale(n[i]))) no.push(n[i]); } ok(!no.length, 'cada marca enseña la suya', no);
+      const tapa = await p.evaluate(() => { const f = document.querySelector('.marc-f').getBoundingClientRect(); return [...document.querySelectorAll('.marc li a,.marc h2')].filter(a => { const r = a.getBoundingClientRect(); return r.right > f.left && r.left < f.right && r.bottom > f.top && r.top < f.bottom && a.tagName === 'A'; }).map(a => a.textContent); }); ok(!tapa.length, 'la foto no tapa ningún nombre', tapa);
+      for (let i = 1; i <= 12; i++) await p.hover(\`.marc li:nth-child(\${i}) a\`); ok(await sale(n[11]), 'pasando deprisa se queda la última', await p.t('.marc-f b')); await p.focus('.marc li:nth-child(20) a'); ok(await sale(n[19]), 'con el teclado también cambia');
+      const k = parseInt(await p.$eval('.marc-f p', e => e.lastChild.textContent)); await p.ir(() => p.click('.marc li:nth-child(20) a')); ok(parseInt(await p.t('.cuenta')) === k, 'el número de productos es el de su página', [k, await p.t('.cuenta')]);
+      const q = await abre(1024, 768, 'index.html'); ok(!(await q.ver('.marc-f')) && await q.ver('.marc li a'), 'a 1024 px la lista va sola'); const t = await abre(390, 844, 'index.html'); ok(!(await t.ver('.marc-f')) && await t.ver('.marc li a'), 'en el móvil también');
+    },
+    async quieto() {`);
+fs.writeFileSync('probar.cjs',s);console.log('pruebas al día');

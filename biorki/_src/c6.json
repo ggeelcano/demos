@@ -1,0 +1,4 @@
+[
+  ["const bw=x1-x0+1,bh=y1-y0+1;", "// reflejo del suelo: fuera; y la sombra que sobresale por los lados se desvanece en vez de cortarse\n if(CORTE[p.id])y1=y0+Math.round((y1-y0)*CORTE[p.id]);{const yb=y0+Math.round((y1-y0)*.86);let a=w,b=0;for(let x=x0;x<=x1;x++){let n=0;for(let y=y0;y<yb;y++){const j=(y*w+x)*3;if(Math.min(o[j],o[j+1],o[j+2])<236)n++}if(n>(yb-y0)*.03){a=Math.min(a,x);b=Math.max(b,x)}}\n  const izq=a-x0,der=x1-b;for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const d=x>b&&der>2?(x-b)/der:x<a&&izq>2?(a-x)/izq:0;if(d>0){const t=Math.min(1,d*1.15),q=t*t*(3-2*t),j=(y*w+x)*3;for(let k=0;k<3;k++)o[j+k]=o[j+k]+(255-o[j+k])*q}}}\n const bw=x1-x0+1,bh=y1-y0+1;"],
+  ["const P=JSON.parse(fs.readFileSync('productos.json','utf8'));", "const P=JSON.parse(fs.readFileSync('productos.json','utf8'));const CORTE={25771:.905,25749:.915,25762:.87,25759:.905,25756:.93,25780:.93,25778:.93};"]
+]

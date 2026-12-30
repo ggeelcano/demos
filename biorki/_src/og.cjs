@@ -1,0 +1,7 @@
+// imagen para compartir (1200x630) y muestra de cómo queda: la portada real, con el título y el logo
+const puppeteer=require('C:/Users/josug/workspace/node_modules/puppeteer');
+(async()=>{const b=await puppeteer.launch({headless:'new',args:['--mute-audio','--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist']}),p=await b.newPage();await p.setRequestInterception(true);p.on('request',r=>/gg-visitas/.test(r.url())?r.respond({status:200,contentType:'text/javascript',body:''}):r.continue());
+await p.setViewport({width:1200,height:630,deviceScaleFactor:1});await p.goto('http://localhost:8510/demos/biorki/',{waitUntil:'load'});
+await p.addStyleTag({content:`.tope,.cab,.menu,.esc-m,.esc-p,.esc-t p,.serv,.rut,.fami,.sec,.marc,.fin,.pie{display:none!important}.esc-in{min-height:630px!important;height:630px;padding-top:156px!important;padding-left:60px!important;grid-template-areas:"t h" "t h" "t h"!important}.esc h1{font-size:62px!important;max-width:8.4em!important}.ogl{position:absolute;left:58px;top:50px;height:76px;z-index:4;mix-blend-mode:multiply}`});
+await p.evaluate(()=>{const i=new Image();i.src='img/logo.png';i.className='ogl';document.querySelector('.esc').append(i);dispatchEvent(new Event('resize'))});await p.waitForFunction(()=>window.__esc&&__esc.info().cargados===5,{timeout:9000});await new Promise(r=>setTimeout(r,900));await p.evaluate(()=>__esc.pon(-.22));await new Promise(r=>setTimeout(r,500));
+await p.screenshot({path:'../img/og.jpg',type:'jpeg',quality:88});b.process().kill('SIGKILL');process.exit(0)})();

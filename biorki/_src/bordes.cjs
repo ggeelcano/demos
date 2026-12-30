@@ -1,0 +1,6 @@
+// Solo lectura: busca recortes con una sombra gris cortada en seco por el borde izquierdo o derecho
+const sharp=require('C:/Users/josug/workspace/node_modules/sharp'),fs=require('fs'),D='../img/r/';
+(async()=>{const o=[];for(const f of fs.readdirSync(D).filter(f=>f.endsWith('.webp'))){const {data:d,info:{width:w,height:h,channels:c}}=await sharp(D+f).flatten({background:'#fff'}).removeAlpha().raw().toBuffer({resolveWithObject:true});
+const lado=x=>{let n=0,s=0,y0=-1,y1=-1;for(let y=0;y<h;y++){const i=(y*w+x)*c,r=d[i],g=d[i+1],b=d[i+2],m=(r+g+b)/3,sat=Math.max(r,g,b)-Math.min(r,g,b);if(m<247&&m>150&&sat<16){n++;s+=255-m;if(y0<0)y0=y;y1=y}}return{n:n/h,s:n?s/n:0,y0:y0/h,y1:y1/h}};
+const a=lado(1),b=lado(w-2);for(const [l,q] of [['izq',a],['der',b]])if(q.n>.05&&q.s>9)o.push({f:f.replace('.webp',''),l,alto:+q.n.toFixed(2),osc:Math.round(q.s),de:+q.y0.toFixed(2),a:+q.y1.toFixed(2)})}
+const por={};for(const q of o)(por[q.f]=por[q.f]||[]).push(`${q.l} ${Math.round(q.alto*100)}% osc ${q.osc} (${q.de}-${q.a})`);const P=JSON.parse(fs.readFileSync('productos.json','utf8'));for(const k in por){const p=P.find(x=>String(x.id)===k);console.log(k,'|',(p?p.name:'?').slice(0,46),'|',por[k].join(' · '))}console.log(Object.keys(por).length,'de',fs.readdirSync(D).length)})();

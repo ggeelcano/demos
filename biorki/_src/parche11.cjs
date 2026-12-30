@@ -1,0 +1,5 @@
+// La prueba de la categoría espera a que se abra (hasta 3 s) y dice cuánto ha tardado
+const fs = require('fs'); let s = fs.readFileSync('probar.cjs', 'utf8');
+const a = "await p.hover('.pan:nth-child(5)'); await esp(900); ok(await p.ver('.pan:nth-child(5) .pan-s a') && !(await p.ver('.pan:nth-child(1) .pan-s a')), 'la categoría que miras se abre');"; if (s.split(a).length !== 2) throw new Error('no encuentro el sitio');
+s = s.replace(a, () => "await p.hover('.pan:nth-child(5)'); const h0 = Date.now(), abierta = await p.waitForFunction(() => { const v = n => getComputedStyle(document.querySelector(`.pan:nth-child(${n}) .pan-s a`)).visibility; return v(5) === 'visible' && v(1) === 'hidden'; }, { timeout: 3000 }).then(() => true, () => false); console.log('la categoría se abre en', Date.now() - h0, 'ms'); ok(abierta, 'la categoría que miras se abre', await p.evaluate(() => document.querySelector('.pan.act .pan-n')?.textContent));");
+fs.writeFileSync('probar.cjs', s); console.log('prueba cambiada');

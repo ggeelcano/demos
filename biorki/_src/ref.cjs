@@ -1,0 +1,6 @@
+const p=require('C:/Users/josug/workspace/node_modules/puppeteer-core');const E=t=>new Promise(r=>setTimeout(r,t));
+(async()=>{const b=await p.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:'new',args:['--mute-audio']});
+const L=[['laconicum','https://laconicum.com/',1366,850],['credo','https://credobeauty.com/',1366,850],['detox','https://www.thedetoxmarket.com/',1366,850],['ecco','https://www.ecco-verde.es/',1366,850],['typology','https://es.typology.com/',1366,850],['freshly','https://www.freshlycosmetics.com/es/',1366,850]];
+await Promise.all(L.map(async([n,u,w,h])=>{const g=await b.newPage();await g.setViewport({width:w,height:h});try{await g.goto(u,{waitUntil:'load',timeout:25000});}catch(e){console.log(n,e.message.slice(0,90))}
+await E(3500);for(const t of ['Aceptar','Aceptar todo','Aceptar todas','Accept','Accept all','Accept All','ACEPTAR','Permitir todas','Aceptar todas las cookies','OK'])await g.evaluate(t=>{for(const e of document.querySelectorAll('button,a'))if(e.innerText&&e.innerText.trim()===t){e.click();break}},t).catch(()=>{});
+await E(1500);await g.screenshot({path:'ref/'+n+'.png'}).catch(e=>console.log(n,e.message));}));await b.close();console.log('ok')})();
