@@ -3,12 +3,12 @@
   const R = matchMedia('(prefers-reduced-motion:reduce)').matches, AHORRO = navigator.connection && navigator.connection.saveData, lim = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 
   // el asterisco del logo es la ventana al vídeo; al bajar se abre hasta llenar la pantalla
-  const ab = $('.abre'), fi = $('.fija'), cv = $('canvas', fi), x = cv.getContext('2d'), vi = $('video', fi), pa = $('.para'), cab = $('.cab');
+  const ab = $('.abre'), fi = $('.fija'), cv = $('canvas', fi), x = cv.getContext('2d'), vi = $('video', fi), pa = $('.para'), cab = $('.cab'), av = $('[data-gg-aviso]');
   const A = new Path2D(window.AST.d), [ax, ay, ar] = window.AST.c;
   let W, H, d, cx, cy, s0, s1, giro = -.12, ant = 0, t0 = 0, quieto = R, vis = true, sucio = true;
   const mide = () => {
-    W = fi.clientWidth; H = fi.clientHeight; d = Math.min(devicePixelRatio || 1, W > 1600 ? 1.25 : 2); cv.width = W * d; cv.height = H * d;
-    const m = W < 941; cx = W * (m ? .56 : .75); cy = H * (m ? .335 : .52); s0 = (m ? Math.min(H * .5, W * 1.2) : Math.min(H * 1.02, W * .62)) / 490;
+    const alto = av ? av.offsetHeight : 0; ab.style.marginTop = alto ? -alto + 'px' : ''; W = fi.clientWidth; H = fi.clientHeight; d = Math.min(devicePixelRatio || 1, W > 1600 ? 1.25 : 2); cv.width = W * d; cv.height = H * d;
+    const m = W < 941; cx = W * (m ? .56 : .75); cy = H * (m ? .335 : .52) + alto / 2; s0 = (m ? Math.min(H * .5, W * 1.2) : Math.min(H * 1.02, W * .62)) / 490;
     s1 = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) / (ar * .95); sucio = true;
   };
   const pinta = t => {
