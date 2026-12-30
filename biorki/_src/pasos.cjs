@@ -1,4 +1,0 @@
-// lista de lo que puede salir en cada paso de la rutina, para repasarlo a ojo
-const fs=require('fs');const w={location:{search:''}};const ctx=['datos.js'].map(f=>fs.readFileSync('../'+f,'utf8')).join('\n');new Function('window',ctx)(w);
-w.REC=JSON.parse(fs.readFileSync('recortes.json','utf8'));new Function('window',fs.readFileSync('../js/secciones.js','utf8'))(w);const K=w.__BK;
-for(const s of K.PASOS){const vis=new Map();for(const a of K.PIEL)for(const t of ['',...K.TRATA])K.candidatos(s,a,t,new Set()).forEach((p,i)=>{const o=vis.get(p)||{n:0,m:99};o.n++;o.m=Math.min(o.m,i);vis.set(p,o)});console.log('\n== '+s.k+' '+vis.size);for(const [p,o] of [...vis].sort((a,b)=>a[1].m-b[1].m||b[1].n-a[1].n))console.log(`${p.id} ${o.m}/${o.n} ${p.b||'—'} | ${p.n}${p.tam?', '+p.tam:''} | ${K.precio(p)} | ${(p.x||[]).join(',')}`)}

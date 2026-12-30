@@ -1,2 +1,0 @@
-import fs from 'node:fs';const c=(await import('./tienda.mjs')).default,P=JSON.parse(fs.readFileSync('productos.json','utf8'));
-const v=P.filter(p=>!c.build.descripcion(p));console.log(v.length);for(const p of v){const f={};c.build.ajuste(f,p);console.log(p.id,p.name,'| corta',p.short_description.length,'larga',p.description.length,'| CD:',(f.cd||'').slice(0,80),'| RAW:',p.description.replace(/\s+/g,' ').slice(0,200))}

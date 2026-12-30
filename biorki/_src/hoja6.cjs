@@ -1,5 +1,0 @@
-// node hoja6.cjs salida.jpg id id …  → antes y después en grande, sobre el verde de la balda
-const sharp=require('C:/Users/josug/workspace/node_modules/sharp');const [sal,...ids]=process.argv.slice(2);const V=[216,230,210],W=230,H=310;
-const pinta=async f=>{const {data}=await sharp(f).flatten({background:'#fff'}).removeAlpha().resize(W,H,{fit:'contain',background:'#fff'}).raw().toBuffer({resolveWithObject:true});for(let i=0;i<data.length;i++)data[i]=data[i]*V[i%3]/255;return sharp(data,{raw:{width:W,height:H,channels:3}}).png().toBuffer()};
-(async()=>{const C=4,cw=W*2+4,ch=H+18,comp=[];await Promise.all(ids.map(async(id,k)=>{const x=(k%C)*(cw+10),y=Math.floor(k/C)*(ch+4);const [a,b]=await Promise.all([pinta(`../img/r/${id}.webp`),pinta(`ref/r2/r/${id}.webp`)]);comp.push({input:a,left:x,top:y+16},{input:b,left:x+W+4,top:y+16},{input:Buffer.from(`<svg width="80" height="16"><text x="2" y="13" font-family="Arial" font-size="13">${id}</text></svg>`),left:x,top:y})}));
-await sharp({create:{width:C*(cw+10),height:Math.ceil(ids.length/C)*(ch+4),channels:3,background:'#fff'}}).composite(comp).jpeg({quality:88}).toFile(sal)})();

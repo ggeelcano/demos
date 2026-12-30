@@ -1,9 +1,0 @@
-// La cesta de su web, tal como la ve un cliente (no se hace ningún pedido): qué envío pone
-const pp=require('C:/Users/josug/workspace/node_modules/puppeteer-core');const E=t=>new Promise(r=>setTimeout(r,t));
-(async()=>{const b=await pp.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:'new',args:['--mute-audio']});try{
- const p=await b.newPage();await p.setViewport({width:1280,height:1000});await p.goto('https://biorki.com/gastos-envio/',{waitUntil:'domcontentloaded',timeout:30000});await E(4500);
- await p.goto('https://biorki.com/?add-to-cart=28294',{waitUntil:'domcontentloaded',timeout:30000}).catch(()=>{});await E(1500);
- for(const u of ['https://biorki.com/carrito/','https://biorki.com/cart/','https://biorki.com/cesta/']){const r=await p.goto(u,{waitUntil:'domcontentloaded',timeout:30000}).catch(()=>null);await E(3000);console.log(u,r&&r.status(),p.url());const t=await p.evaluate(()=>[...document.querySelectorAll('.cart_totals,.wc-block-cart__sidebar,.woocommerce-checkout-review-order')].map(x=>x.innerText).join('\n---\n'));if(t){console.log(t);await p.evaluate(()=>document.querySelector('.cart_totals,.wc-block-cart__sidebar')?.scrollIntoView({block:'center'}));await E(500);await p.screenshot({path:'ref/su-cesta.jpg',type:'jpeg',quality:80});break}}
- const m=await b.newPage();await m.setViewport({width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true});await m.goto('https://biorki.com/',{waitUntil:'domcontentloaded',timeout:30000}).catch(()=>{});await E(5000);
- await m.evaluate(()=>{document.querySelector('.cmplz-close,.cmplz-deny')?.click();document.querySelector('.woocommerce-store-notice__dismiss-link')?.click()});await E(1500);await m.screenshot({path:'ref/su-movil2.jpg',type:'jpeg',quality:75});
-}finally{await b.close()}})().catch(e=>{console.log('ERROR',e.message);process.exit(1)});
