@@ -294,7 +294,7 @@ const recibido=async d=>{
  const r=mirarCP(d.cp),L=cesta.map(l=>({...l})),t=totales(r);
  const archs=[];for(const l of L){const a=(l.orig||[]).filter(o=>o.src).map(o=>({n:o.n,t:'Archivo original: '+o.n,u:o.src}));if(l.caras&&window.PERS)for(const c of l.caras.filter(c=>c.src)){try{const x=await window.PERS.produccion(c);a.push({n:x.nombre,t:`Para imprimir, ${c.cara==='f'?'delante':'detrás'}: ${num(c.an)} × ${num(c.al)} cm`,u:URL.createObjectURL(x.blob)})}catch(e){}}archs.push(a)}
  // en la tienda de verdad la cesta se vacia al pagar: aqui tambien
- cesta=[];guardar();
+ cesta=[];guardar();if(window.PERS&&L.some(l=>l.caras))window.PERS.limpiar();
  const dir=`<p><b>${esc(d.nombre)}</b></p><p>${esc(d.tel)}</p><p style="overflow-wrap:anywhere">${esc(d.correo)}</p><p>${esc(d.dir)}</p><p>${esc(d.cp)} ${esc(d.pueblo)}</p>${d.nota?`<p style="margin-top:8px">Nota: ${esc(d.nota)}</p>`:''}`;
  cont.innerHTML=`<div class="wrap">${miga([['Pedido de muestra']])}<div class="tit"><h1>Pedido de muestra hecho</h1></div>
  <p>No se ha cobrado nada ni se ha enviado ningún correo. Aquí tienes las dos partes: lo que ve quien compra y lo que recibe la tienda.</p>
