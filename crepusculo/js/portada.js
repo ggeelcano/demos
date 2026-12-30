@@ -8,7 +8,7 @@
   let W, H, d, cx, cy, s0, s1, giro = -.12, ant = 0, t0 = 0, quieto = R, vis = true, sucio = true;
   const mide = () => {
     const alto = av ? av.offsetHeight : 0; ab.style.marginTop = alto ? -alto + 'px' : ''; W = fi.clientWidth; H = fi.clientHeight; d = Math.min(devicePixelRatio || 1, W > 1600 ? 1.25 : 2); cv.width = W * d; cv.height = H * d;
-    const m = W < 941; cx = W * (m ? .56 : .75); cy = H * (m ? .335 : .52) + alto / 2; s0 = (m ? Math.min(H * .5, W * 1.2) : Math.min(H * 1.02, W * .62)) / 490;
+    const m = W < 941, techo = alto + 66, suelo = $('.t1').offsetTop - 6, hueco = Math.max(150, suelo - techo); cx = W * (m ? .56 : .75); cy = m ? techo + hueco / 2 : H * .52 + alto / 2; s0 = (m ? Math.min(hueco, W * 1.2) : Math.min(H * 1.02, W * .62)) / 490;
     s1 = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) / (ar * .95); sucio = true;
   };
   const pinta = t => {
@@ -25,7 +25,7 @@
     window.LISTO = e === 1; sucio = e < 1;
   };
   const bucle = t => { if (vis && (!quieto || sucio)) pinta(t); requestAnimationFrame(bucle); };
-  mide(); addEventListener('resize', mide); addEventListener('scroll', () => { sucio = true; if (!vis) cab.classList.toggle('s', scrollY > ab.offsetTop + ab.offsetHeight - 90); }, { passive: true }); requestAnimationFrame(bucle);
+  mide(); document.fonts && document.fonts.ready.then(mide); addEventListener('resize', mide); addEventListener('scroll', () => { sucio = true; if (!vis) cab.classList.toggle('s', scrollY > ab.offsetTop + ab.offsetHeight - 90); }, { passive: true }); requestAnimationFrame(bucle);
   const conVideo = !R && !AHORRO;
   new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (!vis) cab.classList.toggle('s', scrollY > 100); if (conVideo && vi.src) vis && !quieto ? vi.play().catch(() => { }) : vi.pause(); }).observe(fi);
   if (conVideo) { const pon = () => { vi.src = W < 941 ? vi.dataset.v : vi.dataset.h; if (W < 941) vi.poster = 'video/fiesta-m.jpg'; vi.play().catch(() => { }); }; document.readyState === 'complete' ? pon() : addEventListener('load', pon); } else pa.hidden = true;
