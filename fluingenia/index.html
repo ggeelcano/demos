@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fluingenia | Ingeniería hidráulica: consultoría y formación en HEC-RAS</title>
+<meta name="description" content="Análisis de inundación, presas, obras hidráulicas, ingeniería ambiental y cursos de modelación con HEC-RAS.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#212b38">
+<meta property="og:title" content="Fluingenia | Ingeniería hidráulica: consultoría y formación en HEC-RAS">
+<meta property="og:description" content="Análisis de inundación, presas, obras hidráulicas, ingeniería ambiental y cursos de modelación con HEC-RAS.">
+<meta property="og:image" content="https://ggeelcano.github.io/demos/fluingenia/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icono.png">
+<link rel="preload" href="fuentes/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<script async src="https://gg-visitas.josugarciandia.workers.dev/v.js" data-demo="fluingenia"></script>
+<meta name="copyright" content="G&amp;G Elcano 1519 Ventures S.L. Propuesta sin contratar: no se puede usar ni copiar.">
+</head>
+<body class="portada">
+<!-- gg-aviso --><div role="note" data-gg-aviso style="position:relative;box-sizing:border-box;width:100%;margin:0;padding:7px 14px;background:#222;color:#fff;font:400 13px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:center;text-wrap:balance">Propuesta de G&amp;G Elcano para Fluingenia. No se puede usar sin contratarla.</div><script>(function(){var a=document.querySelector('[data-gg-aviso]'),L=null,D=document;if(!a)return;
+function fijo(z){for(;z&&z!==D.body;z=z.parentElement)if(getComputedStyle(z).position==='fixed')return true;return false}
+function tapado(){var c=a.getBoundingClientRect();return[.1,.5,.9].some(function(x){var z=D.elementFromPoint(c.width*x,c.top+c.height/2);return z&&z!==a&&fijo(z)})}
+function mueve(){if(!L){if(scrollY===0)busca();return}var y=Math.max(0,a.offsetHeight-scrollY);L.forEach(function(o){o[0].style.top=y?o[1]+y+'px':''})}
+function busca(){if(L||scrollY>0||!tapado())return;L=[];[].forEach.call(D.querySelectorAll('body *'),function(e){var s=getComputedStyle(e);if(s.position==='fixed'&&s.left==='0px'&&s.right==='0px'&&/px$/.test(s.top)&&parseFloat(s.top)<140)L.push([e,parseFloat(s.top)])});mueve()}
+D.addEventListener('DOMContentLoaded',busca);addEventListener('load',busca);addEventListener('scroll',mueve,{passive:true});
+addEventListener('resize',function(){if(!L)return busca();L.forEach(function(o){o[0].style.top=''});L=null;busca()})})()</script><!-- /gg-aviso -->
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="barra"><div class="ancho">
+<a href="mailto:administracion@fluingenia.com">administracion@fluingenia.com</a>
+<span><a href="tel:+34600749834">600 749 834</a><a href="tel:+34638768659">638 768 659</a><a class="solo-ancho" href="https://www.linkedin.com/company/fluingenia/" rel="noopener">LinkedIn</a><a class="solo-ancho" href="https://www.youtube.com/@anajuarez_madrid" rel="noopener">YouTube</a></span>
+</div></div>
+<header class="cabecera"><div class="ancho">
+<a class="logo" href="index.html"><img src="img/logo.webp" width="180" height="57" alt="Fluingenia, la ingeniería que fluye. Ir al inicio"></a>
+<button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menú"><span></span><span></span><span></span></button>
+<nav id="nav" aria-label="Principal"><a href="servicios.html">Servicios</a><a href="proyectos.html">Proyectos</a><a href="formacion.html">Formación</a><a href="noticias.html">Noticias</a><a href="nosotros.html">Sobre nosotros</a><a href="contacto.html">Contacto</a><a class="campus" href="https://fluingenia.com/account-2/" rel="noopener">Campus</a></nav>
+</div></header>
+<main id="contenido">
+<section class="visor" id="visor" aria-label="Simulación de una tormenta en Manzanares el Real">
+<div class="escena">
+<canvas id="lienzo" tabindex="0" role="img" aria-label="Terreno en 3D de Manzanares el Real con el agua calculada en directo. Se gira con las flechas y se acerca con más y menos."></canvas>
+<p class="cargando" role="status">Cargando el terreno de Manzanares el Real</p>
+<p class="sin"><span>Este navegador no puede dibujar en 3D, así que te dejamos una foto de la simulación. <a href="proyectos.html#cortecero">Ver nuestro estudio del arroyo Cortecero</a></span></p>
+<div class="vistas" role="group" aria-label="Vista del terreno"><button data-vista="orto" aria-pressed="true">Ortofoto</button><button data-vista="mdt" aria-pressed="false">Terreno y malla</button><button data-vista="nube" aria-pressed="false">Nube LiDAR</button></div>
+<div class="zoom"><button id="mas" aria-label="Acercar">+</button><button id="menos" aria-label="Alejar">−</button></div>
+<div class="leyenda" data-para="1" hidden><b>Calado (m)</b><span style="--c:#bfe3ff">menos de 0,15</span><span style="--c:#70b8f5">0,15 a 0,5</span><span style="--c:#2980d6">0,5 a 1</span><span style="--c:#144fa8">1 a 2</span><span style="--c:#08265c">más de 2</span></div>
+<div class="leyenda" data-para="2" hidden><b>Velocidad (m/s)</b><span style="--c:#4db04f">menos de 0,5</span><span style="--c:#ccdb38">0,5 a 1</span><span style="--c:#ffb300">1 a 2</span><span style="--c:#f5521f">2 a 3</span><span style="--c:#b81c1c">más de 3</span></div>
+<div class="leyenda" data-para="3" hidden><b>Zona de graves daños</b><span style="--c:#d92929">calado &gt; 1 m, velocidad &gt; 1 m/s o producto &gt; 0,5 m²/s</span><span style="--c:#73baf5">resto de la mancha</span></div>
+<i id="marca" hidden></i><div id="ficha" hidden></div>
+<p class="pie">Arrastra para girar y toca un punto para ver su calado. Vertical ×1,4.</p>
+</div>
+<div class="columna">
+<div class="lema"><h1>Ingeniería hidráulica especializada</h1>
+<p>Consultoría y formación para el sector público y privado en el ámbito civil, hidráulico, hidrológico y medioambiental.</p>
+<p class="acciones"><a class="boton" href="#escribenos">Cuéntanos tu proyecto</a><a class="boton claro" href="formacion.html">Ver la formación</a></p></div>
+<div class="mandos">
+<h2>Tormenta sobre el arroyo Cortecero</h2>
+<p class="donde">Manzanares el Real, donde hicimos el <a href="proyectos.html#cortecero">plan hidrológico</a>.</p>
+<label for="lluvia">Lluvia sobre el pueblo <span><output id="o-lluvia">80</output> mm/h</span></label><input type="range" id="lluvia" min="0" max="150" step="5" value="80">
+<label for="caudal">Caudal que baja por el arroyo <span><output id="o-caudal">40</output> m³/s</span></label><input type="range" id="caudal" min="0" max="100" step="5" value="40">
+<div class="botones"><button id="marcha" class="boton">Lanzar la tormenta</button><button id="reinicia" class="boton claro">Empezar de nuevo</button></div>
+<div class="capas" role="group" aria-label="Qué se dibuja"><button data-capa="0" aria-pressed="true">Agua</button><button data-capa="1" aria-pressed="false">Calado</button><button data-capa="2" aria-pressed="false">Velocidad</button><button data-capa="3" aria-pressed="false">Graves daños</button></div>
+<dl class="lecturas">
+<div><dt>Tiempo simulado</dt><dd><span id="d-tiempo">00:00</span></dd></div>
+<div><dt>Superficie mojada</dt><dd><span id="d-ha">0,0</span> ha</dd></div>
+<div><dt>Calado máximo</dt><dd><span id="d-hmax">0,00</span> m</dd></div>
+<div><dt>Velocidad máxima</dt><dd><span id="d-vmax">0,0</span> m/s</dd></div>
+<div><dt>Zona de graves daños</dt><dd><span id="d-graves">0,00</span> ha</dd></div>
+</dl>
+<p class="aviso">Demostración calculada en tu navegador con un modelo 2D inercial de 4 m sobre el terreno del IGN. No es el estudio ni sirve para valorar el riesgo real de ningún punto. <span id="d-paso"></span></p>
+</div>
+</div>
+</section>
+<section class="bloque"><div class="ancho dos">
+<div><h2>Empresa comprometida con el medio ambiente</h2>
+<p>Apostamos por la sostenibilidad y la restauración del medio, con soluciones integrales e innovadoras para el sector.</p>
+<p>Nuestro personal tiene experiencia en más de 20 países, ofreciendo un servicio adaptado a las necesidades del cliente y una visión completa de los procesos de la ingeniería del agua.</p>
+<dl class="razones">
+<div><dt>Compromiso y eficiencia</dt><dd>Un enfoque transparente, flexible y orientado a resultados, con comunicación abierta e implicación en cada proyecto.</dd></div>
+<div><dt>Amplia trayectoria en el sector</dt><dd>Experiencia en ingeniería del agua en 20 países para abordar problemas complejos con soluciones ágiles.</dd></div>
+<div><dt>Calidad garantizada</dt><dd>Proyectos con los más altos estándares de calidad y entregas en plazo.</dd></div>
+<div><dt>Servicio personalizado</dt><dd>Soluciones a medida, con un enfoque creativo, rápido y eficiente.</dd></div>
+</dl></div>
+<figure><img src="img/medicion-en-rio.webp" width="1100" height="825" alt="Medición en un río con un flotador de instrumentos" loading="lazy" decoding="async"><img src="img/ana-laboratorio.webp" width="843" height="648" alt="Estación total en un laboratorio de hidráulica" loading="lazy" decoding="async"></figure>
+</div></section>
+<section class="bloque gris"><div class="ancho"><h2>Servicios</h2>
+<ul class="servicios"><li><a href="analisis-de-inundacion.html"><img src="img/mapa-peligrosidad.webp" width="823" height="602" alt="Mapa de zonas inundables sobre la ortofoto de un pueblo" loading="lazy" decoding="async"><span class="nom">Análisis de inundación</span><span class="tx">Definimos zonas inundables, evaluamos su impacto y proponemos soluciones para reducir las afecciones.</span></a></li><li><a href="presas.html"><img src="img/presa-sotillo.webp" width="1000" height="750" alt="Presa de fábrica con contrafuertes en una ladera" loading="lazy" decoding="async"><span class="nom">Presas</span><span class="tx">Análisis de rotura y evaluación del impacto aguas abajo, con planes de emergencia y propuestas de clasificación.</span></a></li><li><a href="obras-hidraulicas.html"><img src="img/obra-de-drenaje.webp" width="1000" height="750" alt="Obra de drenaje de hormigón bajo una carretera nacional" loading="lazy" decoding="async"><span class="nom">Obras hidráulicas</span><span class="tx">Estudios de drenaje de obra lineal y dimensionamiento de estructuras y redes de drenaje en plantas y centrales.</span></a></li><li><a href="ingenieria-ambiental.html"><img src="img/trabajo-de-campo.webp" width="1100" height="825" alt="Toma de datos en un río, con el modelo abierto en el ordenador de campo" loading="lazy" decoding="async"><span class="nom">Ingeniería ambiental</span><span class="tx">Restauración fluvial, impacto de centrales hidroeléctricas y guías metodológicas de restauración.</span></a></li></ul></div></section>
+<section class="bloque"><div class="ancho"><h2>Proyectos</h2>
+<ul class="proyectos"><li id="p-cortecero"><a href="proyectos.html#cortecero"><img src="img/proyecto-cortecero-10.webp" width="656" height="420" alt="Mancha de inundación del arroyo Cortecero a su paso por Manzanares el Real" loading="lazy" decoding="async"><span><span class="nom">Plan hidrológico de Manzanares el Real</span><span class="cu">Octubre de 2024, con Tecnigral</span><span class="tx">Modelación hidráulica del cauce del arroyo Cortecero, en Manzanares el Real. Analizamos las medidas de drenaje en los puntos críticos, evaluamos los efectos de las intervenciones ambientales y determinamos las zonas de inundación para los periodos de retorno de 10, 50, 100 y 500 años.</span></span></a></li><li id="p-povedilla"><a href="proyectos.html#povedilla"><img src="img/proyecto-povedilla-7.webp" width="1100" height="549" alt="Modelo del terreno aguas abajo de la presa de la Povedilla" loading="lazy" decoding="async"><span><span class="nom">Presa de la Povedilla</span><span class="cu">Septiembre de 2024</span><span class="tx">Seguimos las indicaciones de la Directriz y las Normas Técnicas para la propuesta de clasificación de la presa. En el modelo de rotura se representaron los desagües de fondo y un aliviadero lateral.</span></span></a></li><li id="p-guadalquivir"><a href="proyectos.html#guadalquivir"><img src="img/proyecto-guadalquivir-8.webp" width="300" height="212" alt="Lámina de inundación tras la rotura, a su paso por Sevilla" loading="lazy" decoding="async"><span><span class="nom">Rotura de presas en el Guadalquivir</span><span class="cu">Colaboración con Ofiteco</span><span class="tx">Modelamos los efectos aguas abajo bajo distintos escenarios, incluidos el nivel máximo normal y la coronación. También estudiamos el efecto laminador de los embalses, clave para mitigar inundaciones de periodos de retorno de 10 a 10.000 años.</span></span></a></li><li id="p-tinnelva"><a href="proyectos.html#tinnelva"><img src="img/proyecto-tinnelva-9.webp" width="300" height="200" alt="Modelo de calados del río Tinnelva y detalle de una isla" loading="lazy" decoding="async"><span><span class="nom">Río Tinnelva, Noruega</span><span class="cu">Noruega</span><span class="tx">Usamos batimetría LiDAR de alta precisión para evaluar el impacto ambiental de una central hidroeléctrica, centrándonos en la disponibilidad de hábitat acuático según los caudales de operación.</span></span></a></li></ul>
+<p><a class="enlace" href="proyectos.html">Ver todos los proyectos</a></p></div></section>
+<section class="bloque gris"><div class="ancho"><h2>Formación</h2>
+<p class="entra">Combinamos nuestra experiencia en ingeniería hidráulica con un enfoque práctico. Cursos en línea de HEC-RAS y formación a medida para equipos.</p>
+<ul class="cursos"><li><a href="curso-hec-ras-7-0-2.html"><img src="img/mapa-peligrosidad.webp" width="823" height="602" alt="" loading="lazy" decoding="async"><span class="que"><span class="nom">HEC-RAS 7.0.2, intensivo de marzo</span><span class="cu">Disponible a partir del 14 de febrero de 2027</span></span><span class="ho">50 h</span><span class="pr"><s>349 €</s> <strong>297 €</strong></span><span class="es abierta">Próximamente</span></a></li><li><a href="curso-hec-ras-7-0-1.html"><img src="img/curso-701.webp" width="900" height="540" alt="" loading="lazy" decoding="async"><span class="que"><span class="nom">Modelación hidráulica con HEC-RAS 7.0.1</span><span class="cu">15 horas de vídeo, 2 masterclass y 6 reuniones en vivo</span></span><span class="ho">50 h</span><span class="pr"><strong>349 €</strong></span><span class="es">Plazas agotadas</span></a></li><li><a href="curso-pipe-network.html"><img src="img/curso-tuberias.webp" width="515" height="388" alt="" loading="lazy" decoding="async"><span class="que"><span class="nom">Pipe Network con HEC-RAS</span><span class="cu">En directo, dos sesiones de 2 horas, con Antonio López Espinazo</span></span><span class="ho">4 h</span><span class="pr"><strong>130 €</strong></span><span class="es">Plazas agotadas</span></a></li><li><a href="curso-hec-ras-6-6.html"><img src="img/curso-66.webp" width="589" height="540" alt="" loading="lazy" decoding="async"><span class="que"><span class="nom">Modelación hidráulica con HEC-RAS 6.6</span><span class="cu">Curso completo grabado</span></span><span class="ho">80 h</span><span class="pr"><strong>349 €</strong></span><span class="es">Plazas agotadas</span></a></li></ul>
+<p><a class="enlace" href="formacion.html">Toda la formación</a></p></div></section>
+<section class="bloque"><div class="ancho dos equipo">
+<div><h2>Quiénes somos</h2>
+<p>Después de años en el sector público y privado y como autónomos, en 2025 nace Fluingenia para formar un grupo de profesionales con tecnología avanzada y espíritu cooperativo.</p>
+<p><a class="enlace" href="nosotros.html">Conocer al equipo</a></p></div>
+<ul><li><img src="img/ana-juarez.webp" width="420" height="420" alt="Retrato de Ana Juárez" loading="lazy" decoding="async"><b>Ana Juárez</b><span>Doctora en Ingeniería del Agua</span></li><li><img src="img/bruno-dura.webp" width="600" height="602" alt="Retrato de Bruno Durá" loading="lazy" decoding="async"><b>Bruno Durá Garrido</b><span>Ingeniero de Caminos, especialidad Hidráulica</span></li></ul>
+</div></section>
+<section class="clientes"><div class="ancho"><h2>Algunos de nuestros clientes</h2><ul><li><img src="img/cliente-890.webp" width="260" height="68" alt="AECOM" loading="lazy" decoding="async"></li><li><img src="img/cliente-891.webp" width="110" height="110" alt="Confederación Hidrográfica del Tajo" loading="lazy" decoding="async"></li><li><img src="img/cliente-892.webp" width="235" height="110" alt="Canal de Isabel II" loading="lazy" decoding="async"></li><li><img src="img/cliente-893.webp" width="260" height="53" alt="Endesa" loading="lazy" decoding="async"></li><li><img src="img/cliente-894.webp" width="137" height="26" alt="Esteyco" loading="lazy" decoding="async"></li><li><img src="img/cliente-895.webp" width="260" height="64" alt="Iberdrola" loading="lazy" decoding="async"></li><li><img src="img/cliente-896.webp" width="260" height="64" alt="Tecnigral" loading="lazy" decoding="async"></li><li><img src="img/cliente-897.webp" width="260" height="64" alt="Naturgy" loading="lazy" decoding="async"></li><li><img src="img/cliente-898.webp" width="81" height="110" alt="NTNU" loading="lazy" decoding="async"></li><li><img src="img/cliente-899.webp" width="260" height="64" alt="Ofiteco" loading="lazy" decoding="async"></li></ul></div></section>
+<section class="bloque gris"><div class="ancho"><h2>Noticias</h2>
+<ul class="noticias"><li><a href="noticia-puentes-hec-ras-2d.html"><img src="img/noticia-puentes-hec-ras-2d.webp" width="409" height="215" alt="" loading="lazy" decoding="async"><span><span class="nom">Modelización de puentes en modelos bidimensionales 2D con HEC-RAS</span><span class="cu">21 de enero de 2025</span></span></a></li><li><a href="noticia-inundaciones.html"><img src="img/noticia-inundaciones.webp" width="567" height="358" alt="" loading="lazy" decoding="async"><span><span class="nom">Inundaciones</span><span class="cu">21 de enero de 2025</span></span></a></li><li><a href="noticia-ras-mapper.html"><img src="img/noticia-ras-mapper.webp" width="646" height="602" alt="" loading="lazy" decoding="async"><span><span class="nom">Errores en la visualización de resultados en RAS Mapper de modelos unidimensionales</span><span class="cu">21 de enero de 2025</span></span></a></li></ul>
+<p><a class="enlace" href="noticias.html">Todas las noticias</a></p></div></section>
+</main>
+<section class="contacto" id="escribenos"><div class="ancho dos">
+<div><h2>Convierte tus desafíos en oportunidades con Fluingenia</h2>
+<p>Proyectos a tu medida y soluciones de formación.</p>
+<ul class="datos"><li><a href="mailto:administracion@fluingenia.com">administracion@fluingenia.com</a></li><li><a href="tel:+34600749834">+34 600 749 834</a></li><li><a href="tel:+34638768659">+34 638 768 659</a></li><li><a href="https://wa.me/34600749834" rel="noopener">Escribir por WhatsApp</a></li></ul></div>
+<form class="escribe">
+<label>Nombre<input name="nombre" autocomplete="name" required></label>
+<label>Correo<input name="correo" type="email" autocomplete="email" required></label>
+<label>Mensaje<textarea name="mensaje" rows="4" required></textarea></label>
+<button class="boton" type="submit">Enviar</button>
+<p class="nota" role="status">Al enviar se abre tu programa de correo con el mensaje preparado.</p>
+</form>
+</div></section>
+<footer><div class="ancho">
+<nav aria-label="Pie"><a href="servicios.html">Servicios</a><a href="proyectos.html">Proyectos</a><a href="formacion.html">Formación</a><a href="noticias.html">Noticias</a><a href="nosotros.html">Sobre nosotros</a><a href="contacto.html">Contacto</a></nav>
+<nav aria-label="Legal"><a href="https://fluingenia.com/aviso-legal/" rel="noopener">Aviso legal</a><a href="https://fluingenia.com/politica-de-privacidad/" rel="noopener">Privacidad</a><a href="https://fluingenia.com/politica-de-cookies/" rel="noopener">Cookies</a><a href="https://fluingenia.com/reembolso_devoluciones/" rel="noopener">Devoluciones y reembolsos</a><a href="https://fluingenia.com/accesibilidad/" rel="noopener">Accesibilidad</a></nav>
+<p>Fluingenia, ingeniería hidráulica. Terreno y ortofoto: MDT y PNOA del Instituto Geográfico Nacional (CC BY 4.0). Edificios: Dirección General del Catastro. Trazado del cauce: colaboradores de OpenStreetMap.</p>
+</div></footer>
+<script src="js/web.js" defer></script>
+<script type="module" src="js/visor.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modelización de puentes en modelos bidimensionales 2D con HEC-RAS | Fluingenia</title>
+<meta name="description" content="Modelización de puentes en modelos bidimensionales 2D con HEC-RAS">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#212b38">
+<meta property="og:title" content="Modelización de puentes en modelos bidimensionales 2D con HEC-RAS | Fluingenia">
+<meta property="og:description" content="Modelización de puentes en modelos bidimensionales 2D con HEC-RAS">
+<meta property="og:image" content="https://ggeelcano.github.io/demos/fluingenia/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icono.png">
+<link rel="preload" href="fuentes/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<script async src="https://gg-visitas.josugarciandia.workers.dev/v.js" data-demo="fluingenia"></script>
+<meta name="copyright" content="G&amp;G Elcano 1519 Ventures S.L. Propuesta sin contratar: no se puede usar ni copiar.">
+</head>
+<body>
+<!-- gg-aviso --><div role="note" data-gg-aviso style="position:relative;box-sizing:border-box;width:100%;margin:0;padding:7px 14px;background:#222;color:#fff;font:400 13px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:center;text-wrap:balance">Propuesta de G&amp;G Elcano para Fluingenia. No se puede usar sin contratarla.</div><script>(function(){var a=document.querySelector('[data-gg-aviso]'),L=null,D=document;if(!a)return;
+function fijo(z){for(;z&&z!==D.body;z=z.parentElement)if(getComputedStyle(z).position==='fixed')return true;return false}
+function tapado(){var c=a.getBoundingClientRect();return[.1,.5,.9].some(function(x){var z=D.elementFromPoint(c.width*x,c.top+c.height/2);return z&&z!==a&&fijo(z)})}
+function mueve(){if(!L){if(scrollY===0)busca();return}var y=Math.max(0,a.offsetHeight-scrollY);L.forEach(function(o){o[0].style.top=y?o[1]+y+'px':''})}
+function busca(){if(L||scrollY>0||!tapado())return;L=[];[].forEach.call(D.querySelectorAll('body *'),function(e){var s=getComputedStyle(e);if(s.position==='fixed'&&s.left==='0px'&&s.right==='0px'&&/px$/.test(s.top)&&parseFloat(s.top)<140)L.push([e,parseFloat(s.top)])});mueve()}
+D.addEventListener('DOMContentLoaded',busca);addEventListener('load',busca);addEventListener('scroll',mueve,{passive:true});
+addEventListener('resize',function(){if(!L)return busca();L.forEach(function(o){o[0].style.top=''});L=null;busca()})})()</script><!-- /gg-aviso -->
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<div class="barra"><div class="ancho">
+<a href="mailto:administracion@fluingenia.com">administracion@fluingenia.com</a>
+<span><a href="tel:+34600749834">600 749 834</a><a href="tel:+34638768659">638 768 659</a><a class="solo-ancho" href="https://www.linkedin.com/company/fluingenia/" rel="noopener">LinkedIn</a><a class="solo-ancho" href="https://www.youtube.com/@anajuarez_madrid" rel="noopener">YouTube</a></span>
+</div></div>
+<header class="cabecera"><div class="ancho">
+<a class="logo" href="index.html"><img src="img/logo.webp" width="180" height="57" alt="Fluingenia, la ingeniería que fluye. Ir al inicio"></a>
+<button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menú"><span></span><span></span><span></span></button>
+<nav id="nav" aria-label="Principal"><a href="servicios.html">Servicios</a><a href="proyectos.html">Proyectos</a><a href="formacion.html">Formación</a><a href="noticias.html" aria-current="page">Noticias</a><a href="nosotros.html">Sobre nosotros</a><a href="contacto.html">Contacto</a><a class="campus" href="https://fluingenia.com/account-2/" rel="noopener">Campus</a></nav>
+</div></header>
+<main id="contenido">
+<article class="articulo"><h1>Modelización de puentes en modelos bidimensionales 2D con HEC-RAS</h1><p class="cu">21 de enero de 2025</p>
+<p>Las nuevas versiones del software de modelización Hec-Ras soluciona muchos problemas y trae nuevas funcionalidades que la comunidad llevaba tiempo demandando y que resultan muy útiles a la hora de realizar modelizaciones hidráulicas sobre todo en modelos bidimensionales.</p>
+
+<p>Una de estas novedades es la posibilidad de introducir elementos unidimensionales como pueden ser puentes en modelos bidimensionales de una manera muy intuitiva y sencilla. Si que es verdad que en cierta manera esto ya se podía realizar en versiones anteriores, pero con las nuevas actualizaciones se ha avanzado mucho en este ámbito y es digno de mención en esta publicación.</p>
+
+<p>De todas las novedades, nos vamos a centrar en dar unas pinceladas de como introducir estructuras tipo puentes en la malla de un modelo bidimensional:</p>
+
+<p>Lo primero que sería necesario es generar la conexión: Localizada la zona donde queremos colocar nuestra estructura, definimos su eje con la herramienta <strong>SA/2D Area Conn, </strong>de izquierda a derecha mirando hacia aguas abajo.Tened en cuenta que para que la malla se ajuste correctamente a nuestra estructura será necesario, tras esto, volver a generar los puntos de cálculo y recalcular la malla.</p>
+
+<img src="img/noticia-puentes-hec-ras-2d-0.webp" width="409" height="215" alt="Captura que acompaña al artículo" loading="lazy" decoding="async">
+
+<p>El siguiente paso sería definir el puente, esto se realiza de manera muy similar a un modelo unidimensional. Para esto lo primero que hay que hacer es entrar en el editor de la conexión y seleccionar en la pestaña de Structure Type: bridge.</p>
+
+<img src="img/noticia-puentes-hec-ras-2d-1.webp" width="324" height="299" alt="Captura que acompaña al artículo" loading="lazy" decoding="async">
+
+<p>Una vez que el programa entiende que queremos definir esa conexión como un puente nos aparecerán las pestañas típicas de definición de puentes en unidimensional. No nos vamos a centrar en la definición del puente ni en las ecuaciones, lo que sí es importante mencionar es que el programa va a realizar el cálculo de la estructura como si fuese un elemento unidimensional y para ello necesitara secciones unidimensionales.</p>
+
+<p>Las secciones que se necesitan para el cálculo de un puente con Hec-Ras son 4:</p>
+
+<ul>
+<li>Una un poco aguas arriba del inicio de la estructura. Esta sección transversal se genera automáticamente aguas arriba de la plataforma del puente en función del campo <em>Distance</em> ingresado por el usuario.</li>
+
+<li>Otra justo en la entrada de la estructura, la colocara automáticamente el programa sabiendo el eje y el grosor del tablero</li>
+
+<li>Otra justo en la salida de la estructura, la colocara automáticamente el programa sabiendo el eje y el grosor del tablero.</li>
+
+<li>Y la ultima un poco aguas abajo del final de la estructura. Como la primera se genera automáticamente aguas abajo de la plataforma del puente en función del campo <em>Distance</em> ingresado por el usuario.</li>
+</ul>
+
+<img src="img/noticia-puentes-hec-ras-2d-2.webp" width="1000" height="544" alt="Captura que acompaña al artículo" loading="lazy" decoding="async">
+
+<p>Por otro lado, estas secciones necesitaras tener unos valores de Manning para estar completamente definidas, para esto entramos en Opciones de la conexión y seleccionamos Bridge Cross Section. En la pestaña que aparece será posible definir estos valores para cada sección.</p>
+
+<img src="img/noticia-puentes-hec-ras-2d-3.webp" width="567" height="301" alt="Captura que acompaña al artículo" loading="lazy" decoding="async">
+
+<p>Por último, habrá que definir las ecuaciones que queremos que el programa utilice para realizar el cálculo y las propiedades de la tabla de parámetros hidráulicos. En esta publicación no nos centraremos en la explicación de cada una de las ecuaciones y la selección de parámetros, si se quiere profundizar más sobre este tema se puede acceder a los propios manuales del programa.</p>
+
+<p>Una vez realizado esto, ya tendríamos nuestro puente definido en el modelo, quedaría revisar los resultados y la tabla de propiedades hidráulicas de nuestro puente para corroborar que el cálculo es correcto.</p>
+<p><a class="enlace" href="noticias.html">Volver a las noticias</a></p></article>
+</main>
+<section class="contacto" id="escribenos"><div class="ancho dos">
+<div><h2>Convierte tus desafíos en oportunidades con Fluingenia</h2>
+<p>Proyectos a tu medida y soluciones de formación.</p>
+<ul class="datos"><li><a href="mailto:administracion@fluingenia.com">administracion@fluingenia.com</a></li><li><a href="tel:+34600749834">+34 600 749 834</a></li><li><a href="tel:+34638768659">+34 638 768 659</a></li><li><a href="https://wa.me/34600749834" rel="noopener">Escribir por WhatsApp</a></li></ul></div>
+<form class="escribe">
+<label>Nombre<input name="nombre" autocomplete="name" required></label>
+<label>Correo<input name="correo" type="email" autocomplete="email" required></label>
+<label>Mensaje<textarea name="mensaje" rows="4" required></textarea></label>
+<button class="boton" type="submit">Enviar</button>
+<p class="nota" role="status">Al enviar se abre tu programa de correo con el mensaje preparado.</p>
+</form>
+</div></section>
+<footer><div class="ancho">
+<nav aria-label="Pie"><a href="servicios.html">Servicios</a><a href="proyectos.html">Proyectos</a><a href="formacion.html">Formación</a><a href="noticias.html">Noticias</a><a href="nosotros.html">Sobre nosotros</a><a href="contacto.html">Contacto</a></nav>
+<nav aria-label="Legal"><a href="https://fluingenia.com/aviso-legal/" rel="noopener">Aviso legal</a><a href="https://fluingenia.com/politica-de-privacidad/" rel="noopener">Privacidad</a><a href="https://fluingenia.com/politica-de-cookies/" rel="noopener">Cookies</a><a href="https://fluingenia.com/reembolso_devoluciones/" rel="noopener">Devoluciones y reembolsos</a><a href="https://fluingenia.com/accesibilidad/" rel="noopener">Accesibilidad</a></nav>
+<p>Fluingenia, ingeniería hidráulica. Terreno y ortofoto: MDT y PNOA del Instituto Geográfico Nacional (CC BY 4.0). Edificios: Dirección General del Catastro. Trazado del cauce: colaboradores de OpenStreetMap.</p>
+</div></footer>
+<script src="js/web.js" defer></script>
+</body>
+</html>
