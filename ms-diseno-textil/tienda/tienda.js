@@ -8,7 +8,7 @@ const eur=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDi
 const num=n=>n.toLocaleString('es-ES',{maximumFractionDigits:1});
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const llano=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const TEL='651 95 19 90',CORREO='info@msdisenotextil.es',INSTA='martasainz.art';
+const TEL='651 95 19 90',CORREO='info@msdisenotextil.es',INSTA='';
 const wa=t=>'https://wa.me/34651951990?text='+encodeURIComponent(t);
 const linea=s=>s.split('-')[0];
 
@@ -177,9 +177,11 @@ const cerrarPanel=()=>{if(!panelAb)return;panelAb.classList.remove('abierto');pa
 
 /* ---------- ficha ---------- */
 const PIE={logo:'Ejemplo con logo',logo2:'Ejemplo con logo',modelo:'',vista:'',espalda:'Por detrás',lado:'De lado',detalle:'Detalle'};
+// sitios donde puede ir un logo: [titulo al subirlo, nombre en la cesta]
+const SITIO={pecho:['Logo del pecho','Pecho'],espalda:['Logo de la espalda','Espalda'],delantero:['Logo del delantero','Delantero'],lado:['Logo del lado','Lado'],centro:['Logo centrado','Centro'],pantalon:['Logo del pantalón','Pantalón'],pierna:['Logo de la pierna','Pierna'],lateral:['Logo del bolsillo lateral','Bolsillo lateral'],trasero:['Logo de detrás','Detrás'],frente:['Logo de delante','Delante'],del:['Logo de delante','Delante'],det:['Logo de detrás','Detrás'],mi:['Logo de la manga izquierda','Manga izquierda'],md:['Logo de la manga derecha','Manga derecha']};
 const ficha=(s,col)=>{
  const p=P[s];if(!p)return nada();
- const st={c:p.c.find(x=>x.id===col)||inicial(p),t:p.t.tallas.length===1?p.t.tallas[0]:null,t2:null,toca:false,op:p.op?p.op[0].id:null,del:0,det:null,tam:0,ex:[],nom:'',num:'',cant:1,logo:null,v:0};
+ const st={c:p.c.find(x=>x.id===col)||inicial(p),t:p.t.tallas.length===1?p.t.tallas[0]:null,t2:null,toca:false,op:p.op?p.op[0].id:null,del:0,det:null,tam:0,ex:[],nom:'',num:'',cant:1,logos:{},ult:null,v:0};
  const dep=D[depAct]&&p.dep.includes(depAct)?depAct:p.dep[0];
  const grupos=p.g&&p.g.nino&&!/^Niño/.test(p.g.nino[0])?[['Niño',p.g.nino],['Adulto',p.t.tallas.filter(t=>!p.g.nino.includes(t))]]:[['',p.t.tallas]];
  const unica=p.t.tallas.length===1;
@@ -198,7 +200,7 @@ const ficha=(s,col)=>{
    ${p.tam?`<div class="et" style="margin:15px 0 9px"><div>${esc(p.tam.n)}</div></div><div class="ops">${p.tam.o.map((o,k)=>opcion('tam',k,!k,o.n,o.d,o.p?'+'+eur(o.p):'Incluido')).join('')}</div>`:''}
    ${p.extra?`<div class="ops" style="margin-top:8px">${p.extra.map(o=>`<label class="op"><input type="checkbox" name="ex" value="${o.id}"><span><b>${esc(o.n)}</b>${o.d?` <small>${esc(o.d)}</small>`:''}</span><em>+${eur(o.p)}</em></label>`).join('')}</div>`:''}
    ${p.nombreNumero?`<div id="nn" hidden><div class="et" style="margin:15px 0 0"><div>Nombre y número en la espalda <span>si los quieres</span></div></div><div class="nn"><label class="campo">Nombre<input id="nnN" maxlength="14" autocomplete="off"></label><label class="campo">Número<input id="nnU" maxlength="2" inputmode="numeric" autocomplete="off"></label></div></div>`:''}</div>
-  <div class="blq"><div class="subir" id="subir"><div class="lb"><b>Sube tu logo</b><span>PNG, JPG, SVG o PDF. También puedes mandarlo después por WhatsApp.</span></div><label>Elegir archivo<input type="file" id="fl" accept=".png,.jpg,.jpeg,.webp,.svg,.pdf,.ai,.eps"></label></div></div>
+  <div class="blq" id="logos"></div>
   <p class="f-tot" id="fT" hidden></p>
   <div class="comprar">${cant(1)}<button type="button" class="btn rojo full" id="add">Añadir a la cesta</button></div>
   <p class="aviso mal" id="fErr" role="alert" hidden></p>
@@ -221,6 +223,11 @@ const ficha=(s,col)=>{
   else{const o=p.op.find(x=>x.id===st.op);u=valeDos(p,o,st.t,st.t2)+(p.tam?p.tam.o[st.tam].p:0)}
   if(u==null)return null;return red(u+st.ex.reduce((a,k)=>a+p.extra.find(x=>x.id===k).p,0))};
  const total=()=>{const u=precio(),e=$('#fT');e.hidden=u==null||!st.t||(!!p.dos&&!st.t2);if(u!=null)e.innerHTML=`<span>${st.cant} ${st.cant===1?'unidad':'unidades'}, IVA incluido</span><b>${eur(red(u*st.cant))}</b>`};
+ // cada sitio elegido pide su archivo, para que se sepa cual va en cada uno
+ const sitios=()=>esLisa()?[]:p.est?[st.del!=null&&'del',st.det!=null&&'det'].filter(Boolean):[...(p.op.find(x=>x.id===st.op).z||[]),...st.ex];
+ const pintaLogos=()=>{const z=sitios(),e=$('#logos'),v=z.length>1;e.hidden=!z.length;if(!z.length)return;if(!v&&!st.logos[z[0]]&&st.ult)st.logos[z[0]]=st.ult;
+  const k=z.map(x=>x+':'+(st.logos[x]?st.logos[x].n:'')).join('|');if(e.dataset.k===k)return;e.dataset.k=k;
+  e.innerHTML=(v?'<div class="et"><div>Tus logos <span>uno para cada sitio</span></div></div>':'')+z.map(x=>{const g=st.logos[x],mismo=v&&!g&&st.ult;return`<div class="subir">${g&&g.img?`<img src="${g.src}" alt="">`:''}<div class="lb"><b>${v?SITIO[x][0]:g?esc(g.n):'Sube tu logo'}</b><span>${g?(v?esc(g.n):'Lo recibimos con tu pedido.'):v?'PNG, JPG, SVG o PDF.':'PNG, JPG, SVG o PDF. También puedes mandarlo después por WhatsApp.'}</span>${mismo?` <button type="button" class="enlace" data-mismo="${x}">Usar el mismo</button>`:''}</div><label>${g?'Cambiar':'Elegir archivo'}<input type="file" data-z="${x}" aria-label="${g?'Cambiar':'Elegir archivo'}${v?': '+SITIO[x][0].toLowerCase():''}" accept=".png,.jpg,.jpeg,.webp,.svg,.pdf,.ai,.eps"></label></div>`}).join('')+(v?'<p class="nota" style="margin-top:9px">Si te falta alguno, mándalo después por WhatsApp.</p>':'')};
  const pintar=()=>{
   // los tamanos que no caben en la talla elegida se quitan, y lo elegido baja al mayor que cabe
   if(p.est){const k=st.t?cabe(p,st.t):TAM.length-1,mx={del:Math.min(k,maxDel),det:k};for(const n of ['del','det']){if(st[n]!=null&&st[n]>mx[n]){st[n]=mx[n];$(`[name=${n}][value="${mx[n]}"]`,cont).checked=true}$$(`[name=${n}]`,cont).forEach(i=>{i.closest('.op').hidden=i.value!==''&&+i.value>mx[n]})}const a=$('#nCabe');a.hidden=k===TAM.length-1;a.textContent=a.hidden?'':`En la talla ${st.t} caben logos de hasta ${TAM[k].d}.`}
@@ -240,7 +247,7 @@ const ficha=(s,col)=>{
   total();
   if(p.nombreNumero)$('#nn').hidden=!/e$/.test(st.op);
   $('#add').textContent=e==='ag'?'Agotada':'Añadir a la cesta';$('#add').disabled=e==='ag';
-  $('#subir').parentElement.hidden=esLisa();
+  pintaLogos();
   if(!lisa)$('#sinp').href=wa(`Hola, me interesa ${p.ref} (${p.n}) sin personalizar.`);
   if(!unica)$('#tbl').innerHTML=tablaTallas(p,st.t,st.t2);
   $('#fErr').hidden=true};
@@ -251,8 +258,9 @@ const ficha=(s,col)=>{
  if(medidas)$('#guia').addEventListener('click',()=>abrir('Guía de tallas',tablaTallas(p,st.t,st.t2)))}
  if(p.sinPrecio){pintar();ver();return}
  $('.f-inf').addEventListener('change',e=>{const x=e.target;if(x.name==='op')st.op=x.value;else if(x.name==='del')st.del=x.value===''?null:+x.value;else if(x.name==='det')st.det=x.value===''?null:+x.value;else if(x.name==='tam')st.tam=+x.value;else if(x.name==='ex')st.ex=$$('[name=ex]:checked',cont).map(i=>i.value);else return;pintar()});
- $('#fl').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(f.size>20*1048576)return fallo('El archivo pesa más de 20 MB. Mándanoslo por WhatsApp o por correo.');
-  const src=await leer(f);st.logo={n:f.name,src,img:/^image\//.test(f.type)};$('#subir .lb').innerHTML=`<b>${esc(f.name)}</b><span>Lo recibimos con tu pedido.</span>`;const v=$('#subir>img');if(v)v.remove();if(st.logo.img)$('#subir').insertAdjacentHTML('afterbegin',`<img src="${src}" alt="Tu logo">`);$('#subir label').firstChild.nodeValue='Cambiar'});
+ $('#logos').addEventListener('change',async e=>{const z=e.target.dataset.z,f=e.target.files&&e.target.files[0];if(!z||!f)return;if(f.size>20*1048576)return fallo('El archivo pesa más de 20 MB. Mándanoslo por WhatsApp o por correo.');
+  st.logos[z]=st.ult={n:f.name,src:await leer(f),img:/^image\//.test(f.type)};pintaLogos()});
+ $('#logos').addEventListener('click',e=>{const b=e.target.closest('[data-mismo]');if(b){st.logos[b.dataset.mismo]=st.ult;pintaLogos()}});
  ponCant($('.comprar .cant'),v=>{st.cant=v;total()});
  $('#add').addEventListener('click',()=>{
   if(!st.t||(p.dos&&!st.t2)){fallo(p.dos?'Elige la talla de la chaqueta y la del pantalón.':'Elige una talla para añadirla a la cesta.');$('#bT').scrollIntoView({block:'center',behavior:'smooth'});return}
@@ -260,12 +268,13 @@ const ficha=(s,col)=>{
   const per=p.est?[st.del!=null&&`Delante: ${TAM[st.del].n.toLowerCase()}, ${TAM[st.del].d}`,st.det!=null&&`Detrás: ${TAM[st.det].n.toLowerCase()}, ${TAM[st.det].d}`].filter(Boolean):[(o=>o.n+(p.tam?`, ${p.tam.o[st.tam].n.toLowerCase()} en el pecho`:''))(p.op.find(x=>x.id===st.op)),...st.ex.map(k=>p.extra.find(x=>x.id===k).n)];
   if(p.nombreNumero&&/e$/.test(st.op)){const n=$('#nnN').value.trim(),m=$('#nnU').value.trim();if(n||m)per.push(`Espalda: ${[n,m].filter(Boolean).join(' ')}`)}
   const ta=unica?'':dosTallas(p,st.t,st.t2);
-  anadir({clave:[s,st.c.id,ta,per.join('+'),st.logo?st.logo.n:''].join('|'),s,ref:p.ref,n:p.n,color:st.c.n,talla:ta,per,sin:esLisa(),logo:st.logo&&!esLisa()?st.logo.n:'',orig:st.logo&&!esLisa()?[{n:st.logo.n,src:st.logo.src}]:[],precio:u,cant:st.cant,img:foto(p,st.c,1),prov:!!p.prov})});
+  const z=sitios(),lg=z.map(x=>st.logos[x]),v=z.length>1&&lg.some(Boolean);
+  anadir({clave:[s,st.c.id,ta,per.join('+'),...lg.map(g=>g?g.n:'')].join('|'),s,ref:p.ref,n:p.n,color:st.c.n,talla:ta,per,sin:esLisa(),logo:lg.filter(Boolean).map(g=>g.n).join(', '),logos:v?z.map((x,k)=>[SITIO[x][1],lg[k]?lg[k].n:'']):null,orig:z.map((x,k)=>lg[k]&&{n:lg[k].n,src:lg[k].src,z:v?SITIO[x][1]:''}).filter(Boolean),precio:u,cant:st.cant,img:foto(p,st.c,1),prov:!!p.prov})});
  pintar();ver();
 };
 
 /* ---------- cesta ---------- */
-const lineaCesta=(l,i,fija)=>`<div class="lc${l.img2?' dos':''}">${l.img2?`<div class="caras2"><figure><img src="${l.img}" alt="Tu diseño por delante"><figcaption>Delante</figcaption></figure><figure><img src="${l.img2}" alt="Tu diseño por detrás"><figcaption>Detrás</figcaption></figure></div>`:`<img src="${l.img}" alt="">`}<div><h3>${l.s?`<a href="#/p/${l.s}">${esc(l.n)}</a>`:esc(l.n)}</h3><p>${esc([l.ref,l.color,l.talla&&'Talla '+l.talla].filter(Boolean).join(', '))}</p>${l.per.map(x=>`<p>${esc(x)}</p>`).join('')}${l.sin?'':`<p>${l.logo?'Archivo: '+esc(l.logo):fija?'Logo: pendiente, lo manda por WhatsApp':'Logo: lo mandas después por WhatsApp'}</p>`}${fija?`<p><b style="color:#111">${l.cant} ${l.cant===1?'unidad':'unidades'}</b></p>`:cant(l.cant,i)}</div><div class="der"><b>${eur(red(l.precio*l.cant))}</b>${fija?'':`<button type="button" class="enlace" data-q="${i}">Quitar</button>`}</div></div>`;
+const lineaCesta=(l,i,fija)=>`<div class="lc${l.img2?' dos':''}">${l.img2?`<div class="caras2"><figure><img src="${l.img}" alt="Tu diseño por delante"><figcaption>Delante</figcaption></figure><figure><img src="${l.img2}" alt="Tu diseño por detrás"><figcaption>Detrás</figcaption></figure></div>`:`<img src="${l.img}" alt="">`}<div><h3>${l.s?`<a href="#/p/${l.s}">${esc(l.n)}</a>`:esc(l.n)}</h3><p>${esc([l.ref,l.color,l.talla&&'Talla '+l.talla].filter(Boolean).join(', '))}</p>${l.per.map(x=>`<p>${esc(x)}</p>`).join('')}${l.sin?'':l.logos?l.logos.map(([a,b])=>`<p>Logo ${a.toLowerCase()}: ${b?esc(b):fija?'pendiente, lo manda por WhatsApp':'lo mandas después por WhatsApp'}</p>`).join(''):`<p>${l.logo?'Archivo: '+esc(l.logo):fija?'Logo: pendiente, lo manda por WhatsApp':'Logo: lo mandas después por WhatsApp'}</p>`}${fija?`<p><b style="color:#111">${l.cant} ${l.cant===1?'unidad':'unidades'}</b></p>`:cant(l.cant,i)}</div><div class="der"><b>${eur(red(l.precio*l.cant))}</b>${fija?'':`<button type="button" class="enlace" data-q="${i}">Quitar</button>`}</div></div>`;
 const totales=r=>{const s=suma(),e=r?r.precio:null;return`<div class="lin"><span>Prendas</span><b>${eur(s)}</b></div><div class="lin"><span>Envío${r&&r.gratis?` a ${r.pueblo}`:''}</span><b>${r&&r.aparte?'Te lo confirmamos':e==null?'Según tu código postal':e?eur(e):'Gratis'}</b></div><div class="tot"><span>${r&&r.aparte?'Total sin el envío':'Total, IVA incluido'}</span><b>${eur(red(s+(e||0)))}</b></div>`};
 const verCesta=()=>{
  if(!cesta.length){cont.innerHTML=`<div class="wrap">${miga([['Cesta']])}<div class="tit"><h1>Tu cesta</h1></div><div class="vacio"><p>Todavía no hay nada en la cesta.</p><div class="bts"><a class="btn rojo" href="#/disena">Diseña tu camiseta</a><a class="btn borde" href="#/tienda">Ver la tienda</a></div></div></div>`;return}
@@ -292,7 +301,7 @@ const finalizar=()=>{
 };
 const recibido=async d=>{
  const r=mirarCP(d.cp),L=cesta.map(l=>({...l})),t=totales(r);
- const archs=[];for(const l of L){const a=(l.orig||[]).filter(o=>o.src).map(o=>({n:o.n,t:'Archivo original: '+o.n,u:o.src}));if(l.caras&&window.PERS)for(const c of l.caras.filter(c=>c.src)){try{const x=await window.PERS.produccion(c);a.push({n:x.nombre,t:`Para imprimir, ${c.cara==='f'?'delante':'detrás'}: ${num(c.an)} × ${num(c.al)} cm`,u:URL.createObjectURL(x.blob)})}catch(e){}}archs.push(a)}
+ const archs=[];for(const l of L){const a=(l.orig||[]).filter(o=>o.src).map(o=>({n:o.n,t:(o.z?'Logo '+o.z.toLowerCase():'Archivo original')+': '+o.n,u:o.src}));if(l.caras&&window.PERS)for(const c of l.caras.filter(c=>c.src)){try{const x=await window.PERS.produccion(c);a.push({n:x.nombre,t:`Para imprimir, ${c.cara==='f'?'delante':'detrás'}: ${num(c.an)} × ${num(c.al)} cm`,u:URL.createObjectURL(x.blob)})}catch(e){}}archs.push(a)}
  // en la tienda de verdad la cesta se vacia al pagar: aqui tambien
  cesta=[];guardar();if(window.PERS&&L.some(l=>l.caras))window.PERS.limpiar();
  const dir=`<p><b>${esc(d.nombre)}</b></p><p>${esc(d.tel)}</p><p style="overflow-wrap:anywhere">${esc(d.correo)}</p><p>${esc(d.dir)}</p><p>${esc(d.cp)} ${esc(d.pueblo)}</p>${d.nota?`<p style="margin-top:8px">Nota: ${esc(d.nota)}</p>`:''}`;
@@ -358,7 +367,7 @@ const presupuesto=s=>{const p=P[s];
   const t=['Hola, quiero un presupuesto.',`Nombre: ${d.nombre}`,d.emp&&`Empresa, club o colegio: ${d.emp}`,`Contacto: ${d.con}`,`Cantidad: ${d.can}`,d.pre&&`Prenda: ${d.pre}`,d.col&&`Colores y tallas: ${d.col}`,d.fec&&`Para cuándo: ${d.fec}`,d.zon&&`Logo: ${d.zon.toLowerCase()}`,d.msg&&`Qué quiero: ${d.msg}`,d.arc&&d.arc.name&&`Archivo: ${d.arc.name}, os lo adjunto aquí`].filter(Boolean).join('\n');
   if(e.submitter&&e.submitter.value==='co')location.href=`mailto:${CORREO}?subject=${encodeURIComponent('Presupuesto de ropa personalizada')}&body=${encodeURIComponent(t)}`;else window.open(wa(t),'_blank','noopener')})};
 const contacto=()=>{cont.innerHTML=`<div class="wrap">${miga([['Contacto']])}<div class="tit"><h1>Contacto</h1></div><div class="dosc"><div class="lat"><p style="font-size:18px;margin-bottom:12px">Escríbenos con tu idea, aunque todavía no tengas el diseño hecho.</p>
- <a class="dato" href="${wa('Hola, quiero hacer una consulta.')}" target="_blank" rel="noopener">${ico('movil')}<div><b>${TEL}</b>WhatsApp</div></a><a class="dato" href="mailto:${CORREO}">${ico('correo')}<div><b>${CORREO}</b>Correo</div></a><a class="dato" href="https://www.instagram.com/${INSTA}/" target="_blank" rel="noopener">${ico('foto')}<div><b>@${INSTA}</b>Instagram</div></a><div class="dato">${ico('sitio')}<div><b>Rubí (Barcelona)</b>Enviamos a toda España</div></div></div>
+ <a class="dato" href="${wa('Hola, quiero hacer una consulta.')}" target="_blank" rel="noopener">${ico('movil')}<div><b>${TEL}</b>WhatsApp</div></a><a class="dato" href="mailto:${CORREO}">${ico('correo')}<div><b>${CORREO}</b>Correo</div></a>${INSTA?`<a class="dato" href="https://www.instagram.com/${INSTA}/" target="_blank" rel="noopener">${ico('foto')}<div><b>@${INSTA}</b>Instagram</div></a>`:''}<div class="dato">${ico('sitio')}<div><b>Rubí (Barcelona)</b>Enviamos a toda España</div></div></div>
  <div class="caja zona" style="margin:0"><h3>¿Cuánto cuesta el envío?</h3><p>En Rubí y en nueve localidades de alrededor es gratis. En el resto de la península, ${eur(ENVIO)} por pedido. A Baleares, Canarias, Ceuta y Melilla, pregúntanos.</p>${formCP('cpk')}<p style="margin:12px 0 0"><button type="button" class="enlace" data-zona>Ver las localidades</button></p></div></div></div>`};
 const LEG={aviso:'Aviso legal',privacidad:'Política de privacidad',cookies:'Política de cookies',envios:'Envíos y devoluciones'};
 const legal=k=>{if(!LEG[k])return nada();cont.innerHTML=`<div class="wrap">${miga([[LEG[k]]])}<div class="tit"><h1>${LEG[k]}</h1></div><p style="max-width:44em;padding-bottom:72px">Este texto lo ponéis vosotros o vuestra gestoría. Cuando lo tengáis, va en esta página.</p></div>`};
@@ -378,7 +387,7 @@ const ir=()=>{$('#toast').hidden=true;const h=location.hash.replace(/^#\/?/,''),
 const arrancar=()=>{
  $('#claimsTop').innerHTML=`<ul>${CLAIMS.map(([i,a])=>`<li>${ico(i)}${a}</li>`).join('')}</ul>`;
  $('#nav').innerHTML=`<button type="button" class="x-pan" aria-label="Cerrar el menú">${ico('x')}</button><div><a class="desp" data-r="tienda" href="#/tienda">Tienda ${ico('abajo')}</a><div class="submenu">${C.deps.map(d=>`<a href="#/tienda/${d.id}">${d.n}</a>`).join('')}</div></div><a data-r="disena" href="#/disena">Diseña tu camiseta</a><a data-r="probador" href="#/probador">Probador y looks</a><a data-r="trabajos" href="#/trabajos">Trabajos</a><a data-r="presupuesto" href="#/presupuesto">Presupuesto</a><a data-r="contacto" href="#/contacto">Contacto</a>`;
- $('#pie').innerHTML=`<div class="wrap"><div><img class="lg" src="im/web/logo-cab.webp" alt="MS Diseño Textil" width="520" height="192" loading="lazy"><p>Personalización textil con impresión DTF, desde una sola unidad.</p><p>Rubí (Barcelona)</p></div><div><h3>Tienda</h3><ul>${C.deps.slice(0,4).map(d=>`<li><a href="#/tienda/${d.id}">${d.n}</a></li>`).join('')}</ul></div><div><h3>&nbsp;</h3><ul>${C.deps.slice(4).map(d=>`<li><a href="#/tienda/${d.id}">${d.n}</a></li>`).join('')}</ul></div><div><h3>Contacto</h3><ul><li><a href="${wa('Hola, quiero hacer una consulta.')}" target="_blank" rel="noopener">WhatsApp ${TEL}</a></li><li><a href="mailto:${CORREO}">${CORREO}</a></li><li><a href="https://www.instagram.com/${INSTA}/" target="_blank" rel="noopener">Instagram @${INSTA}</a></li><li><button type="button" data-zona>Dónde es gratis el envío</button></li></ul></div></div><p class="fin"><span>MS Diseño Textil, Rubí. Muestra de trabajo: aquí no se cobra ni se envía nada.</span>${Object.entries(LEG).map(([k,t])=>`<a href="#/legal/${k}">${t}</a>`).join('')}</p>`;
+ $('#pie').innerHTML=`<div class="wrap"><div><img class="lg" src="im/web/logo-cab.webp" alt="MS Diseño Textil" width="520" height="192" loading="lazy"><p>Personalización textil con impresión DTF, desde una sola unidad.</p><p>Rubí (Barcelona)</p></div><div><h3>Tienda</h3><ul>${C.deps.slice(0,4).map(d=>`<li><a href="#/tienda/${d.id}">${d.n}</a></li>`).join('')}</ul></div><div><h3>&nbsp;</h3><ul>${C.deps.slice(4).map(d=>`<li><a href="#/tienda/${d.id}">${d.n}</a></li>`).join('')}</ul></div><div><h3>Contacto</h3><ul><li><a href="${wa('Hola, quiero hacer una consulta.')}" target="_blank" rel="noopener">WhatsApp ${TEL}</a></li><li><a href="mailto:${CORREO}">${CORREO}</a></li>${INSTA?`<li><a href="https://www.instagram.com/${INSTA}/" target="_blank" rel="noopener">Instagram @${INSTA}</a></li>`:''}<li><button type="button" data-zona>Dónde es gratis el envío</button></li></ul></div></div><p class="fin"><span>MS Diseño Textil, Rubí. Muestra de trabajo: aquí no se cobra ni se envía nada.</span>${Object.entries(LEG).map(([k,t])=>`<a href="#/legal/${k}">${t}</a>`).join('')}</p>`;
  guardar();
  $('#avisoGratis').addEventListener('click',verZona);
  $('#abrirMenu').addEventListener('click',()=>panel($('#nav')));$('#velo').addEventListener('click',cerrarPanel);
