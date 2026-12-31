@@ -340,31 +340,77 @@ const recibido=async d=>{
 };
 
 /* ---------- probador ---------- */
-const TOPES={arriba:['vertice-01','streetwear-01','streetwear-05','streetwear-07','streetwear-06','streetwear-03','streetwear-02','streetwear-04','workwear-02','workwear-01','sportswear-05','corporate-01','corporate-02','essential-13','essential-02','essential-03'],abajo:['workwear-03','workwear-04','corporate-03','essential-10','sportswear-04'],cabeza:['complementos-04','essential-11','essential-12']};
+const TOPES={arriba:['vertice-01','streetwear-01','streetwear-05','streetwear-07','streetwear-06','streetwear-03','streetwear-02','streetwear-04','workwear-02','workwear-01','sportswear-05','corporate-01','corporate-02','essential-13','essential-02','essential-03'],abajo:['workwear-03','workwear-04','corporate-03','essential-10','sportswear-04'],encima:['essential-04','essential-07','essential-08','essential-09'],cabeza:['complementos-04','essential-11','essential-12']};
+/* Maniqui en centimetros (1,80 m): coronilla en 19, hombro en 47, cintura en 90 y suelo en 200.
+   CUELLO: centro del cuello y altura del hombro (tanto por ciento de la foto) y borde de delante del escote, de izquierda a derecha. Un punto repetido hace pico. */
+const CUELLO={
+'vertice-01':[52.5,8,[[40.5,1],[41.5,6],[44,12],[48,16.5],[54.5,24],[54.5,24],[60.5,15.5],[63,9],[60.5,2.5]]],
+'streetwear-01':[50,14,[[28,2.5],[30,8],[40,13.5],[48.5,18],[48.5,18],[59,14.5],[70,9],[73,3.5]]],
+'streetwear-05':[53,3,[[39,1.8],[43,5.2],[49.5,8.2],[56,8.6],[62,7.2],[63.6,3.6]]],
+'streetwear-07':[50,12,[[27.5,2.5],[29,6],[36,10.3],[43,13.6],[50,15.2],[57,13.6],[65,10],[70.5,6],[71,2.5]]],
+'streetwear-06':[51.5,2,[[40,.8],[42.5,4.4],[47,7],[52,7.8],[57,7],[61,4.6],[62.5,1.2]]],
+'streetwear-03':[57,11,[[47,1.5],[45.8,6],[46.6,11],[50,15],[56.5,18.3],[60,22],[60,22],[64,17],[67.5,12.5],[67.2,7],[65,2.2]]],
+'streetwear-02':[48,8,[[37.3,1],[38,4.8],[43,6.3],[48,6.1],[54,5.4],[58.4,3.8],[58.9,1]]],
+'streetwear-04':[53,7,[[41,1.4],[46,4.2],[50,9],[54,13.7],[54,13.7],[58.5,9],[62,6],[64.5,2.8]]],
+'workwear-02':[50.5,8,[[39,2.8],[41,8],[44,11.6],[49,14.2],[54,18],[58,23.6],[58,23.6],[60.5,17],[62,13.5],[60,8],[58,3.4]]],
+'workwear-01':[54.5,7,[[40.5,1.5],[43,6],[46,11],[52,13.2],[57,17],[60.5,20],[60.5,20],[64,15],[67.3,11],[67,7],[64.5,3.6]]],
+'sportswear-05':[57.5,3,[[45,.8],[46.5,5],[51.5,9.2],[59.5,11],[66,9],[69,5],[68,2.6]]],
+'corporate-01':[53.5,7,[[43.5,1.2],[44,6],[45.6,10],[50,14],[57.5,18.6],[57.5,18.6],[62,13],[64.5,10],[63.5,6],[61,2.2]]],
+'corporate-02':[53,3,[[41.8,.8],[45.5,5.5],[52,13],[59.6,20.8],[59.6,20.8],[62.5,15],[64.5,9],[64.8,4],[63.6,2.4]]],
+'essential-13':[50.5,6,[[42.5,1],[44.5,5],[45.8,8.6],[45.8,8.6],[50,9.2],[54,8.6],[56.5,5.5],[58.5,1.5]]],
+'essential-02':[54,3,[[42.5,.6],[49,6],[54,11.5],[61,20.6],[61,20.6],[63.5,13],[64.5,7],[64,3]]],
+'essential-03':[56,3,[[46,1.8],[49,7],[55,13],[60.6,19.8],[60.6,19.8],[63.5,13],[65.5,7.5],[65.5,3]]]};
+// lo que va encima de la ropa: alto en cm, donde empieza, centro, ensanche y trozo que se ve (el resto es el interior de la prenda)
+const ENCIMA={
+'essential-04':[76,45.5,54,1.18,[[27,-2],[27,-2],[27.3,.5],[31,6],[37,11],[45,14.6],[55,16],[66,15.6],[72,13.8],[76,10],[77.4,6.5],[77,3],[76,2.6],[76,2.6],[103,2.6],[103,2.6],[103,103],[103,103],[-3,103],[-3,103],[-3,57],[-3,57],[5,55.5],[8,52],[13,45],[15,35],[14.4,25],[14,17],[12.6,9],[10.5,3],[10.5,-2],[10.5,-2]]],
+'essential-07':[106,51.5,56,1.18,[[-3,9.7],[30,9.7],[50,10.4],[70,11.3],[84,12.4],[103,12.4],[103,12.4],[103,103],[103,103],[-3,103],[-3,103]],1],
+'essential-08':[36,88,50,1.02],
+'essential-09':[62,87,50,1.17]};
+// gorros: ancho en cm, giro, punto que cae en la frente y, en el de chef, la parte de delante de la cinta
+const GORRO={'complementos-04':[24.2,3,41,66],'essential-11':[21.6,20,57,40],'essential-12':[31,12,53,87,[[-3,-3],[103,-3],[103,-3],[103,79.4],[103,79.4],[82,79.2],[82,79.2],[80,77.3],[75,76.5],[66,77],[57,78.5],[48,81.3],[40,84.5],[33,88.5],[27,93],[24.3,97],[24.3,97],[-3,97],[-3,97]]]};
+const n1=v=>+v.toFixed(2),curva=q=>q.map(([x,y],i)=>!i?'M'+n1(x)+' '+n1(y):i===q.length-1?'L'+n1(x)+' '+n1(y):'Q'+[x,y,(x+q[i+1][0])/2,(y+q[i+1][1])/2].map(n1).join(' ')).join('');
+const vestir=(L,col)=>{const S=(k)=>L[k].s,A=(s,c)=>(C.prop[s]||{})[c.id],img=(f,x,y,w,h,m='')=>'<image href="'+f+'" x="'+n1(x)+'" y="'+n1(y)+'" width="'+n1(w)+'" height="'+n1(h)+'" preserveAspectRatio="none" '+m+'/>',foto=(s,c)=>'im/look/'+s+'__'+c.id+'.webp';
+ const recorte=(id,q,x,y,w,h)=>'<clipPath id="'+id+'"><path d="'+curva(q.map(([a,b])=>[x+a*w/100,y+b*h/100]))+'Z"/></clipPath>';
+ let o='',d='';
+ // base y pies
+ const ab=S('abajo'),ca=col('abajo'),ha=ALTO(P[ab]),ya=Math.min(90,195-ha),wa_=ha*A(ab,ca),xa=-wa_/2,pf=C.pies[ab];
+ o+='<ellipse cx="0" cy="199.5" rx="31" ry="4.6" fill="url(#mqB)"/><ellipse cx="0" cy="198.6" rx="31" ry="4.4" fill="url(#mqP)"/>';
+ const baja=Math.max(pf[1],pf[3]);[['izq',pf[0],pf[1],155,.632],['der',pf[2],pf[3],160,.36]].forEach(([n,x,y,w,c])=>{const e=9.6,W=w/e,H=290/e,s=199.5-(baja-y)*ha*.55;o+='<ellipse cx="'+n1(xa+x*wa_)+'" cy="'+n1(s-.6)+'" rx="7" ry="1.5" fill="#000" opacity=".16"/>'+img('im/maniqui/pie-'+n+'.webp',xa+x*wa_-W*c,s-H,W,H)});
+ o+=img(foto(ab,ca),xa,ya,wa_,ha);
+ // arriba, con la cabeza saliendo por el escote
+ const ar=S('arriba'),cr=col('arriba'),[cx,hy,bo]=CUELLO[ar],hr=ALTO(P[ar])/(1-hy/100),wr=hr*A(ar,cr),xr=-wr*cx/100,yr=47-hr*hy/100;
+ o+=img(foto(ar,cr),xr,yr,wr,hr);
+ const e=S('encima');if(e){const c=col('encima'),[h,y,x0,en,q,tir]=ENCIMA[e],w=h*A(e,c)*en,x=-w*x0/100;
+  if(tir){const b=y+h*.1,l=x+w*.305,r=x+w*.815;[[l,-7.4],[r,7.4]].forEach(([a,t],i)=>{o+='<path d="M'+n1(a)+' '+n1(b+1.5+i*2)+'L'+n1(t)+' 46.5" stroke="'+c.h[0]+'" stroke-width="2.3" fill="none"/><path d="M'+n1(a+1.1)+' '+n1(b+1.5+i*2)+'L'+n1(t+1.1)+' 46.5" stroke="#000" stroke-width=".25" opacity=".28" fill="none"/>'})}
+  if(q)d+=recorte('mqE',q,x,y,w,h);o+=img(foto(e,c),x,y,w,h,q?'clip-path="url(#mqE)"':'')}
+ const bp=bo.map(([a,b])=>[xr+a*wr/100,yr+b*hr/100]),u=bp[bp.length-1];
+ d+='<clipPath id="mqN"><path d="M-4.7 0H4.7V47.5L11 51.4L14.8 56V70H-14.8V56L-11 51.4L-4.7 47.5Z"/></clipPath><clipPath id="mqC"><path d="'+curva(bp)+'L'+n1(u[0])+' '+n1(Math.min(u[1],48))+'L30 '+n1(Math.min(u[1],48))+'L30 0L-30 0L-30 '+n1(Math.min(bp[0][1],48))+'Z"/></clipPath>';
+ o+='<g clip-path="url(#mqC)">'+img('im/maniqui/cabeza.webp',-15.25,19,30.5,45)+'<g clip-path="url(#mqN)">'+[[3.4,.05],[2.2,.07],[1.1,.1]].map(([w,a])=>'<path d="'+curva(bp)+'" fill="none" stroke="#000" stroke-width="'+w+'" opacity="'+a+'"/>').join('')+'</g></g>';
+ const g=S('cabeza');if(g){const c=col('cabeza'),[w,gi,ax,ay,q]=GORRO[g],h=w/A(g,c),x=-w*ax/100,y=28.5-h*ay/100;if(q)d+=recorte('mqG',q,x,y,w,h);o+='<g transform="rotate('+gi+' 0 28.5)">'+img(foto(g,c),x,y,w,h,q?'clip-path="url(#mqG)"':'')+'</g>'}
+ return'<defs><linearGradient id="mqP" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#cfd2d7"/><stop offset=".45" stop-color="#fbfbfc"/><stop offset="1" stop-color="#c4c8ce"/></linearGradient><linearGradient id="mqB" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8f949c"/><stop offset=".5" stop-color="#c9ccd2"/><stop offset="1" stop-color="#878c94"/></linearGradient>'+d+'</defs>'+o};
 const ALTO=p=>{const f=p.t.filas,t=p.t.tallas,k=Math.max(0,t.findIndex(x=>/^M$|\/M$|^42$/.test(x)));return(f.Largo||f.Alto||f['Largo pantalón'])[k]};
 const PAREJA={'corporate-01':['corporate-03',null],'corporate-02':['corporate-03',null],'corporate-03':['corporate-03',null],'essential-13':['essential-10','essential-12'],'essential-10':['essential-10','essential-11'],'vertice-01':['workwear-03','complementos-04'],'workwear-03':['workwear-03','complementos-04'],'workwear-02':['workwear-03',null],'sportswear-05':['sportswear-04','complementos-04'],'essential-02':['essential-10',null],'essential-03':['essential-10',null]};
-let L={arriba:{s:'streetwear-01',c:null},abajo:{s:'workwear-04',c:null},cabeza:{s:'complementos-04',c:null}};
-const ponLook=s=>{if(!P[s])return;const par=PAREJA[s]||['workwear-04','complementos-04'];const sup=TOPES.arriba.includes(s)?s:s==='essential-10'?'essential-13':s==='workwear-03'?'workwear-02':s==='sportswear-02'||s==='sportswear-01'?'sportswear-05':s==='essential-01'?'essential-02':s==='essential-09'?'workwear-01':s==='corporate-03'?'corporate-01':'streetwear-06';L={arriba:{s:sup,c:null},abajo:{s:par[0],c:null},cabeza:{s:par[1],c:null}}};
+let L={arriba:{s:'streetwear-01',c:null},abajo:{s:'workwear-04',c:null},encima:{s:null,c:null},cabeza:{s:'complementos-04',c:null}};
+const ponLook=s=>{if(!P[s])return;if(TOPES.encima.includes(s)){const[a,b,g]={'essential-04':['workwear-01','corporate-03',null],'essential-07':['essential-13','essential-10','essential-12']}[s]||['corporate-01','corporate-03',null];L={arriba:{s:a,c:null},abajo:{s:b,c:null},encima:{s,c:null},cabeza:{s:g,c:null}};return}const par=PAREJA[s]||['workwear-04','complementos-04'];const sup=TOPES.arriba.includes(s)?s:s==='essential-10'?'essential-13':s==='workwear-03'?'workwear-02':s==='sportswear-02'||s==='sportswear-01'?'sportswear-05':s==='essential-01'?'essential-02':s==='corporate-03'?'corporate-01':'streetwear-06';L={arriba:{s:sup,c:null},abajo:{s:par[0],c:null},encima:{s:null,c:null},cabeza:{s:TOPES.cabeza.includes(s)?s:par[1],c:null}}};
 const colorLook=(k)=>{const l=L[k];if(!l.s)return null;const p=P[l.s],hay=p.c.filter(c=>(C.prop[p.s]||{})[c.id]);return hay.find(c=>c.id===l.c)||hay.find(c=>c.id===C.ini[l.s])||hay[0]};
 const probador=s=>{
- if(s)ponLook(s);let pes='arriba';
+ if(s)ponLook(s);let pes=TOPES.encima.includes(s)?'encima':'arriba',cerca=false,vez=0;
  cont.innerHTML=`<div class="wrap">${miga([['Probador y looks']])}<div class="tit"><h1>Probador y looks</h1></div><div id="pVest"></div>
- <section class="sec" id="combina"><div class="tit"><h2>Combina varias prendas</h2></div><div class="prob"><div class="maniqui" id="man" aria-live="polite"></div><div><div class="pasos-p" role="tablist">${[['arriba','Arriba'],['abajo','Abajo'],['cabeza','Cabeza']].map(([k,t])=>`<button type="button" role="tab" data-k="${k}">${t}</button>`).join('')}</div><div class="elig" id="elig"></div><div class="et" id="lcT" style="margin:18px 0 9px;font-weight:700"></div><div class="puntos" id="lc"></div><div class="piezas" id="piezas"></div></div></div></section>
+ <section class="sec" id="combina"><div class="tit"><h2>Combina varias prendas</h2></div><div class="prob"><div class="maniqui" id="man"><svg viewBox="-50 0 100 208" role="img" id="mqS"></svg><button type="button" class="mq-z" id="mqZ"></button></div><div><div class="pasos-p" role="tablist">${[['arriba','Arriba'],['abajo','Abajo'],['encima','Peto y delantal'],['cabeza','Cabeza']].map(([k,t])=>`<button type="button" role="tab" data-k="${k}">${t}</button>`).join('')}</div><div class="elig" id="elig"></div><div class="et" id="lcT" style="margin:18px 0 9px;font-weight:700"></div><div class="puntos" id="lc"></div><div class="piezas" id="piezas"></div></div></div></section>
  <section class="sec" style="padding-top:0"><div class="tit"><h2>Looks completos</h2></div><div id="pPasa"></div></section></div>`;
  window.EFECTOS.vestidor($('#pVest'),{s,pasa:x=>{ponLook(x);pintar()}});window.EFECTOS.pasarela($('#pPasa'));
+ const zoom=()=>{$('#man').classList.toggle('cerca',cerca);$('#mqZ').textContent=cerca?'Ver entero':'Ver de cerca'};
  const pintar=()=>{
   $$('#combina .pasos-p button').forEach(b=>{const on=b.dataset.k===pes;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   const l=L[pes],mini=x=>{const p=P[x],c=x===l.s?colorLook(pes):p.c.find(c=>c.id===C.ini[x]&&(C.prop[x]||{})[c.id])||p.c.find(c=>(C.prop[x]||{})[c.id]);return`im/look/${x}__${c.id}.webp`};
-  $('#elig').innerHTML=TOPES[pes].map(x=>`<button type="button" data-s="${x}" class="${x===l.s?'on':''}" aria-pressed="${x===l.s}"><span class="mi"><img src="${mini(x)}" alt="" loading="lazy"></span>${esc(P[x].n)}</button>`).join('')+(pes==='cabeza'?`<button type="button" data-s="" class="${l.s?'':'on'}" aria-pressed="${!l.s}"><span class="mi">${ico('x').replace('<svg','<svg width="34" height="34"')}</span>Sin nada</button>`:'');
-  const c=colorLook(pes);$('#lcT').textContent=c?'Color: '+c.n:'';
+  $('#elig').innerHTML=TOPES[pes].map(x=>`<button type="button" data-s="${x}" class="${x===l.s?'on':''}" aria-pressed="${x===l.s}"><span class="mi"><img src="${mini(x)}" alt="" loading="lazy"></span>${esc(P[x].n)}</button>`).join('')+(pes==='cabeza'||pes==='encima'?`<button type="button" data-s="" class="${l.s?'':'on'}" aria-pressed="${!l.s}"><span class="mi">${ico('x').replace('<svg','<svg width="34" height="34"')}</span>Sin nada</button>`:'');
+  const c=colorLook(pes);$('#lcT').textContent=c?'Color: '+c.n:'';$('#lcT').hidden=!c;
   $('#lc').innerHTML=l.s?P[l.s].c.filter(x=>(C.prop[l.s]||{})[x.id]).map(x=>`<button type="button" class="pt${x.h[1]?' dos':''}${x===c?' on':''}" style="--a:${x.h[0]};--b:${x.h[1]||x.h[0]}" data-c="${x.id}" aria-label="${esc(x.n)}" title="${esc(x.n)}"></button>`).join(''):'';
-  // maniqui: cada prenda a su tamano real en centimetros
-  const H=190,cm=v=>(v/H*100).toFixed(2)+'%';
-  const pieza=(k,y,z)=>{const c=colorLook(k);if(!c)return'';const p=P[L[k].s],h=k==='cabeza'?(p.s==='essential-12'?23:p.s==='essential-11'?17:16):ALTO(p);const yy=k==='cabeza'?27-h:k==='arriba'&&/capucha/i.test(p.n)?y-6:y;return`<img src="im/look/${p.s}__${c.id}.webp" alt="${esc(p.n)}, ${esc(c.n.toLowerCase())}" style="left:50%;top:${cm(yy)};height:${cm(h)};width:auto;z-index:${z}">`};
-  $('#man').innerHTML=pieza('abajo',81,1)+pieza('arriba',30,2)+pieza('cabeza',0,3);
-  let t=0;$('#piezas').innerHTML=['cabeza','arriba','abajo'].map(k=>{const c=colorLook(k);if(!c)return'';const p=P[L[k].s];t+=desdeLogo(p);return`<div class="pieza"><img src="im/look/${p.s}__${c.id}.webp" alt=""><div><b>${esc(p.n)}</b><span>${esc(c.n)}, ${varia(p)?'desde ':''}${eur(desdeLogo(p))}</span></div><button type="button" class="btn borde" data-rap="${p.s}" data-col="${c.id}" aria-label="${p.t.tallas.length>1?'Elegir talla de':'Añadir'} ${esc(p.n.toLowerCase())}">${p.t.tallas.length>1?'Elegir talla':'Añadir'}</button></div>`}).join('')+`<div class="tot" style="border-top:0;margin-top:4px"><span>Conjunto con un logo en cada prenda, desde</span><b>${eur(red(t))}</b></div>`;
+  const dib=vestir(L,colorLook),mio=++vez,pon=()=>{if(mio===vez&&$('#mqS')&&!puesto){puesto=true;$('#mqS').innerHTML=dib}};let puesto=false;Promise.all([...new Set(dib.match(/im\/[^"]+\.webp/g))].map(u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u}))).then(pon);setTimeout(pon,2500);$('#mqS').setAttribute('aria-label','Maniquí con '+['arriba','abajo','encima','cabeza'].map(k=>{const c=colorLook(k);return c?P[L[k].s].n.toLowerCase()+' en '+c.n.toLowerCase():''}).filter(Boolean).join(', '));zoom();
+  let t=0;$('#piezas').innerHTML=['cabeza','arriba','encima','abajo'].map(k=>{const c=colorLook(k);if(!c)return'';const p=P[L[k].s];t+=desdeLogo(p);return`<div class="pieza"><img src="im/look/${p.s}__${c.id}.webp" alt=""><div><b>${esc(p.n)}</b><span>${esc(c.n)}, ${varia(p)?'desde ':''}${eur(desdeLogo(p))}</span></div><button type="button" class="btn borde" data-rap="${p.s}" data-col="${c.id}" aria-label="${p.t.tallas.length>1?'Elegir talla de':'Añadir'} ${esc(p.n.toLowerCase())}">${p.t.tallas.length>1?'Elegir talla':'Añadir'}</button></div>`}).join('')+`<div class="tot" style="border-top:0;margin-top:4px"><span>Conjunto con un logo en cada prenda, desde</span><b>${eur(red(t))}</b></div>`;
  };
- $('#combina .pasos-p').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){pes=b.dataset.k;pintar()}});
+ $('#combina .pasos-p').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){pes=b.dataset.k;cerca=pes==='cabeza';pintar()}});
+ $('#mqZ').addEventListener('click',()=>{cerca=!cerca;zoom()});
  $('#elig').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){L[pes]={s:b.dataset.s||null,c:null};pintar()}});
  $('#lc').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){L[pes].c=b.dataset.c;pintar()}});
  pintar();
