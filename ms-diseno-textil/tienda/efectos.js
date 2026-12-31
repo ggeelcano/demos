@@ -71,7 +71,7 @@ const pasarela=sec=>{
 
 /* ---------- colores: camisetas flotando ---------- */
 const K=C.camiseta;
-const SITIO=[[9,24,.44,-7],[22,64,.5,5],[31,19,.4,6],[69,20,.42,-6],[79,62,.5,-5],[91,23,.44,8],[4,74,.38,4],[96,72,.38,-4]];
+const SITIO=[[9,24,.44,-7],[22,64,.5,5],[27.5,19,.4,6],[72.5,20,.42,-6],[78,62,.5,-5],[91,23,.44,8],[7.5,75,.36,4],[92.5,74,.36,-4]];
 const PRIM=['RD','NY','WH','GM','MO','YW','BK','AZ','LM','OR','FU','PB'];
 const colores=sec=>{
  const l=PRIM.map(i=>K.c.find(c=>c.id===i)).filter(Boolean);let c=l[0],t='M',fl=l.slice(1,1+SITIO.length);
