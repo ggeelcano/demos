@@ -1,0 +1,8 @@
+// «Haz tu caja de seis»: cada botón mete o saca una botella y la caja se va llenando
+import { VINOS, GRATIS, euro, caja, guarda, suma } from './tienda.js';
+const S = document.getElementById('seis'), fila = S.querySelector('.huecos'), txt = S.querySelector('.cuenta');
+const pinta = () => { const c = caja(), L = ['rob', 'cri', 'maz'].flatMap(k => Array(c[k]).fill(k)), n = L.length, cajas = Math.max(1, Math.ceil(n / 6)), v = L.slice((cajas - 1) * 6), s = suma(c), f = GRATIS - s.total;
+  [...fila.children].forEach((h, i) => { const k = v[i] || ''; if (h.dataset.v === k && h.firstChild) return; h.dataset.v = k; h.innerHTML = k ? `<img src="img/w/corte-${k}.webp" alt="" width="107" height="456">` : '<img class="sombra" src="img/w/corte-cri.webp" alt="" width="107" height="456">'; }); fila.setAttribute('aria-label', n ? `Caja ${cajas}, con ${v.length} de 6 botellas` : 'Caja vacía');
+  S.querySelectorAll('[data-k]').forEach(d => { d.querySelector('output').textContent = c[d.dataset.k]; d.querySelector('[data-d="-1"]').disabled = !c[d.dataset.k]; });
+  txt.innerHTML = n ? `<strong>${euro(s.total)}</strong> ${n} ${n === 1 ? 'botella' : 'botellas'}${cajas > 1 ? ', ' + cajas + ' cajas' : ''}. ${f > 0 ? 'Con ' + euro(f) + ' más, el envío a la Península es gratis.' : 'Envío gratis a la Península.'}` : 'Empieza por la que quieras. El envío a la Península es gratis desde 70 €.'; S.querySelector('.ir').hidden = !n; };
+S.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; const c = caja(), k = b.closest('[data-k]').dataset.k; c[k] = Math.max(0, Math.min(99, c[k] + +b.dataset.d)); guarda(c); }); addEventListener('caja', pinta); pinta();
