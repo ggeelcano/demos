@@ -1,0 +1,11 @@
+import {$,E,eu,esc,linea,total,alCambiar,pedido,plazo,vacia} from './comun.js';
+document.body.dataset.cesta='1';const F=$('.datos');
+const pinta=()=>{if(F.hidden)return;$('.vacia').hidden=!!E.length;$('.dospag').hidden=!E.length;$('aside .lineas').innerHTML=E.map(linea).join('');$('aside .tot span:last-child').textContent=eu(total());boton()};
+const boton=()=>{const v=new FormData(F).get('pago');$('.btn',F).textContent=v==='wa'?'Enviar el encargo por WhatsApp':v==='PayPal'?`Pagar ${eu(total())} con PayPal`:`Pagar ${eu(total())}`};
+alCambiar(pinta);pinta();F.addEventListener('change',e=>{boton();if(e.target.name==='dia')$('.avisa').textContent=plazo(e.target.value)});
+F.dia.min=new Date().toISOString().slice(0,10);
+F.addEventListener('submit',e=>{e.preventDefault();const er=$('.err'),v=n=>F[n].value.trim();for(const i of F.querySelectorAll('[aria-invalid]'))i.removeAttribute('aria-invalid');
+ const R=[['nombre',v('nombre').length>2,'Falta tu nombre.'],['tel',/^\+?[\d\s]{9,15}$/.test(v('tel')),'Revisa el teléfono, deben ser 9 cifras.'],['correo',/^\S+@\S+\.\S{2,}$/.test(v('correo')),'Revisa el correo.'],['dir',v('dir').length>4,'Falta la dirección.'],['cp',/^(0[1-9]|[1-4]\d|5[0-2])\d{3}$/.test(v('cp')),'El código postal no es correcto.'],['pob',v('pob').length>1,'Falta la población.']];
+ const m=R.find(r=>!r[1]);if(m){er.textContent=m[2];F[m[0]].setAttribute('aria-invalid','true');F[m[0]].focus();return}er.textContent='';
+ const pago=new FormData(F).get('pago');if(pago==='wa'){window.open('https://wa.me/34686896878?text='+encodeURIComponent(`${pedido()}\n\n${v('nombre')}, ${v('tel')}\n${v('dir')}, ${v('cp')} ${v('pob')}${v('dia')?'\nLa necesito para el '+v('dia').split('-').reverse().join('/'):''}`),'_blank','noopener');return}
+ const t=eu(total());$('.caja').innerHTML=`<h1 tabindex="-1">Hasta aquí llega la muestra</h1><p>En la tienda definitiva, ${esc(v('nombre'))} pagaría ahora ${t} ${pago==='PayPal'?'con PayPal':'con tarjeta'} y recibiría la confirmación en ${esc(v('correo'))}.</p><p>No se ha cobrado nada ni se ha enviado ningún dato.</p><p class="bot"><a class="btn" href="tienda.html">Volver a la tienda</a></p>`;F.hidden=true;vacia();scrollTo(0,0);$('.caja h1').focus({preventScroll:true})});

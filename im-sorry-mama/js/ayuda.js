@@ -1,0 +1,1 @@
+import './comun.js';
